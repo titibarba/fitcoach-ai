@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.FitCoach" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/graphite</item>
+    </style>
+</resources>

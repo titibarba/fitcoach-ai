@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Éclair stylisé : énergie / progression -->
+    <path
+        android:fillColor="@color/volt"
+        android:pathData="M60,26 L38,58 L52,58 L47,82 L71,48 L57,48 L63,26 Z" />
+    <!-- Barre d'haltère discrète -->
+    <path
+        android:fillColor="#33C6F432"
+        android:pathData="M28,50 h6 v8 h-6 z M74,50 h6 v8 h-6 z" />
+</vector>
