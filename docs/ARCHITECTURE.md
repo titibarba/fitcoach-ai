@@ -37,7 +37,7 @@ FitCoachAI/
 │   ├── datastore/              Préférences applicatives (DataStore + Hilt)    [phase 1]
 │   ├── database/               Room : entités, DAO, migrations, schémas        [phase 2+]
 │   ├── data/                   Repositories, chiffrement, effacement           [phase 2+]
-│   ├── engine/                 Moteur de programmation, Kotlin pur, testé      [phase 4]
+│   ├── engine/                 Moteur de programmation, Kotlin pur, testé      [phase 4 ✔]
 │   ├── ai/                     Client du serveur intermédiaire, outils, consentement [phase 7]
 │   └── health/                 Intégration Health Connect                     [phase 8]
 ├── server/                     Proxy IA minimal (clé côté serveur)             [phase 7]
@@ -71,8 +71,8 @@ Barre inférieure (rail sur grand écran) : **Accueil · Programme · Exercices 
 | Écran | Accès | Phase de contenu |
 |---|---|---|
 | 1. Accueil / tableau de bord | barre | 1 (structure), 6 (vraies statistiques) |
-| 2. Mon programme | barre | 4 |
-| 3. Calendrier | Accueil, Programme | 4 |
+| 2. Mon programme | barre | **4 (fonctionnel)** |
+| 3. Calendrier | Accueil, Programme | **4 (fonctionnel)** |
 | 4. Entraînement en cours | Accueil (mode focus, barre masquée) | 5 |
 | 5. Bibliothèque d'exercices | barre | **3 (fonctionnel)** |
 | 6. Historique | Accueil, Profil | 6 |

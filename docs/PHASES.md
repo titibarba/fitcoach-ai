@@ -5,7 +5,7 @@
 | 1 | Projet, architecture, navigation, interface | ✅ Terminée |
 | 2 | Profil utilisateur et configuration initiale | ✅ Terminée |
 | 3 | Base de données Room et bibliothèque d'exercices (150+) | ✅ Terminée |
-| 4 | Moteur de programmation, planification, calendrier | À faire |
+| 4 | Moteur de programmation, planification, calendrier | ✅ Terminée |
 | 5 | Séance en cours, chronomètre, minuteur, reprise après fermeture | À faire |
 | 6 | Historique et statistiques (graphiques) | À faire |
 | 7 | Assistant IA (texte + voix) et serveur intermédiaire | À faire |
@@ -26,6 +26,46 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 4 — livré et vérifié
+
+**Moteur de programmation** (`core:engine`, Kotlin pur, sans Android ni IA, 45 tests) :
+- Répartition musculation / cardio / mobilité selon les objectifs pondérés par priorité et les préférences.
+- Types de séances : corps entier (1 à 3 séances de musculation), haut/bas du corps (4 et plus), endurance,
+  intervalles (1 par semaine maximum, 2 pour un niveau avancé), mobilité dédiée si l'objectif le justifie.
+- Choix des jours parmi les disponibilités en évitant les jours consécutifs et en séparant les séances
+  sollicitant les mêmes muscles ; marge de récupération toujours préservée.
+- Séances de 15 à 60 minutes construites dans le temps imparti : échauffement, exercices choisis par schéma
+  de mouvement, retour au calme ciblé sur les muscles travaillés.
+- Sécurité : matériel disponible, exclusion des exercices sollicitant une zone signalée, pas de sauts ni
+  d'intervalles intenses pour les débutants et, par prudence, à partir de 60 ans (sauf niveau avancé).
+- Séries, répétitions et repos selon l'objectif (force 4–6, hypertrophie 8–12, endurance 12–15) et le niveau.
+- Bloc de 4 semaines : 3 semaines de construction (mêmes exercices pour mesurer la progression) + 1 semaine allégée.
+- Progression double (répétitions puis charge, +2,5 % haut du corps / +5 % bas du corps, arrondi au matériel),
+  réduction après deux échecs, variante plus difficile au poids du corps, cardio +10 % maximum par semaine.
+  **Aucune augmentation** en cas de douleur, de doute technique, de fatigue ou d'effort maximal.
+- Forme du jour : fatigue modérée → séance allégée ; fatigue importante → récupération active ; symptôme
+  inhabituel → pas d'entraînement, conseil de consulter (911 en cas d'urgence).
+
+**Dans l'application** :
+- Programme généré automatiquement à la fin de l'assistant (ou depuis l'écran Programme).
+- Écran Programme : semaine du bloc, répartition, jours, prochaine séance, séances de la semaine,
+  avertissement si le profil a changé ou si le bloc est terminé, régénération.
+- Calendrier hebdomadaire : séances, jours de repos, navigation entre les semaines.
+- Détail de séance : blocs, doses, effort visé, accès à chaque exercice ; « Je n'ai pas le temps prévu »,
+  « Je suis fatigué », déplacer (jamais dans le passé ni sur un jour déjà pris), sauter / rétablir.
+- Rappels de séance (WorkManager) à l'heure choisie, uniquement les jours de séance ; permission de
+  notification demandée seulement à l'activation.
+- Bugs trouvés par les tests et corrigés : génération annulée à la fin de l'assistant, message de confirmation
+  hors de vue après une action.
+- Tests : 160 tests au total.
+
+## Limites connues de la phase 4
+
+- La progression des charges est calculée par le moteur mais ne sera appliquée qu'avec l'enregistrement des
+  séances (phase 5) ; les premières charges sont choisies par l'utilisateur.
+- Déplacement par sélection de date (pas de glisser-déposer).
+- La forme du jour est saisie depuis la séance ; le journal de récupération complet arrive en phase 8.
 
 ## Phase 3 — livré et vérifié
 

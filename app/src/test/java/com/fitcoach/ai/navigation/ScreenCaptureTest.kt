@@ -57,6 +57,9 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("screen_session_detail")).fetchSemanticsNodes().isEmpty() }
         lazyClick(Routes.PROGRAM, "program_open_calendar")
         waitForScreen(Routes.CALENDAR, 15_000)
+        waitForTag("calendar_week_label", 15_000)
+        eventually(15_000) { compose.onAllNodes(hasTestTag("calendar_today")).fetchSemanticsNodes().isNotEmpty() &&
+            compose.onAllNodes(androidx.compose.ui.test.hasText("Repos", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         capture("10_calendrier")
         click("nav_back")
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("screen_calendar")).fetchSemanticsNodes().isEmpty() }
