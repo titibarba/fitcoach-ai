@@ -67,6 +67,21 @@ fun HomeScreen(onNavigate: (String) -> Unit, viewModel: HomeViewModel = hiltView
     val state by viewModel.state.collectAsStateWithLifecycle()
     val profile = state.profile
     FitCoachScreen(title = "FitCoach AI", screenTag = Routes.HOME) {
+        // Reprise après une fermeture de l'application (ou une sortie de l'écran) pendant une séance.
+        state.workoutInProgress?.let { title ->
+            item {
+                Card(
+                    ContentMaxWidth.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Séance en cours : $title", style = MaterialTheme.typography.titleMedium)
+                        BigPrimaryButton("Reprendre la séance", onClick = { onNavigate(Routes.WORKOUT) },
+                            icon = Icons.Filled.PlayArrow, modifier = Modifier.testTag("home_resume_workout"))
+                    }
+                }
+            }
+        }
         item { HeroCard(profile = profile, onOpenProgram = { onNavigate(Routes.PROGRAM) }) }
         state.nextSession?.let { next ->
             item {

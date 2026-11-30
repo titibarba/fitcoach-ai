@@ -13,6 +13,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.PlayArrow
+import com.fitcoach.ai.core.designsystem.component.BigPrimaryButton
 import androidx.compose.material.icons.filled.EventRepeat
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
@@ -63,6 +65,7 @@ private enum class Dialog { MOVE, DURATION, FATIGUE }
 fun SessionDetailScreen(
     onBack: () -> Unit,
     onOpenExercise: (String) -> Unit,
+    onOpenWorkout: () -> Unit,
     viewModel: SessionDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -96,6 +99,21 @@ fun SessionDetailScreen(
                         AssistChip(onClick = {}, label = { Text(session.status.label) }, modifier = Modifier.testTag("session_status"))
                     }
                     p.notes.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+                }
+            }
+        }
+        if (session.status == ScheduleStatus.PLANNED || state.thisWorkoutInProgress) {
+            item {
+                if (state.otherWorkoutInProgress) {
+                    BigSecondaryButton("Une autre séance est en cours : la reprendre", onClick = onOpenWorkout,
+                        icon = Icons.Filled.PlayArrow, modifier = ContentMaxWidth.fillMaxWidth().testTag("action_resume_other"))
+                } else {
+                    BigPrimaryButton(
+                        if (state.thisWorkoutInProgress) "Reprendre la séance" else "Démarrer la séance",
+                        onClick = { viewModel.start(onOpenWorkout) },
+                        icon = Icons.Filled.PlayArrow,
+                        modifier = ContentMaxWidth.fillMaxWidth().testTag("action_start"),
+                    )
                 }
             }
         }
@@ -150,11 +168,6 @@ fun SessionDetailScreen(
                     } else {
                         OutlinedButton(onClick = viewModel::skip, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("action_skip")) { Text("Sauter cette séance") }
                     }
-                    Text(
-                        "Le suivi en direct de la séance (séries, chronomètre, repos) arrive en phase 5.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
         }

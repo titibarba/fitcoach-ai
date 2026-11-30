@@ -45,7 +45,11 @@ fun FitCoachNavHost(
             Routes.SESSION_DETAIL,
             arguments = listOf(navArgument(Routes.ARG_SCHEDULE_ID) { type = NavType.StringType }),
         ) {
-            SessionDetailScreen(onBack = back, onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) })
+            SessionDetailScreen(
+                onBack = back,
+                onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) },
+                onOpenWorkout = { navController.navigate(Routes.WORKOUT) { launchSingleTop = true } },
+            )
         }
         composable(
             Routes.EXERCISE_DETAIL,

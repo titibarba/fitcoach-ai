@@ -129,20 +129,24 @@ data class SessionDetailUiState(
     val moveOptions: List<Pair<LocalDate, Boolean>> = emptyList(),
     val message: String? = null,
     val stopAdvice: Boolean = false,
+    /** Une autre séance est déjà en cours (reprise plutôt que démarrage). */
+    val otherWorkoutInProgress: Boolean = false,
+    val thisWorkoutInProgress: Boolean = false,
 )
 
 @HiltViewModel
 class SessionDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val planRepository: PlanRepository,
+    private val workoutRepository: com.fitcoach.ai.core.data.repository.WorkoutRepository,
     private val clock: Clock,
 ) : ViewModel() {
     private val id: Long = checkNotNull(savedStateHandle.get<String>(Routes.ARG_SCHEDULE_ID)).toLong()
     private val feedback = MutableStateFlow<Pair<String?, Boolean>>(null to false)
 
     val state: StateFlow<SessionDetailUiState> = combine(
-        planRepository.session(id), planRepository.activePlan, feedback,
-    ) { session, plan, (msg, stop) ->
+        planRepository.session(id), planRepository.activePlan, feedback, workoutRepository.activeWorkout,
+    ) { session, plan, (msg, stop), active ->
         val today = LocalDate.now(clock)
         val taken = plan?.sessions.orEmpty().filter { it.id != id && it.status != ScheduleStatus.SKIPPED }.map { it.date }.toSet()
         SessionDetailUiState(
@@ -151,8 +155,16 @@ class SessionDetailViewModel @Inject constructor(
             moveOptions = (0L until 14L).map { today.plusDays(it) }.map { it to (it !in taken) },
             message = msg,
             stopAdvice = stop,
+            otherWorkoutInProgress = active != null && active.scheduleId != id,
+            thisWorkoutInProgress = active?.scheduleId == id,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SessionDetailUiState())
+
+    /** Démarre la séance (ou reprend celle en cours), puis [onStarted] ouvre l'écran d'entraînement. */
+    fun start(onStarted: () -> Unit) = viewModelScope.launch {
+        workoutRepository.start(id)
+        onStarted()
+    }
 
     fun move(date: LocalDate) = viewModelScope.launch {
         val msg = when (planRepository.moveSession(id, date)) {

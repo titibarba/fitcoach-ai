@@ -15,16 +15,24 @@ import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject
 
-data class HomeUiState(val profile: UserProfile? = null, val nextSession: ScheduledSession? = null, val today: LocalDate = LocalDate.now())
+data class HomeUiState(
+    val profile: UserProfile? = null,
+    val nextSession: ScheduledSession? = null,
+    val today: LocalDate = LocalDate.now(),
+    val workoutInProgress: String? = null,
+)
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     profileRepository: ProfileRepository,
     planRepository: PlanRepository,
+    workoutRepository: com.fitcoach.ai.core.data.repository.WorkoutRepository,
     clock: Clock,
 ) : ViewModel() {
-    val state: StateFlow<HomeUiState> = combine(profileRepository.profile, planRepository.activePlan) { profile, plan ->
+    val state: StateFlow<HomeUiState> = combine(
+        profileRepository.profile, planRepository.activePlan, workoutRepository.activeWorkout,
+    ) { profile, plan, active ->
         val today = LocalDate.now(clock)
-        HomeUiState(profile, plan?.nextSession(today), today)
+        HomeUiState(profile, plan?.nextSession(today), today, active?.title)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 }
