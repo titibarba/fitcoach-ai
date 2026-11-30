@@ -2,6 +2,7 @@ package com.fitcoach.ai.feature.onboarding
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fitcoach.ai.core.data.repository.PlanRepository
 import com.fitcoach.ai.core.data.repository.ProfileRepository
 import com.fitcoach.ai.core.model.ProfileDraft
 import com.fitcoach.ai.core.model.ProfileError
@@ -41,6 +42,7 @@ data class OnboardingUiState(
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
     private val profileRepository: ProfileRepository,
+    private val planRepository: PlanRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(OnboardingUiState())
@@ -76,7 +78,13 @@ class OnboardingViewModel @Inject constructor(
         }
         _state.update { it.copy(saving = true, saveFailed = false) }
         viewModelScope.launch {
-            runCatching { profileRepository.saveProfile(s.draft.toProfile(nowEpochMs)) }
+            runCatching {
+                val profile = s.draft.toProfile(nowEpochMs)
+                // Le programme est généré AVANT l'enregistrement du profil : l'enregistrement déclenche
+                // la navigation vers l'accueil, qui ferme cet écran et annulerait une génération en cours.
+                planRepository.generatePlanFor(profile)
+                profileRepository.saveProfile(profile)
+            }
                 .onFailure { _state.update { it.copy(saving = false, saveFailed = true) } }
         }
     }

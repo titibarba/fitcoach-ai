@@ -249,8 +249,9 @@ val com.fitcoach.ai.core.data.repository.ScheduleStatus.label get() = when (this
 /** Ex. « 3 × 8–12 · repos 1 min 30 · effort 8/10 ». */
 fun com.fitcoach.ai.core.engine.PrescribedExercise.doseLabel(): String = buildList {
     val side = if (perSide) " /côté" else ""
+    val duration = durationSec
     val work = when {
-        durationSec != null -> formatSeconds(durationSec)
+        duration != null -> formatSeconds(duration)
         repsMin != null && repsMin == repsMax -> "$repsMin"
         repsMin != null -> "$repsMin–$repsMax"
         else -> ""

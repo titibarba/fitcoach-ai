@@ -40,6 +40,7 @@ import com.fitcoach.ai.core.designsystem.component.QuickActionTile
 import com.fitcoach.ai.core.designsystem.component.SectionHeader
 import com.fitcoach.ai.core.designsystem.component.StatCard
 import com.fitcoach.ai.core.designsystem.theme.TrainingColors
+import com.fitcoach.ai.feature.session.SessionCard
 import com.fitcoach.ai.navigation.Routes
 import com.fitcoach.ai.ui.ContentMaxWidth
 import com.fitcoach.ai.ui.FitCoachScreen
@@ -63,9 +64,19 @@ private val quickActions = listOf(
 
 @Composable
 fun HomeScreen(onNavigate: (String) -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
-    val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val profile = state.profile
     FitCoachScreen(title = "FitCoach AI", screenTag = Routes.HOME) {
         item { HeroCard(profile = profile, onOpenProgram = { onNavigate(Routes.PROGRAM) }) }
+        state.nextSession?.let { next ->
+            item {
+                SectionHeader(if (next.date == state.today) "Séance du jour" else "Prochaine séance", ContentMaxWidth.fillMaxWidth())
+            }
+            item {
+                SessionCard(next, onClick = { onNavigate(Routes.sessionDetail(next.id)) },
+                    modifier = ContentMaxWidth.testTag("home_next_session"), highlight = next.date == state.today)
+            }
+        }
 
         item { SectionHeader("Cette semaine", ContentMaxWidth.fillMaxWidth()) }
         item {

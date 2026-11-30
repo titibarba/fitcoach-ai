@@ -74,9 +74,10 @@ class NavigationTest : AppTestBase() {
         waitForScreen(Routes.HOME)
         click("nav_${Routes.PROGRAM}")
         waitForScreen(Routes.PROGRAM)
-        click("program_open_calendar")
+        waitForTag("program_next_session")
+        lazyClick(Routes.PROGRAM, "program_open_calendar")
         waitForScreen(Routes.CALENDAR)
-        click("calendar_open_program")
+        click("nav_back")
         waitForScreen(Routes.PROGRAM)
 
         click("nav_${Routes.COACH}")

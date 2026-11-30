@@ -46,7 +46,20 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
     @Test
     fun capture_ecrans() {
         open(Routes.HOME); capture("01_accueil")
-        open(Routes.PROGRAM); capture("02_programme")
+        open(Routes.PROGRAM)
+        waitForTag("program_next_session", 15_000)
+        capture("02_programme")
+        lazyClick(Routes.PROGRAM, "program_next_session")
+        waitForScreen("session_detail", 15_000)
+        waitForTag("session_date", 15_000)
+        capture("09_seance")
+        click("nav_back")
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("screen_session_detail")).fetchSemanticsNodes().isEmpty() }
+        lazyClick(Routes.PROGRAM, "program_open_calendar")
+        waitForScreen(Routes.CALENDAR, 15_000)
+        capture("10_calendrier")
+        click("nav_back")
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("screen_calendar")).fetchSemanticsNodes().isEmpty() }
         open(Routes.COACH); capture("03_coach")
         open(Routes.PROFILE); capture("04_profil")
         lazyClick(Routes.PROFILE, "profile_link_${Routes.SETTINGS}")

@@ -19,6 +19,7 @@ import com.fitcoach.ai.feature.library.LibraryScreen
 import com.fitcoach.ai.feature.nutrition.NutritionScreen
 import com.fitcoach.ai.feature.profile.ProfileScreen
 import com.fitcoach.ai.feature.program.ProgramScreen
+import com.fitcoach.ai.feature.session.SessionDetailScreen
 import com.fitcoach.ai.feature.recovery.RecoveryScreen
 import com.fitcoach.ai.feature.settings.SettingsScreen
 import com.fitcoach.ai.feature.stats.StatsScreen
@@ -40,6 +41,12 @@ fun FitCoachNavHost(
             Routes.PROFILE_EDIT,
             arguments = listOf(navArgument(Routes.ARG_SECTION) { type = NavType.StringType }),
         ) { ProfileEditScreen(onBack = back) }
+        composable(
+            Routes.SESSION_DETAIL,
+            arguments = listOf(navArgument(Routes.ARG_SCHEDULE_ID) { type = NavType.StringType }),
+        ) {
+            SessionDetailScreen(onBack = back, onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) })
+        }
         composable(
             Routes.EXERCISE_DETAIL,
             arguments = listOf(navArgument(Routes.ARG_EXERCISE_ID) { type = NavType.StringType }),

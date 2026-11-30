@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
+import com.fitcoach.ai.core.model.UserProfile
 import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject
@@ -65,6 +66,8 @@ interface PlanRepository {
     val activePlan: Flow<ActivePlan?>
     fun session(id: Long): Flow<ScheduledSession?>
     suspend fun generatePlan(startDate: LocalDate? = null): GenerationResult
+    /** Génère à partir d'un profil fourni (utile avant qu'il soit enregistré). */
+    suspend fun generatePlanFor(profile: UserProfile, startDate: LocalDate? = null): GenerationResult.Generated
     suspend fun moveSession(id: Long, newDate: LocalDate): MoveResult
     suspend fun setStatus(id: Long, status: ScheduleStatus)
     suspend fun adaptDuration(id: Long, minutes: Int)
@@ -115,6 +118,10 @@ class OfflinePlanRepository @Inject constructor(
 
     override suspend fun generatePlan(startDate: LocalDate?): GenerationResult {
         val profile = profileRepository.profile.first() ?: return GenerationResult.NoProfile
+        return generatePlanFor(profile, startDate)
+    }
+
+    override suspend fun generatePlanFor(profile: UserProfile, startDate: LocalDate?): GenerationResult.Generated {
         val catalog = exerciseRepository.exercises.first()
         val start = startDate ?: today()
         val plan = PlanGenerator(catalog).generate(profile, start)

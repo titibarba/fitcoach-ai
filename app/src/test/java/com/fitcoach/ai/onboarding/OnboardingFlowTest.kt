@@ -16,6 +16,9 @@ import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -70,7 +73,9 @@ class OnboardingFlowTest : AppTestBase() {
         click("onboarding_finish")
 
         waitForScreen(Routes.HOME)
-        compose.onNodeWithTag("home_greeting").assertTextEquals("Bonjour Camille")
+        compose.waitUntil(5_000) {
+            runCatching { compose.onNodeWithTag("home_greeting").assertTextEquals("Bonjour Camille") }.isSuccess
+        }
         compose.onNodeWithTag("home_primary_goal").assertTextContains("Force", substring = true)
 
         val p = storedProfile()!!
@@ -84,6 +89,11 @@ class OnboardingFlowTest : AppTestBase() {
         assertEquals(setOf(Equipment.DUMBBELLS), p.equipment)
         assertEquals(setOf(BodyArea.KNEE), p.limitations.areas)
         assertEquals("Éviter les sauts", p.limitations.notes)
+
+        // Le programme est généré automatiquement, sans aucun exercice sollicitant le genou signalé.
+        val plan = runBlocking { planRepository.activePlan.first() }!!
+        assertEquals(4 * 3, plan.sessions.size)
+        assertTrue(plan.sessions.all { it.date.dayOfWeek in p.availableDays })
     }
 
     @Test

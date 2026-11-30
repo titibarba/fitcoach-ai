@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ActivityScenario
+import com.fitcoach.ai.core.data.repository.PlanRepository
 import com.fitcoach.ai.core.data.repository.ProfileRepository
 import com.fitcoach.ai.core.model.Equipment
 import com.fitcoach.ai.core.model.FitnessGoalType
@@ -46,6 +47,12 @@ abstract class AppTestBase {
     @Inject
     lateinit var profileRepository: ProfileRepository
 
+    @Inject
+    lateinit var planRepository: PlanRepository
+
+    /** Génère aussi le programme (comme à la fin de l'assistant). */
+    protected open val seedPlan: Boolean = true
+
     protected open val seedProfile: UserProfile? = TestProfiles.sample
 
     private var scenario: ActivityScenario<MainActivity>? = null
@@ -53,7 +60,12 @@ abstract class AppTestBase {
     @Before
     fun launchApp() {
         hiltRule.inject()
-        seedProfile?.let { runBlocking { profileRepository.saveProfile(it) } }
+        seedProfile?.let {
+            runBlocking {
+                profileRepository.saveProfile(it)
+                if (seedPlan) planRepository.generatePlan()
+            }
+        }
         scenario = ActivityScenario.launch(MainActivity::class.java)
     }
 
