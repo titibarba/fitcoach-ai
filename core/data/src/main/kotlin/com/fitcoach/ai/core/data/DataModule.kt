@@ -9,6 +9,10 @@ import com.fitcoach.ai.core.data.repository.ProfileRepository
 import com.fitcoach.ai.core.data.security.KeystoreSensitiveDataCipher
 import com.fitcoach.ai.core.data.security.SensitiveDataCipher
 import dagger.Binds
+import dagger.Provides
+import java.time.Clock
+import com.fitcoach.ai.core.data.repository.OfflinePlanRepository
+import com.fitcoach.ai.core.data.repository.PlanRepository
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
@@ -26,6 +30,16 @@ abstract class DataModule {
 
     @Binds
     abstract fun bindCatalogSource(impl: AssetExerciseCatalogSource): ExerciseCatalogSource
+
+    @Binds
+    abstract fun bindPlanRepository(impl: OfflinePlanRepository): PlanRepository
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+object ClockModule {
+    @Provides
+    fun provideClock(): Clock = Clock.systemDefaultZone()
 }
 
 @Module

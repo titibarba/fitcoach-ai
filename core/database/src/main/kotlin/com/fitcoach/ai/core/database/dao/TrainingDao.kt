@@ -3,6 +3,8 @@ package com.fitcoach.ai.core.database.dao
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
+import androidx.room.Update
 import androidx.room.Upsert
 import com.fitcoach.ai.core.database.entity.BodyMeasurementEntity
 import com.fitcoach.ai.core.database.entity.ExerciseSetEntity
@@ -39,6 +41,45 @@ interface TrainingDao {
 
     @Query("SELECT * FROM workout_session WHERE id = :id")
     suspend fun getSession(id: Long): WorkoutSessionEntity?
+
+    // --- Programme et calendrier ---
+
+    @Query("SELECT * FROM workout_plan WHERE is_active = 1 ORDER BY id DESC LIMIT 1")
+    fun observeActivePlan(): Flow<WorkoutPlanEntity?>
+
+    @Query("SELECT * FROM workout_plan WHERE is_active = 1 ORDER BY id DESC LIMIT 1")
+    suspend fun getActivePlan(): WorkoutPlanEntity?
+
+    @Query("UPDATE workout_plan SET is_active = 0 WHERE is_active = 1")
+    suspend fun deactivatePlans()
+
+    @Query("DELETE FROM workout_schedule WHERE plan_id = :planId AND status = 'PLANNED' AND epoch_day >= :fromEpochDay")
+    suspend fun deletePlannedFrom(planId: Long, fromEpochDay: Long)
+
+    @Insert suspend fun insertSchedules(schedules: List<WorkoutScheduleEntity>)
+
+    @Query("SELECT * FROM workout_schedule WHERE plan_id = :planId ORDER BY epoch_day")
+    fun observeSchedules(planId: Long): Flow<List<WorkoutScheduleEntity>>
+
+    @Query("SELECT * FROM workout_schedule WHERE id = :id")
+    fun observeSchedule(id: Long): Flow<WorkoutScheduleEntity?>
+
+    @Query("SELECT * FROM workout_schedule WHERE id = :id")
+    suspend fun getSchedule(id: Long): WorkoutScheduleEntity?
+
+    @Query("SELECT COUNT(*) FROM workout_schedule WHERE plan_id = :planId AND epoch_day = :epochDay AND id != :exceptId AND status != 'SKIPPED'")
+    suspend fun countOnDay(planId: Long, epochDay: Long, exceptId: Long): Int
+
+    @Update suspend fun updateSchedule(schedule: WorkoutScheduleEntity)
+
+    @Transaction
+    suspend fun replaceActivePlan(plan: WorkoutPlanEntity, schedules: (Long) -> List<WorkoutScheduleEntity>, todayEpochDay: Long): Long {
+        getActivePlan()?.let { old -> deletePlannedFrom(old.id, todayEpochDay) }
+        deactivatePlans()
+        val id = insertPlan(plan)
+        insertSchedules(schedules(id))
+        return id
+    }
 }
 
 @Dao

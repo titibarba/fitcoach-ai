@@ -27,6 +27,7 @@ dependencies {
     api(project(":core:model"))
     api(project(":core:database"))
     api(project(":core:datastore"))
+    api(project(":core:engine"))
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
