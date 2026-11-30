@@ -21,6 +21,7 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,8 +44,13 @@ fun FitCoachScreen(
 ) {
     Scaffold(
         modifier = Modifier.testTag("screen_$screenTag"),
-        // Les écrans principaux laissent la barre de navigation gérer le bas de l'écran.
-        contentWindowInsets = if (onBack == null) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
+        // Avec la barre inférieure, c'est elle qui gère le bas de l'écran ; avec le rail (tablette,
+        // paysage) ou sans navigation, l'écran doit lui-même éviter la barre système Android.
+        contentWindowInsets = if (LocalNavigationSuiteType.current == NavigationSuiteType.NavigationBar) {
+            WindowInsets(0)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
+        },
         topBar = {
             TopAppBar(
                 title = { Text(title, style = MaterialTheme.typography.headlineSmall) },

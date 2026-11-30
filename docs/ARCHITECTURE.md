@@ -74,7 +74,7 @@ Barre inférieure (rail sur grand écran) : **Accueil · Programme · Exercices 
 | 2. Mon programme | barre | 4 |
 | 3. Calendrier | Accueil, Programme | 4 |
 | 4. Entraînement en cours | Accueil (mode focus, barre masquée) | 5 |
-| 5. Bibliothèque d'exercices | barre | 3 |
+| 5. Bibliothèque d'exercices | barre | **3 (fonctionnel)** |
 | 6. Historique | Accueil, Profil | 6 |
 | 7. Statistiques | Accueil, Profil, Historique | 6 |
 | 8. Coach IA | barre | 7 |
@@ -86,10 +86,20 @@ Barre inférieure (rail sur grand écran) : **Accueil · Programme · Exercices 
 Les écrans secondaires masquent la barre de navigation et affichent une flèche de retour.
 Depuis un écran secondaire, un lien vers un écran principal déjà présent dans la pile y revient (pas de doublon).
 
-## 6. Données (prévision phase 3)
+## 6. Données
 
-Entités Room : `UserProfile`, `FitnessGoal`, `Exercise`, `WorkoutPlan`, `WorkoutSession`, `ExerciseSet`,
-`WorkoutSchedule`, `RecoveryLog`, `BodyMeasurement`, `PersonalRecord`, `UserPreferences`.
+Entités Room (schéma v2) : `UserProfile`, `FitnessGoal`, `Exercise`, `WorkoutPlan`, `WorkoutSession`,
+`ExerciseSet`, `WorkoutSchedule`, `RecoveryLog`, `BodyMeasurement`, `PersonalRecord`, `UserPreferences`.
+
+```
+user_profile 1──n fitness_goal                (CASCADE)
+workout_plan 1──n workout_schedule            (CASCADE)
+workout_schedule 1──n workout_session         (SET NULL : l'historique survit au programme)
+workout_session 1──n exercise_set             (CASCADE)
+exercise 1──n exercise_set                    (RESTRICT : un exercice utilisé n'est jamais supprimé)
+exercise 1──n personal_record                 (CASCADE, unique par exercice et type)
+recovery_log                                  (unique par jour, notes chiffrées)
+```
 Schémas exportés en JSON (`room.schemaLocation`) et migrations testées avec `MigrationTestHelper`
 pour éviter toute perte de données lors des mises à jour.
 

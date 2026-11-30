@@ -2,7 +2,10 @@ package com.fitcoach.ai.navigation
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fitcoach.ai.AppTestBase
@@ -49,6 +52,29 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         lazyClick(Routes.PROFILE, "profile_link_${Routes.SETTINGS}")
         waitForScreen(Routes.SETTINGS)
         capture("05_parametres")
+        click("nav_back")
+        open(Routes.LIBRARY)
+        compose.waitUntil(5_000) {
+            runCatching { compose.onNodeWithTag("library_count").assertTextContains("sur 153", substring = true) }.isSuccess
+        }
+        capture("06_bibliotheque")
+        openExercise("bulgarian_split_squat"); capture("07_fiche_musculation")
+    }
+
+    @Test
+    fun capture_fiche_cardio() {
+        open(Routes.LIBRARY)
+        compose.waitUntil(10_000) {
+            runCatching { compose.onNodeWithTag("library_count").assertTextContains("sur 153", substring = true) }.isSuccess
+        }
+        openExercise("easy_run"); capture("08_fiche_cardio")
+    }
+
+    private fun openExercise(id: String) {
+        lazyClick(Routes.LIBRARY, "exercise_$id")
+        // Le rendu natif des captures est plus lent : attente plus longue.
+        waitForScreen("exercise_detail", 15_000)
+        waitForTag("muscle_map", 15_000)
     }
 }
 

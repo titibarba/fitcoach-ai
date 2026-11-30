@@ -30,6 +30,10 @@ object Routes {
     const val ONBOARDING = "onboarding"
     const val PROFILE_EDIT = "profile_edit/{section}"
     const val ARG_SECTION = "section"
+    const val EXERCISE_DETAIL = "exercise/{exerciseId}"
+    const val ARG_EXERCISE_ID = "exerciseId"
+
+    fun exerciseDetail(id: String) = "exercise/$id"
 
     fun profileEdit(section: com.fitcoach.ai.core.model.ProfileSection) = "profile_edit/${section.name}"
 

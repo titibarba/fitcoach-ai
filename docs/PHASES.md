@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | Projet, architecture, navigation, interface | ✅ Terminée |
 | 2 | Profil utilisateur et configuration initiale | ✅ Terminée |
-| 3 | Base de données Room et bibliothèque d'exercices (150+) | À faire |
+| 3 | Base de données Room et bibliothèque d'exercices (150+) | ✅ Terminée |
 | 4 | Moteur de programmation, planification, calendrier | À faire |
 | 5 | Séance en cours, chronomètre, minuteur, reprise après fermeture | À faire |
 | 6 | Historique et statistiques (graphiques) | À faire |
@@ -26,6 +26,37 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 3 — livré et vérifié
+
+- **Schéma Room v2** : 11 entités — `UserProfile`, `FitnessGoal`, `Exercise`, `WorkoutPlan`,
+  `WorkoutSchedule`, `WorkoutSession`, `ExerciseSet`, `PersonalRecord`, `RecoveryLog`, `BodyMeasurement`,
+  `UserPreferences` (préférences d'entraînement et consentements). Clés étrangères (cascade sur les séries,
+  `SET_NULL` pour garder l'historique quand un programme est supprimé, `RESTRICT` pour ne jamais perdre
+  un exercice utilisé), index, contraintes d'unicité (une série par position, un record par type, un journal par jour).
+- **Migration automatique 1 → 2** validée contre le schéma exporté, avec conservation du profil.
+- **153 exercices** en français (78 musculation, 14 gainage, 24 cardio, 37 mobilité/étirements/stabilité) :
+  nom français et anglais, description, muscle principal et secondaires, difficulté, matériel, 3 à 5 étapes,
+  erreurs fréquentes, variante simplifiée et avancée, séries/répétitions ou durée, repos, schéma de mouvement
+  et articulations sollicitées (pour le moteur de la phase 4).
+- Catalogue généré et **validé** par `tools/exercise_catalog/generate.py` ; installé et mis à jour
+  automatiquement sans toucher aux exercices personnels ni à ceux présents dans l'historique.
+- **Bibliothèque** : recherche tolérante aux accents (français et anglais), filtres catégorie, muscle,
+  matériel (tout / mon matériel / sans matériel), difficulté, réinitialisation.
+- **Fiche exercice** : illustration vectorielle des muscles (face/dos), recommandation de départ, exécution,
+  erreurs, variantes cliquables, **avertissement si l'exercice sollicite une zone signalée** dans les limitations,
+  matériel manquant d'après le profil.
+- **Exportation des données** (JSON lisible, champs chiffrés exportés en clair pour l'utilisateur) via le
+  sélecteur de fichiers Android — aucune permission de stockage.
+- Correction : sur tablette et en paysage (rail de navigation), le bas des listes ne passe plus sous la barre système.
+- Tests : 95 tests (filtres, DAO, contraintes, migration, catalogue réel, export, bibliothèque, fiches, tablette).
+
+## Limites connues de la phase 3
+
+- Pas de photos ni de vidéos : illustrations schématiques dessinées dans l'application (choix validé).
+- Création d'exercices personnels : la base la prévoit, l'écran viendra plus tard.
+- La recommandation de séries et répétitions d'une fiche est une valeur de départ ; l'adaptation
+  personnalisée arrive avec le moteur (phase 4).
 
 ## Phase 2 — livré et vérifié
 

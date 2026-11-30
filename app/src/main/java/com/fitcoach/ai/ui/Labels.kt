@@ -148,3 +148,71 @@ val ProfileError.message get() = when (this) {
     ProfileError.SESSIONS_OUT_OF_RANGE -> "Le nombre de séances doit tenir dans vos journées disponibles"
     ProfileError.NOTES_TOO_LONG -> "${ProfileLimits.NOTES_MAX} caractères maximum"
 }
+
+val com.fitcoach.ai.core.model.MuscleGroup.label get() = when (this) {
+    com.fitcoach.ai.core.model.MuscleGroup.CHEST -> "Pectoraux"
+    com.fitcoach.ai.core.model.MuscleGroup.LATS -> "Grands dorsaux"
+    com.fitcoach.ai.core.model.MuscleGroup.UPPER_BACK -> "Haut du dos"
+    com.fitcoach.ai.core.model.MuscleGroup.TRAPS -> "Trapèzes"
+    com.fitcoach.ai.core.model.MuscleGroup.SHOULDERS -> "Épaules"
+    com.fitcoach.ai.core.model.MuscleGroup.BICEPS -> "Biceps"
+    com.fitcoach.ai.core.model.MuscleGroup.TRICEPS -> "Triceps"
+    com.fitcoach.ai.core.model.MuscleGroup.FOREARMS -> "Avant-bras"
+    com.fitcoach.ai.core.model.MuscleGroup.ABS -> "Abdominaux"
+    com.fitcoach.ai.core.model.MuscleGroup.OBLIQUES -> "Obliques"
+    com.fitcoach.ai.core.model.MuscleGroup.LOWER_BACK -> "Bas du dos"
+    com.fitcoach.ai.core.model.MuscleGroup.GLUTES -> "Fessiers"
+    com.fitcoach.ai.core.model.MuscleGroup.QUADS -> "Quadriceps"
+    com.fitcoach.ai.core.model.MuscleGroup.HAMSTRINGS -> "Ischio-jambiers"
+    com.fitcoach.ai.core.model.MuscleGroup.ADDUCTORS -> "Adducteurs"
+    com.fitcoach.ai.core.model.MuscleGroup.HIP_ABDUCTORS -> "Moyens fessiers"
+    com.fitcoach.ai.core.model.MuscleGroup.CALVES -> "Mollets"
+    com.fitcoach.ai.core.model.MuscleGroup.HIP_FLEXORS -> "Fléchisseurs de hanche"
+    com.fitcoach.ai.core.model.MuscleGroup.NECK -> "Cou"
+    com.fitcoach.ai.core.model.MuscleGroup.CARDIO -> "Système cardiovasculaire"
+    com.fitcoach.ai.core.model.MuscleGroup.FULL_BODY -> "Corps entier"
+}
+
+val com.fitcoach.ai.core.model.ExerciseCategory.label get() = when (this) {
+    com.fitcoach.ai.core.model.ExerciseCategory.STRENGTH -> "Musculation"
+    com.fitcoach.ai.core.model.ExerciseCategory.CARDIO -> "Cardio"
+    com.fitcoach.ai.core.model.ExerciseCategory.MOBILITY -> "Mobilité"
+    com.fitcoach.ai.core.model.ExerciseCategory.CORE -> "Gainage"
+}
+
+val com.fitcoach.ai.core.model.EquipmentFilter.label get() = when (this) {
+    com.fitcoach.ai.core.model.EquipmentFilter.ANY -> "Tout matériel"
+    com.fitcoach.ai.core.model.EquipmentFilter.MY_EQUIPMENT -> "Mon matériel"
+    com.fitcoach.ai.core.model.EquipmentFilter.NO_EQUIPMENT -> "Sans matériel"
+}
+
+fun difficultyLabel(level: Int) = when (level) {
+    1 -> "Débutant"; 2 -> "Intermédiaire"; else -> "Avancé"
+}
+
+fun formatSeconds(totalSec: Int): String = when {
+    totalSec < 60 -> "$totalSec s"
+    totalSec % 60 == 0 -> "${totalSec / 60} min"
+    else -> "${totalSec / 60} min ${totalSec % 60}"
+}
+
+/** Ex. « 3 séries × 8–12 répétitions par côté » ou « 1 × 20–40 min ». */
+fun com.fitcoach.ai.core.model.Exercise.doseLabel(): String {
+    val side = if (perSide) " par côté" else ""
+    return when (measurement) {
+        com.fitcoach.ai.core.model.Measurement.REPS -> {
+            val reps = if (repsMin == repsMax) "$repsMin" else "$repsMin–$repsMax"
+            "$sets ${if (sets > 1) "séries" else "série"} × $reps répétitions$side"
+        }
+        com.fitcoach.ai.core.model.Measurement.DURATION -> {
+            val lo = durationMinSec ?: 0
+            val hi = durationMaxSec ?: lo
+            val range = if (lo == hi) formatSeconds(lo)
+            else if (lo % 60 == 0 && hi % 60 == 0) "${lo / 60}–${hi / 60} min" else "$lo–$hi s"
+            if (sets == 1) "$range$side" else "$sets × $range$side"
+        }
+    }
+}
+
+fun com.fitcoach.ai.core.model.Exercise.equipmentLabel(): String =
+    if (equipment.isEmpty()) "Sans matériel" else equipment.sorted().joinToString(", ") { it.label }

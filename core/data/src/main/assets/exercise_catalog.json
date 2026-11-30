@@ -1,0 +1,6769 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "push_up",
+   "nameFr": "Pompes",
+   "nameEn": "Push-up",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS",
+    "ABS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Exercice de poussée fondamental au poids du corps pour les pectoraux, les triceps et le gainage.",
+   "instructions": [
+    "Placez les mains au sol, un peu plus larges que les épaules, bras tendus.",
+    "Alignez la tête, le bassin et les talons ; serrez les fessiers et les abdominaux.",
+    "Descendez la poitrine vers le sol en gardant les coudes à environ 45° du corps.",
+    "Poussez dans le sol pour revenir bras tendus sans casser l'alignement."
+   ],
+   "commonMistakes": [
+    "Bassin qui s'affaisse ou fesses trop hautes",
+    "Coudes écartés à 90° du corps",
+    "Amplitude partielle"
+   ],
+   "easierVariant": {
+    "exerciseId": "knee_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "decline_push_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "knee_push_up",
+   "nameFr": "Pompes sur les genoux",
+   "nameEn": "Knee push-up",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Version allégée de la pompe, idéale pour apprendre le mouvement avec une bonne technique.",
+   "instructions": [
+    "Mettez-vous à genoux, mains au sol sous les épaules, un peu plus larges.",
+    "Alignez genoux, bassin et tête ; gainez le ventre.",
+    "Descendez la poitrine vers le sol en contrôlant le mouvement.",
+    "Poussez pour revenir en position haute."
+   ],
+   "commonMistakes": [
+    "Fesses en arrière (le bassin plie)",
+    "Tête qui avance vers le sol avant la poitrine"
+   ],
+   "easierVariant": {
+    "exerciseId": "incline_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "push_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST"
+   ]
+  },
+  {
+   "id": "incline_push_up",
+   "nameFr": "Pompes inclinées",
+   "nameEn": "Incline push-up",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Pompes les mains surélevées (table, plan de travail, banc) : plus la surface est haute, plus c'est facile.",
+   "instructions": [
+    "Placez les mains sur une surface stable à hauteur de hanches, bras tendus.",
+    "Reculez les pieds pour former une ligne droite des épaules aux talons.",
+    "Amenez la poitrine vers le bord en gardant le corps gainé.",
+    "Repoussez jusqu'aux bras tendus."
+   ],
+   "commonMistakes": [
+    "Surface instable ou glissante",
+    "Hanches qui plient"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Pompes contre un mur"
+   },
+   "harderVariant": {
+    "exerciseId": "knee_push_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST"
+   ]
+  },
+  {
+   "id": "decline_push_up",
+   "nameFr": "Pompes déclinées",
+   "nameEn": "Decline push-up",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "TRICEPS",
+    "ABS"
+   ],
+   "difficulty": 3,
+   "equipment": [],
+   "description": "Pompes les pieds surélevés, qui augmentent la charge sur le haut des pectoraux et les épaules.",
+   "instructions": [
+    "Posez les pieds sur une chaise ou un banc stable, mains au sol.",
+    "Gainez fortement pour garder le corps aligné.",
+    "Descendez la poitrine vers le sol de façon contrôlée.",
+    "Poussez pour revenir bras tendus."
+   ],
+   "commonMistakes": [
+    "Bas du dos creusé",
+    "Descente trop rapide"
+   ],
+   "easierVariant": {
+    "exerciseId": "push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Pompes déclinées avec pause de 2 secondes en bas"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "diamond_push_up",
+   "nameFr": "Pompes diamant",
+   "nameEn": "Diamond push-up",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "CHEST",
+    "SHOULDERS"
+   ],
+   "difficulty": 3,
+   "equipment": [],
+   "description": "Pompes mains rapprochées qui ciblent fortement les triceps.",
+   "instructions": [
+    "Placez les mains sous la poitrine, pouces et index formant un losange.",
+    "Gainez le corps en ligne droite.",
+    "Descendez en gardant les coudes près du corps.",
+    "Poussez jusqu'aux bras tendus."
+   ],
+   "commonMistakes": [
+    "Coudes qui s'écartent",
+    "Poignets douloureux : réduire l'amplitude ou rapprocher moins les mains"
+   ],
+   "easierVariant": {
+    "exerciseId": "knee_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Pompes diamant pieds surélevés"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST",
+    "ELBOW"
+   ]
+  },
+  {
+   "id": "db_bench_press",
+   "nameFr": "Développé couché aux haltères",
+   "nameEn": "Dumbbell bench press",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS",
+    "BENCH"
+   ],
+   "description": "Mouvement de base pour les pectoraux, avec une amplitude plus libre qu'à la barre.",
+   "instructions": [
+    "Allongez-vous sur le banc, pieds à plat, un haltère dans chaque main au-dessus de la poitrine.",
+    "Rapprochez légèrement les omoplates et gardez-les serrées.",
+    "Descendez les haltères sur les côtés de la poitrine, coudes à environ 45°.",
+    "Poussez vers le haut en rapprochant légèrement les haltères."
+   ],
+   "commonMistakes": [
+    "Coudes à 90° du buste",
+    "Fesses qui décollent du banc",
+    "Charge trop lourde au détriment du contrôle"
+   ],
+   "easierVariant": {
+    "exerciseId": "push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_bench_press",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "bb_bench_press",
+   "nameFr": "Développé couché à la barre",
+   "nameEn": "Barbell bench press",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "BARBELL",
+    "BENCH"
+   ],
+   "description": "Exercice de force de référence pour le haut du corps. Utilisez des sécurités ou un partenaire.",
+   "instructions": [
+    "Allongez-vous, yeux sous la barre, pieds ancrés au sol.",
+    "Saisissez la barre un peu plus large que les épaules, omoplates serrées.",
+    "Descendez la barre contrôlée jusqu'au bas des pectoraux.",
+    "Poussez la barre vers le haut et légèrement vers l'arrière."
+   ],
+   "commonMistakes": [
+    "Rebond de la barre sur la poitrine",
+    "Poignets cassés vers l'arrière",
+    "Absence de sécurités"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_bench_press",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Développé couché avec pause sur la poitrine"
+   },
+   "measurement": "REPS",
+   "sets": 4,
+   "repsMin": 5,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 150,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER",
+    "WRIST"
+   ]
+  },
+  {
+   "id": "db_incline_press",
+   "nameFr": "Développé incliné aux haltères",
+   "nameEn": "Incline dumbbell press",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "TRICEPS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS",
+    "BENCH"
+   ],
+   "description": "Développé sur banc incliné (30 à 45°) qui insiste sur le haut des pectoraux.",
+   "instructions": [
+    "Réglez le banc entre 30 et 45°, haltères au-dessus des épaules.",
+    "Gardez les omoplates serrées et le dos en appui.",
+    "Descendez les haltères vers le haut de la poitrine.",
+    "Poussez vers le haut sans verrouiller brutalement les coudes."
+   ],
+   "commonMistakes": [
+    "Banc trop incliné (devient un développé épaules)",
+    "Dos qui se cambre excessivement"
+   ],
+   "easierVariant": {
+    "exerciseId": "incline_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Développé incliné à la barre"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "db_fly",
+   "nameFr": "Écarté couché aux haltères",
+   "nameEn": "Dumbbell fly",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "SHOULDERS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS",
+    "BENCH"
+   ],
+   "description": "Exercice d'isolation des pectoraux en ouverture, à faire avec des charges modérées.",
+   "instructions": [
+    "Allongé sur le banc, haltères au-dessus de la poitrine, coudes légèrement fléchis.",
+    "Ouvrez les bras en arc de cercle jusqu'à sentir l'étirement des pectoraux.",
+    "Gardez le même angle de coude pendant tout le mouvement.",
+    "Ramenez les haltères au-dessus de la poitrine en serrant les pectoraux."
+   ],
+   "commonMistakes": [
+    "Descendre trop bas et forcer sur l'épaule",
+    "Plier les coudes (devient un développé)"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Écarté avec élastique"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Écarté sur banc incliné"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "machine_chest_press",
+   "nameFr": "Développé poitrine à la machine",
+   "nameEn": "Machine chest press",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Développé guidé, sûr et simple pour progresser en charge.",
+   "instructions": [
+    "Réglez le siège pour que les poignées soient à hauteur du milieu de la poitrine.",
+    "Dos en appui, omoplates serrées.",
+    "Poussez les poignées jusqu'aux bras presque tendus.",
+    "Revenez lentement sans laisser la charge retomber."
+   ],
+   "commonMistakes": [
+    "Siège mal réglé",
+    "Épaules qui avancent en fin de poussée"
+   ],
+   "easierVariant": {
+    "exerciseId": "incline_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "db_bench_press",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "band_chest_press",
+   "nameFr": "Développé poitrine à l'élastique",
+   "nameEn": "Band chest press",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PUSH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Poussée horizontale à l'élastique, accrochée dans le dos ou à un point fixe.",
+   "instructions": [
+    "Passez l'élastique dans votre dos ou fixez-le derrière vous à hauteur de poitrine.",
+    "Tenez une poignée dans chaque main, coudes à 45°.",
+    "Poussez vers l'avant jusqu'aux bras tendus.",
+    "Revenez lentement en contrôlant la tension."
+   ],
+   "commonMistakes": [
+    "Ancrage peu solide",
+    "Retour trop rapide"
+   ],
+   "easierVariant": {
+    "exerciseId": "incline_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "push_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "dips",
+   "nameFr": "Dips aux barres parallèles",
+   "nameEn": "Parallel bar dips",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PUSH",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "CHEST",
+    "SHOULDERS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Exercice exigeant au poids du corps pour les triceps et le bas des pectoraux (barres parallèles ou station de dips).",
+   "instructions": [
+    "En appui sur les barres, bras tendus, épaules basses.",
+    "Descendez en fléchissant les coudes, buste légèrement penché vers l'avant.",
+    "Arrêtez-vous lorsque les bras sont à peu près parallèles au sol.",
+    "Poussez pour revenir bras tendus."
+   ],
+   "commonMistakes": [
+    "Descendre trop bas (stress sur l'épaule)",
+    "Épaules qui remontent vers les oreilles"
+   ],
+   "easierVariant": {
+    "exerciseId": "bench_dip",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Dips lestés"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 120,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER",
+    "ELBOW"
+   ]
+  },
+  {
+   "id": "pull_up",
+   "nameFr": "Tractions en pronation",
+   "nameEn": "Pull-up",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PULL",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "BICEPS",
+    "UPPER_BACK",
+    "FOREARMS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "PULL_UP_BAR"
+   ],
+   "description": "Exercice roi pour le dos : tirer le corps vers une barre, paumes vers l'avant.",
+   "instructions": [
+    "Suspendez-vous à la barre, mains un peu plus larges que les épaules, paumes vers l'avant.",
+    "Abaissez les épaules et gainez le corps.",
+    "Tirez les coudes vers les hanches jusqu'à passer le menton au-dessus de la barre.",
+    "Redescendez lentement jusqu'aux bras tendus."
+   ],
+   "commonMistakes": [
+    "Balancer le corps pour s'aider",
+    "Amplitude incomplète",
+    "Épaules qui montent vers les oreilles"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_assisted_pull_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Tractions lestées"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 4,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 150,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER",
+    "ELBOW"
+   ]
+  },
+  {
+   "id": "chin_up",
+   "nameFr": "Tractions en supination",
+   "nameEn": "Chin-up",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PULL",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "BICEPS",
+    "UPPER_BACK"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "PULL_UP_BAR"
+   ],
+   "description": "Traction paumes vers soi, qui sollicite davantage les biceps et est souvent plus accessible.",
+   "instructions": [
+    "Suspendez-vous, mains à largeur d'épaules, paumes vers vous.",
+    "Engagez les épaules vers le bas.",
+    "Tirez jusqu'à amener le menton au-dessus de la barre.",
+    "Redescendez de façon contrôlée."
+   ],
+   "commonMistakes": [
+    "Mouvement saccadé",
+    "Ne pas descendre jusqu'en bas"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_assisted_pull_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "pull_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 4,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 150,
+   "perSide": false,
+   "stressedAreas": [
+    "ELBOW",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "band_assisted_pull_up",
+   "nameFr": "Tractions assistées à l'élastique",
+   "nameEn": "Band-assisted pull-up",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PULL",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "BICEPS",
+    "UPPER_BACK"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "PULL_UP_BAR",
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Traction allégée grâce à un élastique fixé à la barre, sous les genoux ou les pieds.",
+   "instructions": [
+    "Accrochez solidement l'élastique à la barre et placez un genou ou un pied dedans.",
+    "Saisissez la barre, épaules basses.",
+    "Tirez jusqu'au menton au-dessus de la barre.",
+    "Redescendez lentement ; diminuez la force de l'élastique au fil des semaines."
+   ],
+   "commonMistakes": [
+    "Élastique mal fixé",
+    "Rebondir en bas grâce à l'élastique"
+   ],
+   "easierVariant": {
+    "exerciseId": "inverted_row",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "chin_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 120,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "inverted_row",
+   "nameFr": "Rowing inversé",
+   "nameEn": "Inverted row",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PULL",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "LATS",
+    "BICEPS",
+    "ABS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "PULL_UP_BAR"
+   ],
+   "description": "Tirage horizontal au poids du corps sous une barre basse ou une table très solide.",
+   "instructions": [
+    "Allongez-vous sous une barre placée à hauteur de hanches, bras tendus.",
+    "Gardez le corps droit des épaules aux talons.",
+    "Tirez la poitrine vers la barre en serrant les omoplates.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Hanches qui tombent",
+    "Tirer avec le cou"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_row",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Rowing inversé pieds surélevés"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "db_one_arm_row",
+   "nameFr": "Rowing unilatéral à l'haltère",
+   "nameEn": "One-arm dumbbell row",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PULL",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "UPPER_BACK",
+    "BICEPS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "DUMBBELLS",
+    "BENCH"
+   ],
+   "description": "Tirage d'un bras en appui sur un banc, très efficace pour le dos et sûr pour le bas du dos.",
+   "instructions": [
+    "Posez un genou et une main sur le banc, dos plat.",
+    "Tenez l'haltère bras tendu sous l'épaule.",
+    "Tirez le coude vers la hanche en gardant le buste immobile.",
+    "Redescendez lentement jusqu'à l'étirement."
+   ],
+   "commonMistakes": [
+    "Rotation du buste pour tricher",
+    "Dos arrondi"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_row",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_row",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "bb_row",
+   "nameFr": "Rowing buste penché à la barre",
+   "nameEn": "Barbell bent-over row",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PULL",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "LATS",
+    "BICEPS",
+    "LOWER_BACK"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "BARBELL"
+   ],
+   "description": "Tirage lourd buste penché pour l'épaisseur du dos ; exige un bon gainage du bas du dos.",
+   "instructions": [
+    "Debout, genoux fléchis, penchez le buste à environ 45° en gardant le dos plat.",
+    "Laissez pendre la barre bras tendus, prise un peu plus large que les épaules.",
+    "Tirez la barre vers le bas du ventre en serrant les omoplates.",
+    "Redescendez de façon contrôlée."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Se redresser à chaque répétition",
+    "Utiliser l'élan"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_one_arm_row",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Rowing Pendlay (départ du sol à chaque répétition)"
+   },
+   "measurement": "REPS",
+   "sets": 4,
+   "repsMin": 6,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 120,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "kb_row",
+   "nameFr": "Rowing au kettlebell",
+   "nameEn": "Kettlebell row",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PULL",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "UPPER_BACK",
+    "BICEPS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "KETTLEBELL"
+   ],
+   "description": "Tirage unilatéral en fente, main libre en appui sur la cuisse.",
+   "instructions": [
+    "Placez-vous en fente, main libre sur la cuisse avant, buste penché, dos plat.",
+    "Tenez le kettlebell bras tendu.",
+    "Tirez le coude vers la hanche.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Tourner les épaules",
+    "Dos arrondi"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_row",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_row",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "lat_pulldown",
+   "nameFr": "Tirage vertical à la poulie",
+   "nameEn": "Lat pulldown",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PULL",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "BICEPS",
+    "UPPER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Alternative guidée aux tractions, réglable en charge.",
+   "instructions": [
+    "Asseyez-vous, cuisses calées sous les boudins, barre en prise large.",
+    "Penchez légèrement le buste en arrière, poitrine sortie.",
+    "Tirez la barre vers le haut de la poitrine en abaissant les coudes.",
+    "Remontez lentement jusqu'aux bras tendus."
+   ],
+   "commonMistakes": [
+    "Tirer derrière la nuque",
+    "Se balancer en arrière pour tirer"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_pulldown",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "band_assisted_pull_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "seated_cable_row",
+   "nameFr": "Tirage horizontal assis à la poulie",
+   "nameEn": "Seated cable row",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PULL",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "LATS",
+    "BICEPS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Tirage horizontal guidé pour le milieu du dos.",
+   "instructions": [
+    "Assis, pieds en appui, saisissez la poignée bras tendus, dos droit.",
+    "Tirez la poignée vers le nombril en serrant les omoplates.",
+    "Gardez le buste immobile.",
+    "Revenez lentement en laissant les omoplates s'écarter."
+   ],
+   "commonMistakes": [
+    "Balancer le buste d'avant en arrière",
+    "Hausser les épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_row",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_row",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "band_row",
+   "nameFr": "Rowing à l'élastique",
+   "nameEn": "Band row",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PULL",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "LATS",
+    "BICEPS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Tirage horizontal à l'élastique fixé devant soi (porte, poteau) ou passé sous les pieds.",
+   "instructions": [
+    "Fixez l'élastique à hauteur de poitrine ou passez-le sous les pieds en position assise.",
+    "Tenez les extrémités bras tendus, dos droit.",
+    "Tirez les coudes vers l'arrière en serrant les omoplates.",
+    "Revenez lentement."
+   ],
+   "commonMistakes": [
+    "Ancrage peu fiable",
+    "Hausser les épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Rowing élastique léger"
+   },
+   "harderVariant": {
+    "exerciseId": "db_one_arm_row",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "band_pulldown",
+   "nameFr": "Tirage vertical à l'élastique",
+   "nameEn": "Band lat pulldown",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PULL",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "BICEPS",
+    "UPPER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Élastique fixé en hauteur et tiré vers la poitrine, pour préparer les tractions.",
+   "instructions": [
+    "Fixez l'élastique en hauteur (haut de porte avec ancrage prévu à cet effet).",
+    "À genoux ou assis, saisissez l'élastique bras tendus vers le haut.",
+    "Tirez les coudes vers les côtés du buste.",
+    "Remontez lentement."
+   ],
+   "commonMistakes": [
+    "Ancrage de porte mal fermé",
+    "Cambrer fortement le dos"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Tirage élastique plus léger"
+   },
+   "harderVariant": {
+    "exerciseId": "lat_pulldown",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "band_face_pull",
+   "nameFr": "Face pull à l'élastique",
+   "nameEn": "Band face pull",
+   "category": "STRENGTH",
+   "pattern": "HORIZONTAL_PULL",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Tirage vers le visage, excellent pour l'arrière des épaules et la posture.",
+   "instructions": [
+    "Fixez l'élastique à hauteur du visage.",
+    "Saisissez-le, paumes vers le bas, bras tendus devant.",
+    "Tirez vers le front en écartant les mains et en tournant les pouces vers l'arrière.",
+    "Revenez lentement."
+   ],
+   "commonMistakes": [
+    "Tirer avec le bas du dos",
+    "Coudes qui descendent"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_pull_apart",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Face pull à la poulie"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 20,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "superman",
+   "nameFr": "Superman",
+   "nameEn": "Superman",
+   "category": "STRENGTH",
+   "pattern": "CORE",
+   "primaryMuscle": "LOWER_BACK",
+   "secondaryMuscles": [
+    "GLUTES",
+    "UPPER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Extension au sol qui renforce les muscles du dos et les fessiers.",
+   "instructions": [
+    "Allongez-vous sur le ventre, bras tendus devant.",
+    "Décollez légèrement bras, poitrine et jambes du sol.",
+    "Tenez 2 secondes en regardant le sol.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Relever la tête et forcer sur la nuque",
+    "Monter trop haut en cambrant"
+   ],
+   "easierVariant": {
+    "exerciseId": "bird_dog",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Superman avec battements"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "db_shoulder_press",
+   "nameFr": "Développé épaules aux haltères",
+   "nameEn": "Dumbbell shoulder press",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PUSH",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "UPPER_BACK"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Poussée verticale de base pour les épaules, assis ou debout.",
+   "instructions": [
+    "Tenez les haltères à hauteur d'épaules, paumes vers l'avant ou face à face.",
+    "Gainez le ventre pour ne pas cambrer.",
+    "Poussez les haltères au-dessus de la tête.",
+    "Redescendez à hauteur d'épaules de façon contrôlée."
+   ],
+   "commonMistakes": [
+    "Cambrer le bas du dos",
+    "Descente incomplète"
+   ],
+   "easierVariant": {
+    "exerciseId": "pike_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_overhead_press",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "bb_overhead_press",
+   "nameFr": "Développé militaire à la barre",
+   "nameEn": "Barbell overhead press",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PUSH",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "UPPER_BACK",
+    "ABS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "BARBELL"
+   ],
+   "description": "Poussée verticale debout, exercice de force complet pour les épaules et le gainage.",
+   "instructions": [
+    "Debout, barre sur le haut de la poitrine, prise un peu plus large que les épaules.",
+    "Serrez fessiers et abdominaux.",
+    "Poussez la barre au-dessus de la tête en reculant légèrement le visage.",
+    "Redescendez la barre contrôlée sur la poitrine."
+   ],
+   "commonMistakes": [
+    "Se cambrer pour pousser",
+    "Barre qui part vers l'avant"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_shoulder_press",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Push press"
+   },
+   "measurement": "REPS",
+   "sets": 4,
+   "repsMin": 5,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 150,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER",
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "db_lateral_raise",
+   "nameFr": "Élévations latérales",
+   "nameEn": "Dumbbell lateral raise",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "UPPER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Isolation du faisceau moyen de l'épaule, avec des charges légères.",
+   "instructions": [
+    "Debout, haltères le long du corps, coudes légèrement fléchis.",
+    "Montez les bras sur les côtés jusqu'à hauteur d'épaules.",
+    "Gardez les épaules basses.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Charges trop lourdes et élan",
+    "Monter au-dessus des épaules en haussant"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Élévations latérales à l'élastique"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Élévations latérales avec pause en haut"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "db_front_raise",
+   "nameFr": "Élévations frontales",
+   "nameEn": "Dumbbell front raise",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "CHEST"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Isolation de l'avant de l'épaule.",
+   "instructions": [
+    "Debout, haltères devant les cuisses.",
+    "Montez un bras tendu (ou les deux) jusqu'à hauteur d'épaules.",
+    "Redescendez lentement.",
+    "Alternez ou travaillez les deux bras ensemble."
+   ],
+   "commonMistakes": [
+    "Se pencher en arrière",
+    "Balancer"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Élévations frontales sans charge"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Élévations frontales avec disque"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "db_rear_delt_fly",
+   "nameFr": "Oiseau aux haltères",
+   "nameEn": "Dumbbell rear delt fly",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "UPPER_BACK"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Ouverture buste penché pour l'arrière des épaules, utile pour la posture.",
+   "instructions": [
+    "Penchez le buste vers l'avant, dos plat, genoux fléchis.",
+    "Haltères sous la poitrine, coudes légèrement fléchis.",
+    "Ouvrez les bras sur les côtés jusqu'à hauteur du buste.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Utiliser des charges trop lourdes"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_pull_apart",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "band_face_pull",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "pike_push_up",
+   "nameFr": "Pompes piquées",
+   "nameEn": "Pike push-up",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PUSH",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "UPPER_BACK"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Pompe en position de V inversé qui cible les épaules sans matériel.",
+   "instructions": [
+    "Placez mains et pieds au sol, fesses hautes, corps en V inversé.",
+    "Fléchissez les coudes pour amener le sommet du crâne vers le sol entre les mains.",
+    "Gardez les hanches hautes.",
+    "Poussez pour revenir bras tendus."
+   ],
+   "commonMistakes": [
+    "Descendre la poitrine au lieu de la tête",
+    "Coudes très écartés"
+   ],
+   "easierVariant": {
+    "exerciseId": "incline_push_up",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Pompes piquées pieds surélevés"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER",
+    "WRIST"
+   ]
+  },
+  {
+   "id": "kb_press",
+   "nameFr": "Développé au kettlebell",
+   "nameEn": "Kettlebell press",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PUSH",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "ABS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "KETTLEBELL"
+   ],
+   "description": "Poussée verticale unilatérale qui sollicite aussi la stabilité du tronc.",
+   "instructions": [
+    "Tenez le kettlebell en position rack (contre l'avant-bras, à hauteur d'épaule).",
+    "Gainez fessiers et abdominaux.",
+    "Poussez vers le haut jusqu'au bras tendu, biceps près de l'oreille.",
+    "Redescendez en rack de façon contrôlée."
+   ],
+   "commonMistakes": [
+    "Pencher le buste sur le côté",
+    "Poignet cassé"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_shoulder_press",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Développé bottom-up au kettlebell"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": true,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "band_pull_apart",
+   "nameFr": "Écartés à l'élastique",
+   "nameEn": "Band pull-apart",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Ouverture des bras contre un élastique, idéale pour la posture et l'échauffement des épaules.",
+   "instructions": [
+    "Tenez l'élastique bras tendus devant vous, à hauteur d'épaules.",
+    "Écartez les mains jusqu'à ce que l'élastique touche la poitrine.",
+    "Serrez les omoplates en fin de mouvement.",
+    "Revenez lentement."
+   ],
+   "commonMistakes": [
+    "Hausser les épaules",
+    "Cambrer le dos"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Écartés avec élastique plus souple"
+   },
+   "harderVariant": {
+    "exerciseId": "band_face_pull",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 15,
+   "repsMax": 20,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "machine_shoulder_press",
+   "nameFr": "Développé épaules à la machine",
+   "nameEn": "Machine shoulder press",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PUSH",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Poussée verticale guidée, simple à apprendre.",
+   "instructions": [
+    "Réglez le siège pour que les poignées soient à hauteur d'épaules.",
+    "Dos en appui.",
+    "Poussez vers le haut sans verrouiller brutalement les coudes.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Siège trop bas",
+    "Décoller le dos du dossier"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Développé épaules avec haltères légers"
+   },
+   "harderVariant": {
+    "exerciseId": "db_shoulder_press",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "db_curl",
+   "nameFr": "Curl biceps aux haltères",
+   "nameEn": "Dumbbell biceps curl",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Flexion des coudes pour les biceps.",
+   "instructions": [
+    "Debout, haltères le long du corps, paumes vers l'avant.",
+    "Fléchissez les coudes pour monter les haltères vers les épaules.",
+    "Gardez les coudes collés au corps.",
+    "Redescendez lentement jusqu'aux bras tendus."
+   ],
+   "commonMistakes": [
+    "Balancer le buste",
+    "Coudes qui avancent"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_curl",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_curl",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "ELBOW"
+   ]
+  },
+  {
+   "id": "hammer_curl",
+   "nameFr": "Curl marteau",
+   "nameEn": "Hammer curl",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Curl en prise neutre qui sollicite aussi les avant-bras.",
+   "instructions": [
+    "Debout, haltères le long du corps, paumes face à face.",
+    "Montez les haltères en gardant la prise neutre.",
+    "Coudes immobiles le long du corps.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Élan du buste",
+    "Amplitude partielle"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_curl",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Curl marteau en alternance avec pause"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "ELBOW"
+   ]
+  },
+  {
+   "id": "bb_curl",
+   "nameFr": "Curl à la barre",
+   "nameEn": "Barbell curl",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "BARBELL"
+   ],
+   "description": "Curl bilatéral permettant des charges plus élevées.",
+   "instructions": [
+    "Debout, barre en supination, mains à largeur d'épaules.",
+    "Montez la barre en fléchissant les coudes.",
+    "Gardez le buste immobile.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Se pencher en arrière",
+    "Lâcher la barre en descente"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_curl",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Curl à la barre avec descente en 4 secondes"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": false,
+   "stressedAreas": [
+    "ELBOW",
+    "WRIST"
+   ]
+  },
+  {
+   "id": "band_curl",
+   "nameFr": "Curl biceps à l'élastique",
+   "nameEn": "Band biceps curl",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Curl avec élastique sous les pieds, accessible partout.",
+   "instructions": [
+    "Placez l'élastique sous les pieds, extrémités en main.",
+    "Fléchissez les coudes pour monter les mains vers les épaules.",
+    "Coudes fixes.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Élastique qui glisse sous le pied",
+    "Coudes qui avancent"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Curl élastique plus souple"
+   },
+   "harderVariant": {
+    "exerciseId": "db_curl",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "db_overhead_triceps_extension",
+   "nameFr": "Extension triceps au-dessus de la tête",
+   "nameEn": "Overhead triceps extension",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Extension des coudes, haltère tenu à deux mains derrière la tête.",
+   "instructions": [
+    "Assis ou debout, tenez un haltère à deux mains au-dessus de la tête.",
+    "Descendez l'haltère derrière la tête en fléchissant les coudes.",
+    "Gardez les coudes pointés vers l'avant.",
+    "Remontez jusqu'aux bras tendus."
+   ],
+   "commonMistakes": [
+    "Coudes qui s'écartent",
+    "Cambrer le dos"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_triceps_pushdown",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "skull_crusher",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "ELBOW",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "bench_dip",
+   "nameFr": "Dips sur banc",
+   "nameEn": "Bench dip",
+   "category": "STRENGTH",
+   "pattern": "VERTICAL_PUSH",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "CHEST"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Dips les mains sur une chaise stable ou un banc, pieds au sol.",
+   "instructions": [
+    "Mains sur le bord d'une chaise stable, doigts vers l'avant, pieds au sol devant vous.",
+    "Descendez les fesses en fléchissant les coudes vers l'arrière.",
+    "Arrêtez-vous quand les bras sont à environ 90°.",
+    "Poussez pour remonter."
+   ],
+   "commonMistakes": [
+    "Descendre trop bas (épaules)",
+    "Chaise instable"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_triceps_pushdown",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "dips",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER",
+    "WRIST"
+   ]
+  },
+  {
+   "id": "skull_crusher",
+   "nameFr": "Barre au front aux haltères",
+   "nameEn": "Dumbbell skull crusher",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS",
+    "BENCH"
+   ],
+   "description": "Extension des triceps allongé, haltères descendus vers le front.",
+   "instructions": [
+    "Allongé sur le banc, haltères bras tendus au-dessus des épaules.",
+    "Fléchissez les coudes pour descendre les haltères près des tempes.",
+    "Gardez les bras verticaux.",
+    "Remontez en tendant les coudes."
+   ],
+   "commonMistakes": [
+    "Coudes qui s'écartent",
+    "Charge trop lourde"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_overhead_triceps_extension",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Barre au front à la barre EZ"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "ELBOW"
+   ]
+  },
+  {
+   "id": "band_triceps_pushdown",
+   "nameFr": "Extension triceps à l'élastique",
+   "nameEn": "Band triceps pushdown",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Extension des coudes vers le bas, élastique fixé en hauteur.",
+   "instructions": [
+    "Fixez l'élastique en hauteur, saisissez-le coudes fléchis le long du corps.",
+    "Poussez les mains vers le bas jusqu'aux bras tendus.",
+    "Coudes immobiles.",
+    "Remontez lentement."
+   ],
+   "commonMistakes": [
+    "Coudes qui bougent",
+    "Pencher le buste pour pousser"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Extension avec élastique plus souple"
+   },
+   "harderVariant": {
+    "exerciseId": "db_overhead_triceps_extension",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "triceps_kickback",
+   "nameFr": "Kickback triceps",
+   "nameEn": "Triceps kickback",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Extension du coude buste penché.",
+   "instructions": [
+    "Buste penché, une main en appui, haltère dans l'autre main, coude à hauteur du buste.",
+    "Tendez le bras vers l'arrière.",
+    "Gardez le haut du bras immobile.",
+    "Revenez lentement à 90°."
+   ],
+   "commonMistakes": [
+    "Balancer l'haltère",
+    "Coude qui descend"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_triceps_pushdown",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "skull_crusher",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "bodyweight_squat",
+   "nameFr": "Squat au poids du corps",
+   "nameEn": "Bodyweight squat",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Mouvement fondamental de flexion des jambes.",
+   "instructions": [
+    "Debout, pieds à largeur d'épaules, pointes légèrement ouvertes.",
+    "Poussez les hanches en arrière et fléchissez les genoux comme pour vous asseoir.",
+    "Descendez en gardant le dos droit et les talons au sol, genoux dans l'axe des pieds.",
+    "Poussez dans les pieds pour remonter."
+   ],
+   "commonMistakes": [
+    "Genoux qui rentrent vers l'intérieur",
+    "Talons qui décollent",
+    "Dos qui s'arrondit en bas"
+   ],
+   "easierVariant": {
+    "exerciseId": "box_squat",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "goblet_squat",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "box_squat",
+   "nameFr": "Squat sur chaise",
+   "nameEn": "Box squat",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Squat vers une chaise stable : excellent repère de profondeur pour débuter.",
+   "instructions": [
+    "Placez-vous devant une chaise stable, pieds à largeur d'épaules.",
+    "Descendez en poussant les hanches en arrière jusqu'à effleurer l'assise.",
+    "Sans vous relâcher, poussez dans les talons pour vous relever.",
+    "Gardez la poitrine haute pendant tout le mouvement."
+   ],
+   "commonMistakes": [
+    "S'affaler sur la chaise",
+    "Se pencher très en avant pour se relever"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Squat sur chaise plus haute"
+   },
+   "harderVariant": {
+    "exerciseId": "bodyweight_squat",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "goblet_squat",
+   "nameFr": "Squat gobelet",
+   "nameEn": "Goblet squat",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "ABS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Squat avec haltère ou kettlebell tenu contre la poitrine ; aide à garder le buste droit.",
+   "instructions": [
+    "Tenez un haltère (ou un kettlebell) verticalement contre la poitrine.",
+    "Pieds légèrement plus larges que les épaules.",
+    "Descendez entre les talons, coudes à l'intérieur des genoux.",
+    "Remontez en poussant dans tout le pied."
+   ],
+   "commonMistakes": [
+    "Charge qui s'éloigne de la poitrine",
+    "Genoux qui rentrent"
+   ],
+   "easierVariant": {
+    "exerciseId": "bodyweight_squat",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_back_squat",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "bb_back_squat",
+   "nameFr": "Squat arrière à la barre",
+   "nameEn": "Barbell back squat",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS",
+    "LOWER_BACK"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "BARBELL"
+   ],
+   "description": "Exercice de force majeur pour les jambes. À pratiquer dans une cage avec sécurités.",
+   "instructions": [
+    "Placez la barre sur le haut des trapèzes, mains de chaque côté.",
+    "Inspirez, gainez fortement et sortez la barre du support.",
+    "Descendez en poussant les hanches en arrière et les genoux dans l'axe des pieds.",
+    "Remontez en gardant le dos neutre."
+   ],
+   "commonMistakes": [
+    "Dos qui s'arrondit",
+    "Talons qui décollent",
+    "Absence de sécurités"
+   ],
+   "easierVariant": {
+    "exerciseId": "goblet_squat",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Squat avec pause en bas"
+   },
+   "measurement": "REPS",
+   "sets": 4,
+   "repsMin": 5,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 180,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "sumo_squat",
+   "nameFr": "Squat sumo",
+   "nameEn": "Sumo squat",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "ADDUCTORS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "QUADS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Squat pieds écartés qui sollicite davantage l'intérieur des cuisses et les fessiers.",
+   "instructions": [
+    "Pieds bien plus larges que les épaules, pointes vers l'extérieur.",
+    "Descendez en ouvrant les genoux dans l'axe des pieds.",
+    "Gardez le buste droit.",
+    "Remontez en serrant les fessiers."
+   ],
+   "commonMistakes": [
+    "Genoux qui rentrent",
+    "Pencher le buste"
+   ],
+   "easierVariant": {
+    "exerciseId": "box_squat",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Squat sumo avec haltère"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "HIP"
+   ]
+  },
+  {
+   "id": "forward_lunge",
+   "nameFr": "Fente avant",
+   "nameEn": "Forward lunge",
+   "category": "STRENGTH",
+   "pattern": "LUNGE",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Fente avec un grand pas vers l'avant ; travail de force et d'équilibre.",
+   "instructions": [
+    "Debout, pieds à largeur de hanches.",
+    "Faites un grand pas vers l'avant et descendez jusqu'à ce que les deux genoux forment environ 90°.",
+    "Le genou arrière s'approche du sol sans le toucher.",
+    "Poussez sur le pied avant pour revenir."
+   ],
+   "commonMistakes": [
+    "Genou avant qui rentre",
+    "Pas trop court",
+    "Buste qui bascule"
+   ],
+   "easierVariant": {
+    "exerciseId": "reverse_lunge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "db_walking_lunge",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "reverse_lunge",
+   "nameFr": "Fente arrière",
+   "nameEn": "Reverse lunge",
+   "category": "STRENGTH",
+   "pattern": "LUNGE",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "QUADS",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Fente avec un pas en arrière, généralement plus douce pour les genoux que la fente avant.",
+   "instructions": [
+    "Debout, pieds à largeur de hanches.",
+    "Reculez une jambe et descendez le genou arrière vers le sol.",
+    "Gardez le poids sur le talon avant.",
+    "Revenez en poussant sur la jambe avant."
+   ],
+   "commonMistakes": [
+    "Perdre l'équilibre (tenez-vous à un mur au besoin)",
+    "Genou avant qui dépasse fortement"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Fente arrière avec appui sur une chaise"
+   },
+   "harderVariant": {
+    "exerciseId": "bulgarian_split_squat",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "db_walking_lunge",
+   "nameFr": "Fentes marchées aux haltères",
+   "nameEn": "Dumbbell walking lunge",
+   "category": "STRENGTH",
+   "pattern": "LUNGE",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Fentes enchaînées en avançant, haltères en main.",
+   "instructions": [
+    "Tenez un haltère dans chaque main, bras le long du corps.",
+    "Avancez d'un grand pas et descendez en fente.",
+    "Poussez pour amener le pied arrière devant et enchaîner.",
+    "Gardez le buste droit."
+   ],
+   "commonMistakes": [
+    "Pas trop courts",
+    "Genoux qui rentrent"
+   ],
+   "easierVariant": {
+    "exerciseId": "forward_lunge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Fentes marchées avec haltères lourds"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "nameFr": "Fente bulgare",
+   "nameEn": "Bulgarian split squat",
+   "category": "STRENGTH",
+   "pattern": "LUNGE",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "BENCH"
+   ],
+   "description": "Fente le pied arrière surélevé sur un banc ou une chaise stable : très exigeante.",
+   "instructions": [
+    "Dos à un banc, posez le dessus du pied arrière dessus.",
+    "Avancez le pied avant pour pouvoir descendre verticalement.",
+    "Descendez jusqu'à ce que la cuisse avant soit proche de l'horizontale.",
+    "Remontez en poussant dans le talon avant."
+   ],
+   "commonMistakes": [
+    "Pied avant trop près du banc",
+    "Bascule du bassin"
+   ],
+   "easierVariant": {
+    "exerciseId": "reverse_lunge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Fente bulgare avec haltères"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "step_up",
+   "nameFr": "Montée sur banc",
+   "nameEn": "Step-up",
+   "category": "STRENGTH",
+   "pattern": "LUNGE",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Montée sur une marche ou un banc stable, une jambe à la fois.",
+   "instructions": [
+    "Placez un pied entier sur une marche stable.",
+    "Poussez sur ce pied pour monter, sans vous aider de l'autre jambe.",
+    "Redescendez lentement.",
+    "Terminez les répétitions puis changez de côté."
+   ],
+   "commonMistakes": [
+    "Pousser avec la jambe au sol",
+    "Marche trop haute"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Montée sur marche basse"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Montée sur banc avec haltères"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "lateral_lunge",
+   "nameFr": "Fente latérale",
+   "nameEn": "Lateral lunge",
+   "category": "STRENGTH",
+   "pattern": "LUNGE",
+   "primaryMuscle": "ADDUCTORS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "QUADS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Fente sur le côté qui travaille l'intérieur des cuisses et la mobilité des hanches.",
+   "instructions": [
+    "Debout, pieds joints.",
+    "Faites un grand pas sur le côté et fléchissez ce genou, l'autre jambe restant tendue.",
+    "Poussez les hanches en arrière, dos droit.",
+    "Poussez pour revenir au centre."
+   ],
+   "commonMistakes": [
+    "Genou qui dépasse vers l'intérieur",
+    "Talon qui décolle"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Fente latérale avec appui"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Fente latérale avec haltère gobelet"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE",
+    "HIP"
+   ]
+  },
+  {
+   "id": "wall_sit",
+   "nameFr": "Chaise contre le mur",
+   "nameEn": "Wall sit",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Exercice isométrique : tenir la position assise dos au mur.",
+   "instructions": [
+    "Dos contre un mur, avancez les pieds d'environ 50 cm.",
+    "Glissez jusqu'à ce que les genoux soient à environ 90°.",
+    "Gardez le dos plaqué et respirez normalement.",
+    "Tenez la durée prévue puis remontez."
+   ],
+   "commonMistakes": [
+    "Genoux qui dépassent les pointes de pieds",
+    "Bloquer la respiration"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Chaise murale à mi-hauteur"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Chaise murale sur une jambe"
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 45,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "db_romanian_deadlift",
+   "nameFr": "Soulevé de terre roumain aux haltères",
+   "nameEn": "Dumbbell Romanian deadlift",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "LOWER_BACK"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Flexion de hanches jambes presque tendues pour l'arrière des cuisses et les fessiers.",
+   "instructions": [
+    "Debout, haltères devant les cuisses, genoux légèrement fléchis.",
+    "Poussez les hanches vers l'arrière en faisant glisser les haltères le long des jambes.",
+    "Descendez dos plat jusqu'à sentir l'étirement des ischio-jambiers.",
+    "Remontez en poussant les hanches vers l'avant."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Plier les genoux comme un squat",
+    "Haltères loin des jambes"
+   ],
+   "easierVariant": {
+    "exerciseId": "glute_bridge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bb_deadlift",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "bb_deadlift",
+   "nameFr": "Soulevé de terre à la barre",
+   "nameEn": "Barbell deadlift",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "LOWER_BACK",
+    "UPPER_BACK",
+    "FOREARMS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "BARBELL"
+   ],
+   "description": "Exercice de force global. La technique prime toujours sur la charge.",
+   "instructions": [
+    "Pieds sous la barre, à largeur de hanches ; saisissez la barre juste à l'extérieur des jambes.",
+    "Abaissez les hanches, poitrine haute, dos plat, barre contre les tibias.",
+    "Poussez dans le sol pour vous redresser, barre près du corps.",
+    "Redescendez en poussant les hanches en arrière."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Barre qui s'éloigne du corps",
+    "Hyperextension en haut"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_romanian_deadlift",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Soulevé de terre avec pause sous les genoux"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 4,
+   "repsMax": 6,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 180,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "single_leg_rdl",
+   "nameFr": "Soulevé de terre unijambiste",
+   "nameEn": "Single-leg Romanian deadlift",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "LOWER_BACK"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Charnière de hanche sur une jambe : force et équilibre.",
+   "instructions": [
+    "Debout sur une jambe, genou légèrement fléchi.",
+    "Penchez le buste vers l'avant en tendant l'autre jambe vers l'arrière.",
+    "Gardez le bassin horizontal et le dos plat.",
+    "Remontez en serrant le fessier de la jambe d'appui."
+   ],
+   "commonMistakes": [
+    "Bassin qui s'ouvre sur le côté",
+    "Dos arrondi"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_romanian_deadlift",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Soulevé de terre unijambiste avec haltère"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": true,
+   "stressedAreas": [
+    "LOWER_BACK",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "glute_bridge",
+   "nameFr": "Pont fessier",
+   "nameEn": "Glute bridge",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS",
+    "LOWER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Élévation du bassin au sol, excellente pour activer les fessiers.",
+   "instructions": [
+    "Allongé sur le dos, genoux fléchis, pieds à plat.",
+    "Poussez dans les talons pour monter le bassin.",
+    "Serrez les fessiers en haut, sans cambrer le bas du dos.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Pousser avec le bas du dos",
+    "Pieds trop loin des fesses"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Pont fessier avec amplitude réduite"
+   },
+   "harderVariant": {
+    "exerciseId": "single_leg_glute_bridge",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "single_leg_glute_bridge",
+   "nameFr": "Pont fessier sur une jambe",
+   "nameEn": "Single-leg glute bridge",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Pont fessier unilatéral, plus exigeant pour les fessiers et la stabilité du bassin.",
+   "instructions": [
+    "Allongé sur le dos, un pied au sol, l'autre jambe tendue en l'air.",
+    "Montez le bassin en poussant dans le talon au sol.",
+    "Gardez le bassin horizontal.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Bassin qui penche",
+    "Cambrure excessive"
+   ],
+   "easierVariant": {
+    "exerciseId": "glute_bridge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "hip_thrust",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "hip_thrust",
+   "nameFr": "Hip thrust à la barre",
+   "nameEn": "Barbell hip thrust",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "BARBELL",
+    "BENCH"
+   ],
+   "description": "Élévation du bassin chargée, le haut du dos en appui sur un banc.",
+   "instructions": [
+    "Haut du dos contre un banc, barre (avec protection) posée sur les hanches.",
+    "Pieds à plat, à largeur de hanches.",
+    "Poussez les hanches vers le haut jusqu'à l'alignement épaules-hanches-genoux.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Cambrer le bas du dos en haut",
+    "Pieds trop proches"
+   ],
+   "easierVariant": {
+    "exerciseId": "single_leg_glute_bridge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Hip thrust avec pause de 2 secondes"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "donkey_kick",
+   "nameFr": "Extension de hanche à quatre pattes",
+   "nameEn": "Donkey kick",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_LOWER",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Isolation des fessiers en position quadrupède.",
+   "instructions": [
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+    "Montez une jambe fléchie vers le plafond, plante du pied vers le haut.",
+    "Gardez le dos immobile.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Cambrer le dos",
+    "Tourner le bassin"
+   ],
+   "easierVariant": {
+    "exerciseId": "glute_bridge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Extension de hanche avec élastique"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "leg_press",
+   "nameFr": "Presse à cuisses",
+   "nameEn": "Leg press",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Poussée guidée des jambes, sans charge sur le dos.",
+   "instructions": [
+    "Asseyez-vous, dos et bassin en appui, pieds à largeur d'épaules sur la plateforme.",
+    "Déverrouillez et descendez la plateforme en fléchissant les genoux.",
+    "Ne laissez pas le bassin décoller.",
+    "Poussez sans verrouiller brutalement les genoux."
+   ],
+   "commonMistakes": [
+    "Bassin qui s'enroule en bas",
+    "Verrouiller les genoux"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Presse avec charge légère"
+   },
+   "harderVariant": {
+    "exerciseId": "bb_back_squat",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "leg_extension",
+   "nameFr": "Leg extension",
+   "nameEn": "Leg extension",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_LOWER",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Isolation des quadriceps à la machine.",
+   "instructions": [
+    "Réglez la machine pour que le genou soit aligné avec l'axe.",
+    "Tendez les jambes en contrôlant le mouvement.",
+    "Marquez une courte pause en haut.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Élan",
+    "Charge excessive sur genou sensible"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Extension de jambe assise sans charge"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Leg extension unilatéral"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "leg_curl",
+   "nameFr": "Leg curl",
+   "nameEn": "Leg curl",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_LOWER",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "CALVES"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "MACHINES"
+   ],
+   "description": "Isolation des ischio-jambiers à la machine.",
+   "instructions": [
+    "Réglez la machine, genoux alignés avec l'axe.",
+    "Fléchissez les genoux pour ramener le boudin vers les fesses.",
+    "Gardez le bassin en appui.",
+    "Revenez lentement."
+   ],
+   "commonMistakes": [
+    "Bassin qui décolle",
+    "Mouvement trop rapide"
+   ],
+   "easierVariant": {
+    "exerciseId": "glute_bridge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Leg curl unilatéral"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "standing_calf_raise",
+   "nameFr": "Extension des mollets debout",
+   "nameEn": "Standing calf raise",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_LOWER",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Montée sur la pointe des pieds pour les mollets.",
+   "instructions": [
+    "Debout, éventuellement l'avant des pieds sur une marche, main sur un mur.",
+    "Montez sur la pointe des pieds le plus haut possible.",
+    "Marquez une pause en haut.",
+    "Redescendez lentement sous le niveau de la marche si possible."
+   ],
+   "commonMistakes": [
+    "Rebondir",
+    "Amplitude partielle"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Mollets au sol à plat"
+   },
+   "harderVariant": {
+    "exerciseId": "single_leg_calf_raise",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 15,
+   "repsMax": 20,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "single_leg_calf_raise",
+   "nameFr": "Extension du mollet unipodale",
+   "nameEn": "Single-leg calf raise",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_LOWER",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Extension du mollet sur une jambe, plus exigeante.",
+   "instructions": [
+    "Debout sur une jambe, main sur un mur pour l'équilibre.",
+    "Montez sur la pointe du pied.",
+    "Pause en haut.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Plier le genou pour s'aider",
+    "Descente trop rapide"
+   ],
+   "easierVariant": {
+    "exerciseId": "standing_calf_raise",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Mollet unipodal avec haltère"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": true,
+   "stressedAreas": [
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "band_clamshell",
+   "nameFr": "Ouverture de hanche à l'élastique",
+   "nameEn": "Band clamshell",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_LOWER",
+   "primaryMuscle": "HIP_ABDUCTORS",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Renforcement du moyen fessier, utile pour la stabilité des genoux et du bassin.",
+   "instructions": [
+    "Allongé sur le côté, genoux fléchis, élastique au-dessus des genoux.",
+    "Pieds joints, ouvrez le genou du dessus.",
+    "Gardez le bassin immobile.",
+    "Refermez lentement."
+   ],
+   "commonMistakes": [
+    "Bassin qui roule en arrière",
+    "Mouvement trop rapide"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Ouverture de hanche sans élastique"
+   },
+   "harderVariant": {
+    "exerciseId": "band_lateral_walk",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 15,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "band_lateral_walk",
+   "nameFr": "Marche latérale à l'élastique",
+   "nameEn": "Band lateral walk",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_LOWER",
+   "primaryMuscle": "HIP_ABDUCTORS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "QUADS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Pas chassés avec élastique autour des jambes, pour les fessiers moyens.",
+   "instructions": [
+    "Placez l'élastique au-dessus des genoux ou des chevilles.",
+    "Fléchissez légèrement les genoux, buste droit.",
+    "Faites des pas latéraux en gardant la tension.",
+    "Revenez dans l'autre sens."
+   ],
+   "commonMistakes": [
+    "Pieds qui se rejoignent",
+    "Se redresser complètement"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_clamshell",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Marche latérale en squat profond"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "kb_swing",
+   "nameFr": "Swing au kettlebell",
+   "nameEn": "Kettlebell swing",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS",
+    "LOWER_BACK",
+    "CARDIO"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "KETTLEBELL"
+   ],
+   "description": "Mouvement balistique de hanches : puissance et cardio. La force vient des hanches, pas des bras.",
+   "instructions": [
+    "Pieds un peu plus larges que les épaules, kettlebell devant vous.",
+    "Saisissez-le, faites-le passer entre les jambes en poussant les hanches en arrière.",
+    "Projetez les hanches vers l'avant pour amener le kettlebell à hauteur de poitrine.",
+    "Laissez-le redescendre et enchaînez."
+   ],
+   "commonMistakes": [
+    "Squatter au lieu de plier les hanches",
+    "Lever avec les bras",
+    "Dos arrondi"
+   ],
+   "easierVariant": {
+    "exerciseId": "kb_deadlift",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Swing à une main"
+   },
+   "measurement": "REPS",
+   "sets": 4,
+   "repsMin": 12,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "kb_deadlift",
+   "nameFr": "Soulevé de terre au kettlebell",
+   "nameEn": "Kettlebell deadlift",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS",
+    "LOWER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "KETTLEBELL"
+   ],
+   "description": "Apprentissage de la charnière de hanche avec une charge au sol.",
+   "instructions": [
+    "Kettlebell entre les pieds.",
+    "Poussez les hanches en arrière, dos plat, et saisissez la poignée.",
+    "Redressez-vous en poussant dans le sol.",
+    "Reposez la charge en inversant le mouvement."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Charge trop loin des pieds"
+   ],
+   "easierVariant": {
+    "exerciseId": "glute_bridge",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "kb_swing",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "kb_clean",
+   "nameFr": "Épaulé au kettlebell",
+   "nameEn": "Kettlebell clean",
+   "category": "STRENGTH",
+   "pattern": "FULL_BODY",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "HAMSTRINGS",
+    "FOREARMS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "KETTLEBELL"
+   ],
+   "description": "Amener le kettlebell du sol à la position rack d'un mouvement de hanches.",
+   "instructions": [
+    "Commencez comme un swing à une main.",
+    "Projetez les hanches et guidez le kettlebell près du corps.",
+    "Enroulez le poignet pour recevoir la charge contre l'avant-bras, à hauteur d'épaule.",
+    "Redescendez entre les jambes et enchaînez."
+   ],
+   "commonMistakes": [
+    "Laisser le kettlebell frapper l'avant-bras",
+    "Tirer avec le bras"
+   ],
+   "easierVariant": {
+    "exerciseId": "kb_swing",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Épaulé-développé au kettlebell"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 6,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": true,
+   "stressedAreas": [
+    "WRIST",
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "db_thruster",
+   "nameFr": "Thruster aux haltères",
+   "nameEn": "Dumbbell thruster",
+   "category": "STRENGTH",
+   "pattern": "FULL_BODY",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "GLUTES",
+    "TRICEPS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Squat enchaîné avec une poussée au-dessus de la tête : exercice complet et intense.",
+   "instructions": [
+    "Haltères à hauteur d'épaules, pieds à largeur d'épaules.",
+    "Descendez en squat.",
+    "En remontant, utilisez l'élan pour pousser les haltères au-dessus de la tête.",
+    "Ramenez les haltères aux épaules et enchaînez."
+   ],
+   "commonMistakes": [
+    "Cambrer le dos en poussant",
+    "Squat incomplet"
+   ],
+   "easierVariant": {
+    "exerciseId": "goblet_squat",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Thruster à la barre"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "farmer_carry",
+   "nameFr": "Marche du fermier",
+   "nameEn": "Farmer's carry",
+   "category": "STRENGTH",
+   "pattern": "CARRY",
+   "primaryMuscle": "FOREARMS",
+   "secondaryMuscles": [
+    "UPPER_BACK",
+    "ABS",
+    "TRAPS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "DUMBBELLS"
+   ],
+   "description": "Marcher en tenant des charges lourdes : prise, gainage et posture.",
+   "instructions": [
+    "Prenez une charge lourde dans chaque main.",
+    "Tenez-vous droit, épaules basses, ventre gainé.",
+    "Marchez à pas contrôlés sur la distance ou la durée prévue.",
+    "Reposez les charges en pliant les jambes."
+   ],
+   "commonMistakes": [
+    "Pencher d'un côté",
+    "Hausser les épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Marche avec charges légères"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Marche du fermier unilatérale"
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 40,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "turkish_get_up",
+   "nameFr": "Relevé turc",
+   "nameEn": "Turkish get-up",
+   "category": "STRENGTH",
+   "pattern": "FULL_BODY",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "ABS",
+    "GLUTES",
+    "OBLIQUES"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "KETTLEBELL"
+   ],
+   "description": "Passer de couché à debout avec une charge tenue au-dessus de soi. Apprendre d'abord sans charge.",
+   "instructions": [
+    "Allongé, bras tendu vers le plafond avec la charge, même côté genou fléchi.",
+    "Montez sur le coude opposé puis sur la main, en gardant le bras chargé vertical.",
+    "Levez le bassin, ramenez la jambe tendue sous vous en position genou au sol, puis levez-vous.",
+    "Inversez chaque étape pour revenir au sol."
+   ],
+   "commonMistakes": [
+    "Quitter la charge des yeux",
+    "Bras chargé qui fléchit",
+    "Aller trop vite"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Relevé turc sans charge (chaussure posée sur le poing)"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Relevé turc plus lourd"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 2,
+   "repsMax": 3,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": true,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "plank",
+   "nameFr": "Planche",
+   "nameEn": "Plank",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Gainage statique sur les avant-bras.",
+   "instructions": [
+    "En appui sur les avant-bras, coudes sous les épaules.",
+    "Tendez les jambes, appui sur la pointe des pieds.",
+    "Alignez tête, bassin et talons ; serrez fessiers et abdominaux.",
+    "Respirez calmement pendant toute la durée."
+   ],
+   "commonMistakes": [
+    "Fesses trop hautes",
+    "Bassin qui tombe",
+    "Bloquer la respiration"
+   ],
+   "easierVariant": {
+    "exerciseId": "knee_plank",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "plank_shoulder_tap",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 45,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "knee_plank",
+   "nameFr": "Planche sur les genoux",
+   "nameEn": "Knee plank",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Gainage allégé sur avant-bras et genoux.",
+   "instructions": [
+    "En appui sur les avant-bras et les genoux.",
+    "Alignez épaules, bassin et genoux.",
+    "Gainez le ventre sans creuser le dos.",
+    "Tenez en respirant."
+   ],
+   "commonMistakes": [
+    "Fesses en arrière",
+    "Dos creusé"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Planche contre un mur"
+   },
+   "harderVariant": {
+    "exerciseId": "plank",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 20,
+   "durationMaxSec": 30,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "side_plank",
+   "nameFr": "Planche latérale",
+   "nameEn": "Side plank",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "OBLIQUES",
+   "secondaryMuscles": [
+    "ABS",
+    "SHOULDERS",
+    "HIP_ABDUCTORS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Gainage sur le côté pour les obliques et la stabilité du bassin.",
+   "instructions": [
+    "Allongé sur le côté, coude sous l'épaule.",
+    "Montez le bassin pour aligner pieds, bassin et épaules.",
+    "Gardez le corps dans un seul plan.",
+    "Tenez puis changez de côté."
+   ],
+   "commonMistakes": [
+    "Bassin qui tombe",
+    "Épaule qui s'affaisse"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Planche latérale sur les genoux"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Planche latérale avec élévation de jambe"
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 20,
+   "durationMaxSec": 40,
+   "restSec": 30,
+   "perSide": true,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "dead_bug",
+   "nameFr": "Dead bug",
+   "nameEn": "Dead bug",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Exercice de contrôle du tronc, sûr pour le dos, qui apprend à garder le bas du dos stable.",
+   "instructions": [
+    "Allongé sur le dos, bras tendus vers le plafond, genoux à 90° au-dessus des hanches.",
+    "Plaquez le bas du dos au sol.",
+    "Tendez lentement un bras en arrière et la jambe opposée vers l'avant.",
+    "Revenez et alternez."
+   ],
+   "commonMistakes": [
+    "Bas du dos qui se décolle",
+    "Aller trop vite"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Dead bug jambes seules"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Dead bug avec élastique"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "bird_dog",
+   "nameFr": "Bird dog",
+   "nameEn": "Bird dog",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "LOWER_BACK",
+   "secondaryMuscles": [
+    "GLUTES",
+    "ABS",
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Extension croisée à quatre pattes pour la stabilité du dos.",
+   "instructions": [
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+    "Tendez un bras vers l'avant et la jambe opposée vers l'arrière.",
+    "Gardez le dos plat et le bassin horizontal.",
+    "Revenez et alternez."
+   ],
+   "commonMistakes": [
+    "Cambrer le dos",
+    "Tourner le bassin"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Bird dog bras seul ou jambe seule"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Bird dog avec pause de 5 secondes"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "crunch",
+   "nameFr": "Crunch",
+   "nameEn": "Crunch",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Enroulement du haut du dos pour les abdominaux.",
+   "instructions": [
+    "Allongé, genoux fléchis, mains sur la poitrine ou aux tempes.",
+    "Enroulez le haut du dos en rapprochant les côtes du bassin.",
+    "Gardez le bas du dos au sol.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Tirer sur la nuque",
+    "Utiliser l'élan"
+   ],
+   "easierVariant": {
+    "exerciseId": "dead_bug",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "bicycle_crunch",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 12,
+   "repsMax": 20,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": [
+    "NECK"
+   ]
+  },
+  {
+   "id": "bicycle_crunch",
+   "nameFr": "Crunch bicyclette",
+   "nameEn": "Bicycle crunch",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "OBLIQUES",
+   "secondaryMuscles": [
+    "ABS",
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Crunch avec rotation alternée, coude vers genou opposé.",
+   "instructions": [
+    "Allongé, mains aux tempes, jambes levées.",
+    "Rapprochez un coude du genou opposé en tendant l'autre jambe.",
+    "Alternez lentement.",
+    "Gardez le bas du dos au sol."
+   ],
+   "commonMistakes": [
+    "Tirer sur la tête",
+    "Aller trop vite"
+   ],
+   "easierVariant": {
+    "exerciseId": "crunch",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Crunch bicyclette lent avec pause"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": true,
+   "stressedAreas": [
+    "NECK"
+   ]
+  },
+  {
+   "id": "lying_leg_raise",
+   "nameFr": "Relevé de jambes allongé",
+   "nameEn": "Lying leg raise",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Montée des jambes allongé pour le bas des abdominaux.",
+   "instructions": [
+    "Allongé, mains sous le bassin ou le long du corps.",
+    "Montez les jambes tendues (ou légèrement fléchies) jusqu'à la verticale.",
+    "Redescendez lentement sans que le bas du dos se cambre.",
+    "Arrêtez la descente avant de perdre le contact du dos au sol."
+   ],
+   "commonMistakes": [
+    "Dos qui se cambre",
+    "Laisser tomber les jambes"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Relevé de jambes genoux fléchis"
+   },
+   "harderVariant": {
+    "exerciseId": "hanging_knee_raise",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "hanging_knee_raise",
+   "nameFr": "Relevé de genoux suspendu",
+   "nameEn": "Hanging knee raise",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS",
+    "FOREARMS"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "PULL_UP_BAR"
+   ],
+   "description": "Suspendu à une barre, montée des genoux vers la poitrine.",
+   "instructions": [
+    "Suspendez-vous à la barre, épaules engagées.",
+    "Montez les genoux vers la poitrine en enroulant le bassin.",
+    "Évitez de vous balancer.",
+    "Redescendez lentement."
+   ],
+   "commonMistakes": [
+    "Balancement",
+    "Monter seulement les genoux sans enrouler le bassin"
+   ],
+   "easierVariant": {
+    "exerciseId": "lying_leg_raise",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Relevé de jambes tendues suspendu"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "russian_twist",
+   "nameFr": "Rotation russe",
+   "nameEn": "Russian twist",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "OBLIQUES",
+   "secondaryMuscles": [
+    "ABS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Rotation du buste assis, pieds au sol ou levés.",
+   "instructions": [
+    "Assis, buste incliné vers l'arrière, dos droit, pieds au sol.",
+    "Tournez les épaules d'un côté puis de l'autre.",
+    "Le mouvement vient du buste, pas seulement des bras.",
+    "Levez les pieds pour plus de difficulté."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Mouvement trop rapide"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Rotation russe pieds au sol"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Rotation russe avec haltère"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": true,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "hollow_hold",
+   "nameFr": "Position creuse",
+   "nameEn": "Hollow hold",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Gainage dos au sol en position « banane », issu de la gymnastique.",
+   "instructions": [
+    "Allongé sur le dos, plaquez le bas du dos au sol.",
+    "Décollez épaules et jambes, bras tendus vers l'arrière.",
+    "Gardez le bas du dos collé au sol.",
+    "Tenez la position en respirant."
+   ],
+   "commonMistakes": [
+    "Bas du dos qui décolle",
+    "Retenir sa respiration"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Position creuse genoux fléchis"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Position creuse avec bascule"
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 20,
+   "durationMaxSec": 30,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "band_pallof_press",
+   "nameFr": "Pallof press à l'élastique",
+   "nameEn": "Band Pallof press",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "OBLIQUES",
+   "secondaryMuscles": [
+    "ABS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Exercice anti-rotation : résister à la traction latérale de l'élastique.",
+   "instructions": [
+    "Fixez l'élastique à hauteur de poitrine, placez-vous de profil.",
+    "Tenez l'élastique à deux mains contre la poitrine.",
+    "Poussez les mains devant vous sans laisser le buste tourner.",
+    "Ramenez lentement."
+   ],
+   "commonMistakes": [
+    "Laisser le buste tourner",
+    "Se placer trop près de l'ancrage"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Pallof press tenu sans poussée"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Pallof press à genoux sur une jambe"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "plank_shoulder_tap",
+   "nameFr": "Planche avec touche d'épaule",
+   "nameEn": "Plank shoulder tap",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "OBLIQUES"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Planche bras tendus en touchant alternativement l'épaule opposée.",
+   "instructions": [
+    "Position de pompe haute, pieds écartés.",
+    "Levez une main pour toucher l'épaule opposée.",
+    "Évitez tout balancement du bassin.",
+    "Alternez."
+   ],
+   "commonMistakes": [
+    "Bassin qui oscille",
+    "Pieds trop serrés"
+   ],
+   "easierVariant": {
+    "exerciseId": "plank",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Touches d'épaule pieds joints"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 16,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 45,
+   "perSide": true,
+   "stressedAreas": [
+    "WRIST",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "bear_plank",
+   "nameFr": "Planche de l'ours",
+   "nameEn": "Bear plank",
+   "category": "CORE",
+   "pattern": "CORE",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "QUADS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "À quatre pattes, genoux décollés de quelques centimètres.",
+   "instructions": [
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+    "Décollez les genoux de 2 à 5 cm.",
+    "Gardez le dos plat.",
+    "Tenez en respirant."
+   ],
+   "commonMistakes": [
+    "Fesses qui montent",
+    "Dos arrondi"
+   ],
+   "easierVariant": {
+    "exerciseId": "knee_plank",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Marche de l'ours"
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 20,
+   "durationMaxSec": 40,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST"
+   ]
+  },
+  {
+   "id": "easy_run",
+   "nameFr": "Course en endurance fondamentale",
+   "nameEn": "Easy run",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "CALVES",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Course à allure confortable (vous pouvez tenir une conversation), base de l'endurance.",
+   "instructions": [
+    "Échauffez-vous 5 minutes en marchant rapidement.",
+    "Courez à une allure où vous pouvez parler par phrases complètes.",
+    "Gardez une foulée courte, buste droit, épaules relâchées.",
+    "Terminez par 5 minutes de marche."
+   ],
+   "commonMistakes": [
+    "Courir trop vite (l'essoufflement empêche de parler)",
+    "Augmenter le volume trop vite d'une semaine à l'autre"
+   ],
+   "easierVariant": {
+    "exerciseId": "run_walk_intervals",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "run_intervals",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 1200,
+   "durationMaxSec": 2400,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "run_walk_intervals",
+   "nameFr": "Alternance course et marche",
+   "nameEn": "Run-walk intervals",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "CALVES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Méthode progressive pour débuter la course : courtes périodes de course entrecoupées de marche.",
+   "instructions": [
+    "Marchez 5 minutes pour vous échauffer.",
+    "Alternez 1 minute de course lente et 2 minutes de marche rapide.",
+    "Augmentez progressivement la part de course au fil des semaines.",
+    "Terminez par 5 minutes de marche."
+   ],
+   "commonMistakes": [
+    "Courir trop vite pendant les phases de course",
+    "Supprimer la marche trop tôt"
+   ],
+   "easierVariant": {
+    "exerciseId": "brisk_walk",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "easy_run",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 8,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 60,
+   "durationMaxSec": 60,
+   "restSec": 120,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "run_intervals",
+   "nameFr": "Fractionné en course",
+   "nameEn": "Running intervals",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "HAMSTRINGS",
+    "CALVES"
+   ],
+   "difficulty": 3,
+   "equipment": [],
+   "description": "Répétitions rapides avec récupération pour développer la capacité cardiovasculaire.",
+   "instructions": [
+    "Échauffez-vous 10 minutes en course lente.",
+    "Courez vite mais de façon contrôlée pendant l'effort prévu.",
+    "Récupérez en trottinant ou en marchant.",
+    "Terminez par 10 minutes de retour au calme."
+   ],
+   "commonMistakes": [
+    "Partir trop vite sur la première répétition",
+    "Négliger l'échauffement"
+   ],
+   "easierVariant": {
+    "exerciseId": "easy_run",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Fractionné en côte"
+   },
+   "measurement": "DURATION",
+   "sets": 6,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 60,
+   "durationMaxSec": 60,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "fartlek_run",
+   "nameFr": "Fartlek",
+   "nameEn": "Fartlek run",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "CALVES"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Course avec changements d'allure libres, selon les sensations et le terrain.",
+   "instructions": [
+    "Échauffez-vous 10 minutes en course lente.",
+    "Accélérez librement sur des segments courts (lampadaire, virage...).",
+    "Revenez à l'allure lente entre les accélérations.",
+    "Terminez par un retour au calme."
+   ],
+   "commonMistakes": [
+    "Faire toutes les accélérations à fond",
+    "Pas de retour au calme"
+   ],
+   "easierVariant": {
+    "exerciseId": "easy_run",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "run_intervals",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 1500,
+   "durationMaxSec": 2100,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "brisk_walk",
+   "nameFr": "Marche rapide",
+   "nameEn": "Brisk walk",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "CALVES",
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Marche soutenue, excellente pour la santé cardiovasculaire et la récupération.",
+   "instructions": [
+    "Marchez d'un pas vif, en balançant naturellement les bras.",
+    "Le souffle s'accélère mais vous pouvez parler.",
+    "Gardez une posture droite, regard vers l'avant.",
+    "Allongez progressivement la durée."
+   ],
+   "commonMistakes": [
+    "Allure trop lente pour être efficace",
+    "Chaussures inadaptées"
+   ],
+   "easierVariant": {
+    "exerciseId": "recovery_walk",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "incline_treadmill_walk",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 1200,
+   "durationMaxSec": 2700,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "recovery_walk",
+   "nameFr": "Marche de récupération",
+   "nameEn": "Recovery walk",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Marche facile qui favorise la récupération active les jours de repos.",
+   "instructions": [
+    "Marchez à allure confortable.",
+    "Respirez profondément et relâchez les épaules.",
+    "Restez à une intensité très facile.",
+    "Profitez-en pour bouger après une séance intense."
+   ],
+   "commonMistakes": [
+    "Transformer la marche en séance intense"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Marche plus courte"
+   },
+   "harderVariant": {
+    "exerciseId": "brisk_walk",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 900,
+   "durationMaxSec": 1800,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "incline_treadmill_walk",
+   "nameFr": "Marche inclinée sur tapis",
+   "nameEn": "Incline treadmill walk",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "GLUTES",
+    "CALVES",
+    "HAMSTRINGS"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "TREADMILL"
+   ],
+   "description": "Marche sur tapis incliné : cardio soutenu avec peu d'impact.",
+   "instructions": [
+    "Réglez une inclinaison de 5 à 12 % et une vitesse confortable.",
+    "Marchez sans vous tenir aux barres.",
+    "Gardez le buste droit.",
+    "Réduisez l'inclinaison pour terminer."
+   ],
+   "commonMistakes": [
+    "Se tenir aux poignées",
+    "Inclinaison trop forte dès le départ"
+   ],
+   "easierVariant": {
+    "exerciseId": "brisk_walk",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "treadmill_run",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 1200,
+   "durationMaxSec": 2100,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "treadmill_run",
+   "nameFr": "Course sur tapis",
+   "nameEn": "Treadmill run",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "CALVES"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "TREADMILL"
+   ],
+   "description": "Course régulière sur tapis, allure facile à contrôler.",
+   "instructions": [
+    "Commencez par 5 minutes de marche.",
+    "Augmentez la vitesse jusqu'à une allure conversationnelle.",
+    "Réglez 1 % d'inclinaison pour se rapprocher de la course extérieure.",
+    "Terminez par une marche."
+   ],
+   "commonMistakes": [
+    "Regarder ses pieds",
+    "Foulée trop longue"
+   ],
+   "easierVariant": {
+    "exerciseId": "incline_treadmill_walk",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Fractionné sur tapis"
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 1200,
+   "durationMaxSec": 2100,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "outdoor_ride_endurance",
+   "nameFr": "Sortie vélo en endurance",
+   "nameEn": "Endurance bike ride",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "GLUTES",
+    "CALVES"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "BICYCLE"
+   ],
+   "description": "Vélo à intensité modérée, sans impact sur les articulations. Casque obligatoire.",
+   "instructions": [
+    "Vérifiez le vélo (freins, pneus) et portez un casque.",
+    "Roulez à une intensité où vous pouvez parler.",
+    "Privilégiez une cadence souple (petits braquets).",
+    "Hydratez-vous régulièrement."
+   ],
+   "commonMistakes": [
+    "Selle mal réglée",
+    "Rouler trop fort dès le début"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Sortie plus courte sur terrain plat"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Sortie avec côtes"
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 1800,
+   "durationMaxSec": 5400,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "stationary_bike_endurance",
+   "nameFr": "Vélo stationnaire en endurance",
+   "nameEn": "Stationary bike endurance",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [
+    "STATIONARY_BIKE"
+   ],
+   "description": "Pédalage régulier à intensité modérée, très doux pour les articulations.",
+   "instructions": [
+    "Réglez la selle : genou légèrement fléchi en bas du pédalage.",
+    "Pédalez 5 minutes facilement pour vous échauffer.",
+    "Maintenez une intensité où vous pouvez parler.",
+    "Terminez par 3 à 5 minutes faciles."
+   ],
+   "commonMistakes": [
+    "Selle trop basse",
+    "Résistance trop forte"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Séance plus courte"
+   },
+   "harderVariant": {
+    "exerciseId": "stationary_bike_intervals",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 1200,
+   "durationMaxSec": 2700,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "stationary_bike_intervals",
+   "nameFr": "Intervalles sur vélo stationnaire",
+   "nameEn": "Stationary bike intervals",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "GLUTES"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "STATIONARY_BIKE"
+   ],
+   "description": "Efforts intenses et courts sur vélo, sans impact.",
+   "instructions": [
+    "Échauffez-vous 5 à 8 minutes.",
+    "Augmentez résistance et cadence pendant l'effort.",
+    "Récupérez en pédalant très facilement.",
+    "Terminez par 5 minutes faciles."
+   ],
+   "commonMistakes": [
+    "Négliger l'échauffement",
+    "Récupérations trop courtes"
+   ],
+   "easierVariant": {
+    "exerciseId": "stationary_bike_endurance",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Intervalles de 30 secondes à intensité maximale"
+   },
+   "measurement": "DURATION",
+   "sets": 8,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "rower_endurance",
+   "nameFr": "Rameur en endurance",
+   "nameEn": "Rowing machine endurance",
+   "category": "CARDIO",
+   "pattern": "CARDIO_STEADY",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "LATS",
+    "QUADS",
+    "GLUTES"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "ROWER"
+   ],
+   "description": "Cardio complet du corps au rameur, à allure régulière.",
+   "instructions": [
+    "Poussez d'abord avec les jambes, puis basculez le buste, puis tirez les bras.",
+    "Revenez dans l'ordre inverse : bras, buste, jambes.",
+    "Gardez une cadence de 20 à 24 coups par minute.",
+    "Restez à une intensité modérée."
+   ],
+   "commonMistakes": [
+    "Tirer d'abord avec les bras",
+    "Dos arrondi"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Rameur à cadence lente"
+   },
+   "harderVariant": {
+    "exerciseId": "rower_intervals",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 900,
+   "durationMaxSec": 1800,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "rower_intervals",
+   "nameFr": "Intervalles au rameur",
+   "nameEn": "Rowing intervals",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "LATS",
+    "QUADS",
+    "GLUTES"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "ROWER"
+   ],
+   "description": "Efforts courts et intenses au rameur.",
+   "instructions": [
+    "Échauffez-vous 5 minutes.",
+    "Ramez fort pendant l'effort en gardant la technique.",
+    "Récupérez en ramant très doucement.",
+    "Terminez par un retour au calme."
+   ],
+   "commonMistakes": [
+    "Perdre la technique quand la fatigue arrive"
+   ],
+   "easierVariant": {
+    "exerciseId": "rower_endurance",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Intervalles de 500 m"
+   },
+   "measurement": "DURATION",
+   "sets": 6,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 60,
+   "durationMaxSec": 60,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "jump_rope",
+   "nameFr": "Corde à sauter",
+   "nameEn": "Jump rope",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "CALVES",
+    "SHOULDERS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "JUMP_ROPE"
+   ],
+   "description": "Cardio intense et coordination ; sauts bas sur l'avant des pieds.",
+   "instructions": [
+    "Réglez la corde : poignées à hauteur des aisselles, pied sur la corde.",
+    "Tournez la corde avec les poignets, coudes près du corps.",
+    "Sautez juste assez haut pour laisser passer la corde.",
+    "Atterrissez souplement sur l'avant des pieds."
+   ],
+   "commonMistakes": [
+    "Sauter trop haut",
+    "Tourner avec les bras entiers"
+   ],
+   "easierVariant": {
+    "exerciseId": "jumping_jacks",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Doubles sauts"
+   },
+   "measurement": "DURATION",
+   "sets": 6,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 45,
+   "durationMaxSec": 45,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "ANKLE",
+    "KNEE"
+   ]
+  },
+  {
+   "id": "jumping_jacks",
+   "nameFr": "Jumping jacks",
+   "nameEn": "Jumping jacks",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "CALVES",
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Sauts en écartant bras et jambes : échauffement et cardio simple.",
+   "instructions": [
+    "Debout, bras le long du corps.",
+    "Sautez en écartant les jambes et en levant les bras au-dessus de la tête.",
+    "Sautez à nouveau pour revenir en position initiale.",
+    "Gardez un rythme régulier."
+   ],
+   "commonMistakes": [
+    "Atterrir talons en premier",
+    "Genoux verrouillés"
+   ],
+   "easierVariant": {
+    "exerciseId": "step_jacks",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "burpee",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 4,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 40,
+   "durationMaxSec": 40,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": [
+    "ANKLE",
+    "KNEE"
+   ]
+  },
+  {
+   "id": "step_jacks",
+   "nameFr": "Jumping jacks sans saut",
+   "nameEn": "Step jacks",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "CALVES",
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Version sans impact : on écarte une jambe à la fois en levant les bras.",
+   "instructions": [
+    "Debout, bras le long du corps.",
+    "Écartez une jambe sur le côté en levant les bras.",
+    "Revenez au centre puis faites l'autre côté.",
+    "Accélérez le rythme pour augmenter l'intensité."
+   ],
+   "commonMistakes": [
+    "Rythme trop lent pour élever le cardio"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Marche sur place"
+   },
+   "harderVariant": {
+    "exerciseId": "jumping_jacks",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 4,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 45,
+   "durationMaxSec": 45,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "burpee",
+   "nameFr": "Burpee",
+   "nameEn": "Burpee",
+   "category": "CARDIO",
+   "pattern": "PLYOMETRIC",
+   "primaryMuscle": "FULL_BODY",
+   "secondaryMuscles": [
+    "CHEST",
+    "QUADS",
+    "CARDIO"
+   ],
+   "difficulty": 3,
+   "equipment": [],
+   "description": "Enchaînement squat, planche, retour et saut : très intense.",
+   "instructions": [
+    "Debout, descendez en squat et posez les mains au sol.",
+    "Sautez ou reculez les pieds en position de planche.",
+    "Ramenez les pieds près des mains.",
+    "Remontez et terminez par un saut, bras en l'air."
+   ],
+   "commonMistakes": [
+    "Bassin qui tombe en planche",
+    "Atterrissage brutal"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Burpee sans saut et sans pompe"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Burpee avec pompe"
+   },
+   "measurement": "REPS",
+   "sets": 4,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST",
+    "KNEE",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "mountain_climbers",
+   "nameFr": "Mountain climbers",
+   "nameEn": "Mountain climbers",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "ABS",
+    "SHOULDERS",
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Montées de genoux rapides en position de planche.",
+   "instructions": [
+    "Position de pompe haute, mains sous les épaules.",
+    "Amenez un genou vers la poitrine.",
+    "Changez rapidement de jambe.",
+    "Gardez les hanches basses et stables."
+   ],
+   "commonMistakes": [
+    "Fesses trop hautes",
+    "Mains en avant des épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Mountain climbers lents"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Mountain climbers croisés"
+   },
+   "measurement": "DURATION",
+   "sets": 4,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "high_knees",
+   "nameFr": "Montées de genoux",
+   "nameEn": "High knees",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "HIP_FLEXORS",
+    "CALVES"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Course sur place en montant les genoux à hauteur de hanches.",
+   "instructions": [
+    "Courez sur place.",
+    "Montez les genoux jusqu'à hauteur de hanches.",
+    "Gardez le buste droit et les bras actifs.",
+    "Restez sur l'avant des pieds."
+   ],
+   "commonMistakes": [
+    "Se pencher en arrière",
+    "Talons qui frappent le sol"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Montées de genoux en marchant"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Montées de genoux sprint"
+   },
+   "measurement": "DURATION",
+   "sets": 4,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "butt_kicks",
+   "nameFr": "Talons-fesses",
+   "nameEn": "Butt kicks",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "HAMSTRINGS",
+    "CALVES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Course sur place en ramenant les talons vers les fesses.",
+   "instructions": [
+    "Courez sur place.",
+    "Ramenez les talons vers les fesses.",
+    "Gardez les genoux orientés vers le sol.",
+    "Restez léger sur les pieds."
+   ],
+   "commonMistakes": [
+    "Buste penché vers l'avant"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Talons-fesses en marchant"
+   },
+   "harderVariant": {
+    "exerciseId": "high_knees",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 4,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "shadow_boxing",
+   "nameFr": "Shadow boxing",
+   "nameEn": "Shadow boxing",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "OBLIQUES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Enchaînements de coups dans le vide : cardio ludique sans impact.",
+   "instructions": [
+    "En garde, pieds décalés, mains devant le visage.",
+    "Enchaînez directs, crochets et esquives.",
+    "Restez mobile sur l'avant des pieds.",
+    "Ne verrouillez jamais complètement les coudes."
+   ],
+   "commonMistakes": [
+    "Bras tendus et verrouillés",
+    "Garde qui tombe"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Shadow boxing lent"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Shadow boxing avec haltères très légers"
+   },
+   "measurement": "DURATION",
+   "sets": 4,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 60,
+   "durationMaxSec": 60,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "jump_squat",
+   "nameFr": "Squat sauté",
+   "nameEn": "Jump squat",
+   "category": "CARDIO",
+   "pattern": "PLYOMETRIC",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "CALVES",
+    "CARDIO"
+   ],
+   "difficulty": 3,
+   "equipment": [],
+   "description": "Squat suivi d'une extension explosive : puissance et cardio.",
+   "instructions": [
+    "Descendez en squat.",
+    "Poussez explosivement pour sauter.",
+    "Atterrissez souplement en amortissant avec les hanches et les genoux.",
+    "Enchaînez sans rebond brutal."
+   ],
+   "commonMistakes": [
+    "Atterrissage genoux tendus",
+    "Genoux qui rentrent à la réception"
+   ],
+   "easierVariant": {
+    "exerciseId": "bodyweight_squat",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Squat sauté avec pause en bas"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 75,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "skater_hops",
+   "nameFr": "Sauts du patineur",
+   "nameEn": "Skater hops",
+   "category": "CARDIO",
+   "pattern": "PLYOMETRIC",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "QUADS",
+    "HIP_ABDUCTORS",
+    "CARDIO"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Sauts latéraux d'une jambe à l'autre, comme un patineur.",
+   "instructions": [
+    "Sur une jambe, genou fléchi.",
+    "Sautez latéralement sur l'autre jambe.",
+    "Réceptionnez-vous en douceur et en équilibre.",
+    "Enchaînez de l'autre côté."
+   ],
+   "commonMistakes": [
+    "Réception instable",
+    "Genou qui rentre"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Pas du patineur sans saut"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Sauts du patineur plus loin"
+   },
+   "measurement": "DURATION",
+   "sets": 4,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "stair_climb",
+   "nameFr": "Montée d'escaliers",
+   "nameEn": "Stair climbing",
+   "category": "CARDIO",
+   "pattern": "CARDIO_INTERVAL",
+   "primaryMuscle": "CARDIO",
+   "secondaryMuscles": [
+    "QUADS",
+    "GLUTES",
+    "CALVES"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Monter des escaliers à bon rythme et redescendre en marchant.",
+   "instructions": [
+    "Montez les escaliers d'un pas soutenu en tenant la rampe au besoin.",
+    "Posez tout le pied sur chaque marche.",
+    "Redescendez lentement pour récupérer.",
+    "Répétez."
+   ],
+   "commonMistakes": [
+    "Descendre en courant",
+    "Monter sur la pointe des pieds seulement"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Monter à allure de marche"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Monter deux marches à la fois"
+   },
+   "measurement": "DURATION",
+   "sets": 6,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 60,
+   "durationMaxSec": 60,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "hamstring_stretch",
+   "nameFr": "Étirement des ischio-jambiers",
+   "nameEn": "Hamstring stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "CALVES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Étirement de l'arrière des cuisses, assis ou allongé.",
+   "instructions": [
+    "Allongé sur le dos, levez une jambe tendue.",
+    "Tenez l'arrière de la cuisse avec les mains (ou une serviette autour du pied).",
+    "Rapprochez doucement la jambe jusqu'à une tension modérée.",
+    "Respirez lentement et tenez."
+   ],
+   "commonMistakes": [
+    "Forcer jusqu'à la douleur",
+    "Arrondir le bas du dos"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Étirement avec genou légèrement fléchi"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Étirement avec flexion du pied"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "quad_stretch",
+   "nameFr": "Étirement des quadriceps debout",
+   "nameEn": "Standing quad stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Étirement de l'avant de la cuisse, talon ramené vers les fesses.",
+   "instructions": [
+    "Debout, tenez-vous à un mur.",
+    "Ramenez un talon vers la fesse avec la main.",
+    "Gardez les genoux côte à côte et le bassin légèrement rentré.",
+    "Tenez puis changez."
+   ],
+   "commonMistakes": [
+    "Cambrer le dos",
+    "Genou qui part vers l'extérieur"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Étirement allongé sur le côté"
+   },
+   "harderVariant": {
+    "exerciseId": "hip_flexor_stretch",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "hip_flexor_stretch",
+   "nameFr": "Étirement des fléchisseurs de hanche",
+   "nameEn": "Kneeling hip flexor stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "HIP_FLEXORS",
+   "secondaryMuscles": [
+    "QUADS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "En fente genou au sol, étirement de l'avant de la hanche, utile si l'on reste assis longtemps.",
+   "instructions": [
+    "Genou arrière au sol (sur un coussin), pied avant à plat.",
+    "Rentrez le bassin et serrez le fessier arrière.",
+    "Avancez légèrement le bassin jusqu'à sentir l'étirement.",
+    "Tenez puis changez."
+   ],
+   "commonMistakes": [
+    "Cambrer le dos au lieu de rentrer le bassin"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Fléchisseurs de hanche debout"
+   },
+   "harderVariant": {
+    "exerciseId": "worlds_greatest_stretch",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "pigeon_stretch",
+   "nameFr": "Posture du pigeon",
+   "nameEn": "Pigeon stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Étirement profond des fessiers et des rotateurs de hanche.",
+   "instructions": [
+    "À quatre pattes, avancez un genou vers la main du même côté.",
+    "Étendez l'autre jambe vers l'arrière.",
+    "Gardez le bassin droit et descendez doucement.",
+    "Tenez puis changez."
+   ],
+   "commonMistakes": [
+    "Forcer sur le genou avant",
+    "Bassin qui penche"
+   ],
+   "easierVariant": {
+    "exerciseId": "seated_figure_four",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Pigeon avec flexion du buste"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 45,
+   "durationMaxSec": 45,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE",
+    "HIP"
+   ]
+  },
+  {
+   "id": "seated_figure_four",
+   "nameFr": "Étirement du piriforme assis",
+   "nameEn": "Seated figure-four stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Cheville posée sur le genou opposé, en position assise : doux pour les genoux.",
+   "instructions": [
+    "Assis sur une chaise, posez une cheville sur le genou opposé.",
+    "Gardez le dos droit.",
+    "Penchez le buste vers l'avant jusqu'à sentir l'étirement dans la fesse.",
+    "Tenez puis changez."
+   ],
+   "commonMistakes": [
+    "Arrondir le dos"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Étirement allongé genoux fléchis"
+   },
+   "harderVariant": {
+    "exerciseId": "pigeon_stretch",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "butterfly_stretch",
+   "nameFr": "Étirement du papillon",
+   "nameEn": "Butterfly stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "ADDUCTORS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Assis, plantes de pieds jointes, étirement de l'intérieur des cuisses.",
+   "instructions": [
+    "Assis, joignez les plantes des pieds, talons vers vous.",
+    "Tenez les chevilles, dos droit.",
+    "Laissez les genoux descendre doucement.",
+    "Penchez légèrement le buste vers l'avant si c'est confortable."
+   ],
+   "commonMistakes": [
+    "Appuyer fort sur les genoux",
+    "Dos arrondi"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Talons plus éloignés"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Papillon avec flexion du buste"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 45,
+   "durationMaxSec": 45,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "HIP"
+   ]
+  },
+  {
+   "id": "calf_stretch",
+   "nameFr": "Étirement des mollets au mur",
+   "nameEn": "Wall calf stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Étirement du mollet, mains au mur, jambe arrière tendue.",
+   "instructions": [
+    "Face à un mur, mains en appui, une jambe en arrière.",
+    "Talon arrière au sol, jambe tendue.",
+    "Avancez le bassin jusqu'à sentir l'étirement.",
+    "Fléchissez ensuite le genou arrière pour étirer le bas du mollet."
+   ],
+   "commonMistakes": [
+    "Talon qui décolle",
+    "Pied arrière tourné vers l'extérieur"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Étirement sur une marche avec appui"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Étirement sur une marche talon dans le vide"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "doorway_chest_stretch",
+   "nameFr": "Étirement des pectoraux dans l'encadrement de porte",
+   "nameEn": "Doorway chest stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "SHOULDERS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Ouvre la poitrine, utile contre la posture voûtée.",
+   "instructions": [
+    "Placez l'avant-bras sur le montant d'une porte, coude à hauteur d'épaule.",
+    "Avancez doucement d'un pas.",
+    "Tournez légèrement le buste à l'opposé.",
+    "Tenez puis changez de côté."
+   ],
+   "commonMistakes": [
+    "Coude trop haut (gêne de l'épaule)",
+    "Forcer l'étirement"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Bras plus bas"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Coude un peu plus haut"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "cross_body_shoulder_stretch",
+   "nameFr": "Étirement de l'épaule bras croisé",
+   "nameEn": "Cross-body shoulder stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "UPPER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Étirement de l'arrière de l'épaule.",
+   "instructions": [
+    "Amenez un bras tendu devant la poitrine.",
+    "Avec l'autre main, rapprochez-le doucement du corps.",
+    "Gardez l'épaule basse.",
+    "Tenez puis changez."
+   ],
+   "commonMistakes": [
+    "Hausser l'épaule",
+    "Tourner le buste"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Étirement plus léger"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Étirement allongé sur le côté"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "overhead_triceps_stretch",
+   "nameFr": "Étirement des triceps",
+   "nameEn": "Overhead triceps stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "LATS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Main dans le dos derrière la tête, coude tiré doucement.",
+   "instructions": [
+    "Levez un bras et pliez le coude, main entre les omoplates.",
+    "Avec l'autre main, tirez doucement le coude.",
+    "Gardez la tête droite.",
+    "Tenez puis changez."
+   ],
+   "commonMistakes": [
+    "Pencher la tête vers l'avant",
+    "Cambrer le dos"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Étirement sans traction"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Étirement avec penché latéral"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "child_pose",
+   "nameFr": "Posture de l'enfant",
+   "nameEn": "Child's pose",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "LOWER_BACK",
+   "secondaryMuscles": [
+    "LATS",
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Position de repos qui relâche le dos et les épaules.",
+   "instructions": [
+    "À genoux, gros orteils joints, genoux écartés.",
+    "Asseyez les fesses vers les talons.",
+    "Allongez les bras devant vous, front au sol.",
+    "Respirez profondément dans le dos."
+   ],
+   "commonMistakes": [
+    "Forcer sur des genoux sensibles (ajoutez un coussin)"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Posture de l'enfant avec coussin"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Posture de l'enfant avec bras sur le côté"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 45,
+   "durationMaxSec": 45,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "cat_cow",
+   "nameFr": "Chat-vache",
+   "nameEn": "Cat-cow",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "LOWER_BACK",
+   "secondaryMuscles": [
+    "UPPER_BACK",
+    "ABS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Mobilisation douce de toute la colonne à quatre pattes.",
+   "instructions": [
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+    "En inspirant, creusez le dos et levez la tête.",
+    "En expirant, arrondissez le dos et rentrez le menton.",
+    "Enchaînez lentement au rythme de la respiration."
+   ],
+   "commonMistakes": [
+    "Mouvement trop rapide",
+    "Forcer l'amplitude"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Chat-vache assis sur une chaise"
+   },
+   "harderVariant": {
+    "exerciseId": "thoracic_rotation",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 8,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "cobra_stretch",
+   "nameFr": "Cobra",
+   "nameEn": "Cobra stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [
+    "LOWER_BACK",
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Extension douce du dos allongé sur le ventre.",
+   "instructions": [
+    "Allongé sur le ventre, mains sous les épaules.",
+    "Poussez doucement pour lever la poitrine, bassin au sol.",
+    "Gardez les épaules basses.",
+    "Montez seulement dans une amplitude confortable."
+   ],
+   "commonMistakes": [
+    "Forcer l'extension",
+    "Hausser les épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Sphinx (sur les avant-bras)"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Cobra bras tendus"
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 8,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "supine_twist",
+   "nameFr": "Torsion allongée",
+   "nameEn": "Supine spinal twist",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "OBLIQUES",
+   "secondaryMuscles": [
+    "LOWER_BACK",
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Rotation douce de la colonne allongé sur le dos.",
+   "instructions": [
+    "Allongé sur le dos, bras en croix.",
+    "Ramenez les genoux fléchis vers la poitrine puis laissez-les tomber d'un côté.",
+    "Gardez les épaules au sol.",
+    "Tenez puis changez de côté."
+   ],
+   "commonMistakes": [
+    "Forcer les genoux au sol",
+    "Décoller les épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Torsion avec un seul genou"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Torsion jambe tendue"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "knees_to_chest",
+   "nameFr": "Genoux à la poitrine",
+   "nameEn": "Knees to chest",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "LOWER_BACK",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Étirement doux du bas du dos allongé.",
+   "instructions": [
+    "Allongé sur le dos.",
+    "Ramenez les deux genoux vers la poitrine avec les mains.",
+    "Relâchez la tête et les épaules.",
+    "Bercez-vous doucement si c'est agréable."
+   ],
+   "commonMistakes": [
+    "Tirer fort sur les genoux"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Un genou à la fois"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Genoux poitrine avec bercement"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "thoracic_rotation",
+   "nameFr": "Rotation thoracique à quatre pattes",
+   "nameEn": "Quadruped thoracic rotation",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "OBLIQUES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Rotation du haut du dos, main derrière la tête.",
+   "instructions": [
+    "À quatre pattes, une main derrière la tête.",
+    "Tournez le coude vers le bras d'appui.",
+    "Puis ouvrez le coude vers le plafond en suivant du regard.",
+    "Gardez le bassin immobile."
+   ],
+   "commonMistakes": [
+    "Tourner le bassin au lieu du haut du dos"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Rotation assise"
+   },
+   "harderVariant": {
+    "exerciseId": "worlds_greatest_stretch",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 8,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "worlds_greatest_stretch",
+   "nameFr": "Fente avec rotation",
+   "nameEn": "World's greatest stretch",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "HIP_FLEXORS",
+   "secondaryMuscles": [
+    "HAMSTRINGS",
+    "UPPER_BACK",
+    "GLUTES"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Mobilisation complète : hanches, ischio-jambiers et haut du dos en un seul enchaînement.",
+   "instructions": [
+    "Faites une grande fente avant, mains au sol.",
+    "Amenez le coude côté jambe avant vers le sol à l'intérieur du pied.",
+    "Ouvrez ce bras vers le plafond en tournant le buste.",
+    "Revenez puis changez de côté."
+   ],
+   "commonMistakes": [
+    "Genou arrière qui s'effondre",
+    "Aller trop vite"
+   ],
+   "easierVariant": {
+    "exerciseId": "hip_flexor_stretch",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Enchaînement avec extension des ischios"
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 5,
+   "repsMax": 5,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "hip_circles",
+   "nameFr": "Cercles de hanches",
+   "nameEn": "Hip circles",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "HIP_FLEXORS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "ADDUCTORS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Mobilisation articulaire de la hanche debout.",
+   "instructions": [
+    "Debout, main sur un mur.",
+    "Levez un genou et dessinez de grands cercles avec la cuisse.",
+    "Faites les cercles dans un sens puis dans l'autre.",
+    "Changez de jambe."
+   ],
+   "commonMistakes": [
+    "Bouger tout le buste"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Petits cercles"
+   },
+   "harderVariant": {
+    "exerciseId": "hip_90_90",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 8,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "arm_circles",
+   "nameFr": "Cercles de bras",
+   "nameEn": "Arm circles",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Échauffement des épaules par des cercles progressifs.",
+   "instructions": [
+    "Debout, bras tendus sur les côtés.",
+    "Faites de petits cercles puis agrandissez progressivement.",
+    "Changez de sens.",
+    "Gardez les épaules basses."
+   ],
+   "commonMistakes": [
+    "Hausser les épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Cercles d'épaules bras le long du corps"
+   },
+   "harderVariant": {
+    "exerciseId": "band_shoulder_dislocate",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 10,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "neck_mobility",
+   "nameFr": "Mobilité douce du cou",
+   "nameEn": "Gentle neck mobility",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "NECK",
+   "secondaryMuscles": [
+    "TRAPS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Mouvements lents de la tête pour relâcher la nuque.",
+   "instructions": [
+    "Assis ou debout, épaules relâchées.",
+    "Inclinez doucement l'oreille vers l'épaule, de chaque côté.",
+    "Tournez lentement la tête à droite puis à gauche.",
+    "Évitez les grands cercles rapides."
+   ],
+   "commonMistakes": [
+    "Mouvements brusques",
+    "Forcer en cas de douleur"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Amplitude réduite"
+   },
+   "harderVariant": {
+    "exerciseId": "chin_tuck",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 1,
+   "repsMin": 8,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 0,
+   "perSide": true,
+   "stressedAreas": [
+    "NECK"
+   ]
+  },
+  {
+   "id": "ankle_circles",
+   "nameFr": "Cercles de chevilles",
+   "nameEn": "Ankle circles",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Mobilisation des chevilles, idéale avant la course.",
+   "instructions": [
+    "Assis ou debout sur une jambe, levez un pied.",
+    "Dessinez de grands cercles avec la pointe du pied.",
+    "Changez de sens.",
+    "Changez de pied."
+   ],
+   "commonMistakes": [
+    "Mouvement trop rapide"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Assis sur une chaise"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Debout sans appui"
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 10,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 10,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "deep_squat_hold",
+   "nameFr": "Squat profond tenu",
+   "nameEn": "Deep squat hold",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "ADDUCTORS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS",
+    "CALVES",
+    "GLUTES"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Tenir la position basse du squat pour la mobilité des hanches et des chevilles.",
+   "instructions": [
+    "Pieds un peu plus larges que les épaules, pointes ouvertes.",
+    "Descendez le plus bas possible en gardant les talons au sol.",
+    "Poussez doucement les genoux vers l'extérieur avec les coudes.",
+    "Tenez la position (tenez-vous à un support au besoin)."
+   ],
+   "commonMistakes": [
+    "Talons qui décollent",
+    "Forcer sur des genoux douloureux"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Squat profond en se tenant à un support"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Squat profond avec rotations du buste"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 60,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE",
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "hip_90_90",
+   "nameFr": "Mobilité de hanche 90/90",
+   "nameEn": "90/90 hip switch",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HIP_FLEXORS",
+    "ADDUCTORS"
+   ],
+   "difficulty": 2,
+   "equipment": [],
+   "description": "Assis, les deux jambes à 90°, on bascule d'un côté à l'autre pour les rotations de hanche.",
+   "instructions": [
+    "Assis, une jambe devant pliée à 90°, l'autre sur le côté pliée à 90°.",
+    "Gardez le buste droit, mains au sol derrière vous au besoin.",
+    "Basculez les deux genoux de l'autre côté.",
+    "Enchaînez lentement."
+   ],
+   "commonMistakes": [
+    "S'affaisser vers l'arrière",
+    "Forcer l'amplitude"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Avec mains en appui"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Sans les mains"
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 6,
+   "repsMax": 6,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "HIP",
+    "KNEE"
+   ]
+  },
+  {
+   "id": "wall_slides",
+   "nameFr": "Glissements au mur",
+   "nameEn": "Wall slides",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "UPPER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Glisser les bras le long d'un mur pour la mobilité des épaules et la posture.",
+   "instructions": [
+    "Dos contre le mur, bras en « W », dos des mains contre le mur.",
+    "Glissez les bras vers le haut en gardant le contact.",
+    "Redescendez en serrant les omoplates.",
+    "Gardez le bas du dos proche du mur."
+   ],
+   "commonMistakes": [
+    "Cambrer le dos",
+    "Perdre le contact des mains"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Glissements face au mur"
+   },
+   "harderVariant": {
+    "exerciseId": "prone_ytw",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 10,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "band_shoulder_dislocate",
+   "nameFr": "Passage d'épaules à l'élastique",
+   "nameEn": "Band shoulder pass-through",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "CHEST",
+    "UPPER_BACK"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "RESISTANCE_BANDS"
+   ],
+   "description": "Passer un élastique tendu de l'avant vers l'arrière au-dessus de la tête.",
+   "instructions": [
+    "Tenez l'élastique à deux mains en prise très large.",
+    "Bras tendus, passez-le au-dessus de la tête jusque derrière vous.",
+    "Revenez vers l'avant.",
+    "Resserrez la prise progressivement au fil des séances."
+   ],
+   "commonMistakes": [
+    "Prise trop serrée",
+    "Plier les coudes"
+   ],
+   "easierVariant": {
+    "exerciseId": "arm_circles",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Prise plus serrée"
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 10,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "downward_dog",
+   "nameFr": "Chien tête en bas",
+   "nameEn": "Downward dog",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "CALVES",
+    "SHOULDERS",
+    "LATS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Posture en V inversé qui étire l'arrière des jambes et les épaules.",
+   "instructions": [
+    "À quatre pattes, poussez dans les mains et levez les fesses.",
+    "Allongez le dos ; pliez les genoux si nécessaire.",
+    "Descendez les talons vers le sol sans forcer.",
+    "Respirez lentement."
+   ],
+   "commonMistakes": [
+    "Dos arrondi pour garder les jambes tendues",
+    "Épaules aux oreilles"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Genoux fléchis"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Pédalage des talons"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST",
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "standing_side_bend",
+   "nameFr": "Inclinaison latérale debout",
+   "nameEn": "Standing side bend",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "OBLIQUES",
+   "secondaryMuscles": [
+    "LATS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Étirement des flancs, bras au-dessus de la tête.",
+   "instructions": [
+    "Debout, pieds à largeur de hanches.",
+    "Levez un bras au-dessus de la tête.",
+    "Inclinez-vous doucement du côté opposé.",
+    "Tenez puis changez."
+   ],
+   "commonMistakes": [
+    "Pencher vers l'avant",
+    "Bloquer la respiration"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Inclinaison assise"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Inclinaison avec bras croisés au-dessus de la tête"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 20,
+   "durationMaxSec": 20,
+   "restSec": 10,
+   "perSide": true,
+   "stressedAreas": []
+  },
+  {
+   "id": "adductor_rock",
+   "nameFr": "Bascule des adducteurs",
+   "nameEn": "Adductor rock-back",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "ADDUCTORS",
+   "secondaryMuscles": [
+    "HIP_FLEXORS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "À quatre pattes, une jambe tendue sur le côté, on recule les fesses.",
+   "instructions": [
+    "À quatre pattes, tendez une jambe sur le côté, pied à plat.",
+    "Reculez les fesses vers le talon de la jambe pliée.",
+    "Gardez le dos plat.",
+    "Revenez puis répétez avant de changer de côté."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Forcer l'amplitude"
+   ],
+   "easierVariant": {
+    "exerciseId": "butterfly_stretch",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": "lateral_lunge",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 8,
+   "repsMax": 8,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "single_leg_balance",
+   "nameFr": "Équilibre sur une jambe",
+   "nameEn": "Single-leg balance",
+   "category": "MOBILITY",
+   "pattern": "STABILITY",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HIP_ABDUCTORS"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Travail de stabilité de la cheville et du bassin.",
+   "instructions": [
+    "Debout près d'un appui, levez un pied.",
+    "Gardez le genou d'appui légèrement fléchi et le bassin horizontal.",
+    "Tenez la durée prévue.",
+    "Pour progresser : fermez les yeux ou tournez la tête."
+   ],
+   "commonMistakes": [
+    "Bloquer le genou",
+    "Bassin qui penche"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Équilibre avec un doigt en appui"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Équilibre yeux fermés"
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": true,
+   "stressedAreas": [
+    "ANKLE"
+   ]
+  },
+  {
+   "id": "chin_tuck",
+   "nameFr": "Rentrée du menton",
+   "nameEn": "Chin tuck",
+   "category": "MOBILITY",
+   "pattern": "STABILITY",
+   "primaryMuscle": "NECK",
+   "secondaryMuscles": [
+    "UPPER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Exercice postural qui renforce les muscles profonds du cou.",
+   "instructions": [
+    "Assis ou debout, regard droit devant.",
+    "Reculez la tête en rentrant le menton, comme pour faire un double menton.",
+    "Tenez 3 à 5 secondes.",
+    "Relâchez."
+   ],
+   "commonMistakes": [
+    "Pencher la tête vers le bas",
+    "Forcer"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Rentrée du menton allongé"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Rentrée du menton contre un élastique"
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 10,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "NECK"
+   ]
+  },
+  {
+   "id": "prone_ytw",
+   "nameFr": "Y-T-W au sol",
+   "nameEn": "Prone Y-T-W",
+   "category": "MOBILITY",
+   "pattern": "STABILITY",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "LOWER_BACK"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Élévations des bras en Y, T et W, allongé sur le ventre, pour la posture.",
+   "instructions": [
+    "Allongé sur le ventre, front sur une serviette.",
+    "Levez les bras en Y (pouces vers le haut), tenez 2 secondes.",
+    "Puis en T, puis en W (coudes pliés), en serrant les omoplates.",
+    "Gardez la nuque neutre."
+   ],
+   "commonMistakes": [
+    "Relever la tête",
+    "Hausser les épaules"
+   ],
+   "easierVariant": {
+    "exerciseId": "wall_slides",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Y-T-W avec poids très légers"
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 6,
+   "repsMax": 6,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "scapular_push_up",
+   "nameFr": "Pompes scapulaires",
+   "nameEn": "Scapular push-up",
+   "category": "MOBILITY",
+   "pattern": "STABILITY",
+   "primaryMuscle": "UPPER_BACK",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "CHEST"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Rapprocher puis écarter les omoplates en position de planche, bras tendus.",
+   "instructions": [
+    "Position de pompe haute (ou sur les genoux).",
+    "Sans plier les coudes, laissez la poitrine descendre en rapprochant les omoplates.",
+    "Poussez dans le sol pour écarter les omoplates.",
+    "Mouvement de faible amplitude."
+   ],
+   "commonMistakes": [
+    "Plier les coudes",
+    "Bassin qui tombe"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Pompes scapulaires contre un mur"
+   },
+   "harderVariant": {
+    "exerciseId": "push_up",
+    "label": null
+   },
+   "measurement": "REPS",
+   "sets": 2,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 30,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST"
+   ]
+  },
+  {
+   "id": "diaphragmatic_breathing",
+   "nameFr": "Respiration diaphragmatique",
+   "nameEn": "Diaphragmatic breathing",
+   "category": "MOBILITY",
+   "pattern": "BREATHING",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Respiration lente et profonde pour la récupération et la gestion du stress.",
+   "instructions": [
+    "Allongé, genoux fléchis, une main sur le ventre, l'autre sur la poitrine.",
+    "Inspirez par le nez en gonflant le ventre (la poitrine bouge peu).",
+    "Expirez lentement par la bouche, plus longtemps que l'inspiration.",
+    "Continuez à un rythme calme."
+   ],
+   "commonMistakes": [
+    "Respirer uniquement avec la poitrine",
+    "Forcer la respiration"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Respiration assise"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Respiration avec expiration prolongée (4 s / 6 s)"
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 180,
+   "durationMaxSec": 300,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "dynamic_warm_up",
+   "nameFr": "Échauffement dynamique",
+   "nameEn": "Dynamic warm-up",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "FULL_BODY",
+   "secondaryMuscles": [
+    "CARDIO"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Enchaînement de mouvements pour préparer le corps à la séance.",
+   "instructions": [
+    "Marchez ou trottinez sur place 1 minute.",
+    "Enchaînez cercles de bras, cercles de hanches et rotations du buste.",
+    "Ajoutez quelques squats et fentes sans charge.",
+    "Terminez par 30 secondes plus dynamiques."
+   ],
+   "commonMistakes": [
+    "Le sauter pour gagner du temps",
+    "Étirements statiques longs avant l'effort intense"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Échauffement plus court et plus doux"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Ajouter des montées de genoux"
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 300,
+   "durationMaxSec": 300,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": []
+  },
+  {
+   "id": "good_morning",
+   "nameFr": "Good morning à la barre",
+   "nameEn": "Barbell good morning",
+   "category": "STRENGTH",
+   "pattern": "HINGE",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "LOWER_BACK",
+    "GLUTES"
+   ],
+   "difficulty": 3,
+   "equipment": [
+    "BARBELL"
+   ],
+   "description": "Flexion de hanches avec barre sur le dos ; charges légères et technique rigoureuse.",
+   "instructions": [
+    "Barre sur le haut du dos, pieds à largeur de hanches, genoux légèrement fléchis.",
+    "Poussez les hanches en arrière en gardant le dos plat.",
+    "Descendez le buste jusqu'à sentir l'étirement des ischio-jambiers.",
+    "Remontez en poussant les hanches vers l'avant."
+   ],
+   "commonMistakes": [
+    "Dos arrondi",
+    "Charge trop lourde"
+   ],
+   "easierVariant": {
+    "exerciseId": "db_romanian_deadlift",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Good morning avec pause"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 10,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "LOWER_BACK"
+   ]
+  },
+  {
+   "id": "db_pullover",
+   "nameFr": "Pullover à l'haltère",
+   "nameEn": "Dumbbell pullover",
+   "category": "STRENGTH",
+   "pattern": "ISOLATION_UPPER",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "CHEST",
+    "TRICEPS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "DUMBBELLS",
+    "BENCH"
+   ],
+   "description": "Mouvement en arc au-dessus de la tête pour les dorsaux et les pectoraux.",
+   "instructions": [
+    "Allongé sur le banc, haltère tenu à deux mains au-dessus de la poitrine.",
+    "Descendez l'haltère derrière la tête, coudes légèrement fléchis.",
+    "Arrêtez-vous à l'étirement confortable.",
+    "Ramenez l'haltère au-dessus de la poitrine."
+   ],
+   "commonMistakes": [
+    "Descendre trop bas",
+    "Cambrer le dos"
+   ],
+   "easierVariant": {
+    "exerciseId": "band_pulldown",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Pullover avec pause en étirement"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 60,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "kb_goblet_squat",
+   "nameFr": "Squat gobelet au kettlebell",
+   "nameEn": "Kettlebell goblet squat",
+   "category": "STRENGTH",
+   "pattern": "SQUAT",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "ABS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "KETTLEBELL"
+   ],
+   "description": "Squat avec kettlebell tenu par les cornes contre la poitrine.",
+   "instructions": [
+    "Tenez le kettlebell par les cornes contre la poitrine.",
+    "Pieds légèrement plus larges que les épaules.",
+    "Descendez en gardant le buste droit.",
+    "Remontez en poussant dans tout le pied."
+   ],
+   "commonMistakes": [
+    "Kettlebell qui s'éloigne",
+    "Talons qui décollent"
+   ],
+   "easierVariant": {
+    "exerciseId": "bodyweight_squat",
+    "label": null
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Squat gobelet avec pause en bas"
+   },
+   "measurement": "REPS",
+   "sets": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "durationMinSec": null,
+   "durationMaxSec": null,
+   "restSec": 90,
+   "perSide": false,
+   "stressedAreas": [
+    "KNEE"
+   ]
+  },
+  {
+   "id": "lat_stretch",
+   "nameFr": "Étirement des grands dorsaux",
+   "nameEn": "Lat stretch",
+   "category": "MOBILITY",
+   "pattern": "STRETCH",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "OBLIQUES"
+   ],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Mains sur un support, buste penché, pour étirer les côtés du dos.",
+   "instructions": [
+    "Placez les mains sur une table ou un dossier, bras tendus.",
+    "Reculez et penchez le buste en laissant la poitrine descendre.",
+    "Poussez les fesses vers l'arrière.",
+    "Tenez en respirant."
+   ],
+   "commonMistakes": [
+    "Cambrer le bas du dos"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Étirement debout bras au-dessus de la tête"
+   },
+   "harderVariant": {
+    "exerciseId": "dead_hang",
+    "label": null
+   },
+   "measurement": "DURATION",
+   "sets": 2,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 30,
+   "durationMaxSec": 30,
+   "restSec": 15,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  },
+  {
+   "id": "wrist_mobility",
+   "nameFr": "Mobilité des poignets",
+   "nameEn": "Wrist mobility",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "FOREARMS",
+   "secondaryMuscles": [],
+   "difficulty": 1,
+   "equipment": [],
+   "description": "Préparation des poignets avant les pompes, planches et appuis.",
+   "instructions": [
+    "À quatre pattes ou debout, mains jointes.",
+    "Faites des cercles de poignets dans les deux sens.",
+    "En appui au sol, balancez doucement le poids d'avant en arrière.",
+    "Retournez les mains (doigts vers vous) et répétez doucement."
+   ],
+   "commonMistakes": [
+    "Forcer en cas de douleur"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Cercles de poignets debout"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Appui sur le dos des mains"
+   },
+   "measurement": "DURATION",
+   "sets": 1,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 60,
+   "durationMaxSec": 60,
+   "restSec": 0,
+   "perSide": false,
+   "stressedAreas": [
+    "WRIST"
+   ]
+  },
+  {
+   "id": "dead_hang",
+   "nameFr": "Suspension passive",
+   "nameEn": "Dead hang",
+   "category": "MOBILITY",
+   "pattern": "MOBILITY",
+   "primaryMuscle": "LATS",
+   "secondaryMuscles": [
+    "FOREARMS",
+    "SHOULDERS"
+   ],
+   "difficulty": 2,
+   "equipment": [
+    "PULL_UP_BAR"
+   ],
+   "description": "Se suspendre à une barre pour décompresser et étirer les épaules ; développe la prise.",
+   "instructions": [
+    "Saisissez la barre à largeur d'épaules.",
+    "Laissez-vous pendre, pieds légèrement fléchis ou en appui si besoin.",
+    "Relâchez les épaules en respirant.",
+    "Descendez doucement à la fin."
+   ],
+   "commonMistakes": [
+    "Lâcher brutalement",
+    "Rester suspendu malgré une douleur à l'épaule"
+   ],
+   "easierVariant": {
+    "exerciseId": null,
+    "label": "Suspension avec pieds en appui"
+   },
+   "harderVariant": {
+    "exerciseId": null,
+    "label": "Suspension active (épaules engagées)"
+   },
+   "measurement": "DURATION",
+   "sets": 3,
+   "repsMin": null,
+   "repsMax": null,
+   "durationMinSec": 20,
+   "durationMaxSec": 30,
+   "restSec": 45,
+   "perSide": false,
+   "stressedAreas": [
+    "SHOULDER"
+   ]
+  }
+ ]
+}

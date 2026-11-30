@@ -7,6 +7,8 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -72,6 +74,11 @@ fun FitCoachApp(
             }
         },
     ) {
-        FitCoachNavHost(navController = navController, settings = settings, startDestination = startDestination)
+        CompositionLocalProvider(LocalNavigationSuiteType provides layoutType) {
+            FitCoachNavHost(navController = navController, settings = settings, startDestination = startDestination)
+        }
     }
 }
+
+/** Type de navigation affiché (barre, rail ou aucune) : les écrans en déduisent les marges système à appliquer. */
+val LocalNavigationSuiteType = staticCompositionLocalOf { NavigationSuiteType.None }

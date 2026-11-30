@@ -2,7 +2,7 @@
 
 Application Android native de coaching sportif personnalisé (Kotlin, Jetpack Compose, Material 3).
 
-**État : phase 2 terminée** — architecture, navigation, interface, profil et configuration initiale. Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+**État : phase 3 terminée** — profil, base de données complète, bibliothèque de 153 exercices, exportation. Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 pour l'architecture et la feuille de route, et [`docs/PHASES.md`](docs/PHASES.md) pour le suivi des phases.
 
 ## Prérequis
@@ -24,6 +24,14 @@ Si Maven Central est inaccessible pour Robolectric dans votre environnement :
 `./gradlew test -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2`
 
 Le test `ScreenCaptureTest` génère des captures réelles des écrans dans `app/build/screenshots/`.
+
+## Catalogue d'exercices
+
+Le contenu est décrit dans `tools/exercise_catalog/*.py` (format compact commenté). Après modification :
+```bash
+python3 tools/exercise_catalog/generate.py   # valide et régénère core/data/src/main/assets/exercise_catalog.json
+```
+Incrémentez `CATALOG_VERSION` dans `generate.py` pour que l'application mette à jour sa base.
 
 ## Installer sur un téléphone
 

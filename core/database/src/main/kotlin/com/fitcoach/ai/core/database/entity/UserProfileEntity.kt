@@ -7,6 +7,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
+import kotlinx.serialization.Serializable
 
 /**
  * Profil de l'utilisateur (une seule ligne, id = [SINGLE_USER_ID]).
@@ -14,6 +15,7 @@ import androidx.room.Relation
  * ce qui reste lisible et stable lors des migrations.
  * [limitationsCipherText] contient les limitations physiques chiffrées (Android Keystore).
  */
+@Serializable
 @Entity(tableName = "user_profile")
 data class UserProfileEntity(
     @PrimaryKey val id: Long = SINGLE_USER_ID,
@@ -42,6 +44,7 @@ data class UserProfileEntity(
 }
 
 /** Objectif sportif, ordonné par priorité (0 = principal). */
+@Serializable
 @Entity(
     tableName = "fitness_goal",
     foreignKeys = [

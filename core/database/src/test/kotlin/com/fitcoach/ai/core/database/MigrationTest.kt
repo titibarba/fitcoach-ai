@@ -49,7 +49,32 @@ class MigrationTest {
         db.close()
     }
 
+    @Test
+    fun migration_1_vers_2_conserve_le_profil_et_cree_les_nouvelles_tables() {
+        helper.createDatabase(DB2, 1).apply {
+            execSQL(
+                """INSERT INTO user_profile (id, first_name, age, height_cm, weight_kg, sex, fitness_level,
+                   experience, activities, available_days, sessions_per_week, session_minutes, location,
+                   equipment, preferred_types, preferred_time, limitations_cipher, created_at, updated_at)
+                   VALUES (1, 'Alex', 34, 178, 72.5, 'UNSPECIFIED', 'BEGINNER', 'NONE', '', 'MONDAY,FRIDAY',
+                   2, 30, 'HOME', '', '', 'FLEXIBLE', 'chiffre', 1, 1)""",
+            )
+            execSQL("INSERT INTO fitness_goal (profile_id, goal, priority) VALUES (1, 'STRENGTH', 0)")
+            close()
+        }
+        // Valide le schéma résultant contre schemas/2.json (tables, colonnes, index, clés étrangères).
+        val db = helper.runMigrationsAndValidate(DB2, 2, true, *DatabaseMigrations.ALL)
+        db.query("SELECT first_name, limitations_cipher FROM user_profile").use {
+            it.moveToFirst()
+            assertEquals("Alex", it.getString(0))
+            assertEquals("chiffre", it.getString(1))
+        }
+        db.query("SELECT COUNT(*) FROM exercise").use { it.moveToFirst(); assertEquals(0, it.getInt(0)) }
+        db.close()
+    }
+
     private companion object {
+        const val DB2 = "migration-test-v2"
         const val DB = "migration-test"
     }
 }

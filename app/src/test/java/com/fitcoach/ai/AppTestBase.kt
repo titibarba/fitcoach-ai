@@ -1,6 +1,8 @@
 package com.fitcoach.ai
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -64,24 +66,28 @@ abstract class AppTestBase {
 
     protected fun storedProfile(): UserProfile? = runBlocking { profileRepository.profile.first() }
 
-    protected fun waitForTag(tag: String) {
+    protected fun waitForTag(tag: String, timeoutMs: Long = 5_000) {
         // Arbre non fusionné : trouve aussi les textes d'erreur intégrés aux champs de saisie.
-        compose.waitUntil(5_000) {
+        compose.waitUntil(timeoutMs) {
             compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
-    protected fun waitForScreen(route: String) = waitForTag("screen_$route")
+    protected fun waitForScreen(route: String, timeoutMs: Long = 5_000) = waitForTag("screen_$route", timeoutMs)
 
     /** Clic sur un élément d'une colonne défilante classique. */
     protected fun scrollAndClick(tag: String) {
         compose.onNodeWithTag(tag).performScrollTo().performClick()
     }
 
-    /** Clic sur un élément d'une LazyColumn (écran [screenTag]). */
+    /**
+     * Clic sur un élément d'une LazyColumn (écran [screenTag]). Après défilement, l'élément peut se
+     * retrouver sous la barre de titre (la liste défile dessous) : on déclenche donc l'action de clic
+     * d'accessibilité, comme TalkBack, plutôt qu'un toucher à des coordonnées.
+     */
     protected fun lazyClick(screenTag: String, tag: String) {
         compose.onNodeWithTag("list_$screenTag").performScrollToNode(hasTestTag(tag))
-        compose.onNodeWithTag(tag).performClick()
+        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
     }
 
     protected fun click(tag: String) {

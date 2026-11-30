@@ -14,6 +14,7 @@ import com.fitcoach.ai.feature.calendar.CalendarScreen
 import com.fitcoach.ai.feature.coach.CoachScreen
 import com.fitcoach.ai.feature.history.HistoryScreen
 import com.fitcoach.ai.feature.home.HomeScreen
+import com.fitcoach.ai.feature.library.ExerciseDetailScreen
 import com.fitcoach.ai.feature.library.LibraryScreen
 import com.fitcoach.ai.feature.nutrition.NutritionScreen
 import com.fitcoach.ai.feature.profile.ProfileScreen
@@ -39,9 +40,18 @@ fun FitCoachNavHost(
             Routes.PROFILE_EDIT,
             arguments = listOf(navArgument(Routes.ARG_SECTION) { type = NavType.StringType }),
         ) { ProfileEditScreen(onBack = back) }
+        composable(
+            Routes.EXERCISE_DETAIL,
+            arguments = listOf(navArgument(Routes.ARG_EXERCISE_ID) { type = NavType.StringType }),
+        ) {
+            ExerciseDetailScreen(
+                onBack = back,
+                onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) },
+            )
+        }
         composable(Routes.HOME) { HomeScreen(onNavigate = navigate) }
         composable(Routes.PROGRAM) { ProgramScreen(onNavigate = navigate) }
-        composable(Routes.LIBRARY) { LibraryScreen() }
+        composable(Routes.LIBRARY) { LibraryScreen(onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) }) }
         composable(Routes.COACH) { CoachScreen(onNavigate = navigate) }
         composable(Routes.PROFILE) { ProfileScreen(onNavigate = navigate) }
         composable(Routes.CALENDAR) { CalendarScreen(onBack = back, onNavigate = navigate) }

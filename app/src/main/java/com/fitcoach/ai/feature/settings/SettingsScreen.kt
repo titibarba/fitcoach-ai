@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -44,6 +47,10 @@ import com.fitcoach.ai.ui.FitCoachScreen
 @Composable
 fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val exportMessage by viewModel.exportMessage.collectAsStateWithLifecycle()
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri -> if (uri != null) viewModel.exportTo(uri) }
     SettingsContent(
         settings = settings,
         dynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
@@ -52,6 +59,8 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
         onDynamicColorChange = viewModel::setDynamicColor,
         onKeepScreenOnChange = viewModel::setKeepScreenOn,
         onEraseAllData = viewModel::eraseAllData,
+        exportMessage = exportMessage,
+        onExport = { exportLauncher.launch(viewModel.suggestedExportFileName) },
     )
 }
 
@@ -71,6 +80,8 @@ fun SettingsContent(
     onDynamicColorChange: (Boolean) -> Unit,
     onKeepScreenOnChange: (Boolean) -> Unit,
     onEraseAllData: () -> Unit = {},
+    exportMessage: String? = null,
+    onExport: () -> Unit = {},
 ) {
     var confirmErase by remember { mutableStateOf(false) }
     if (confirmErase) {
@@ -141,11 +152,20 @@ fun SettingsContent(
             Card(ContentMaxWidth.fillMaxWidth()) {
                 Text(
                     "Vos données restent stockées sur cet appareil, sans compte ni sauvegarde automatique " +
-                        "vers le cloud. Les limitations physiques sont chiffrées (Android Keystore). " +
-                        "L'exportation des données arrive en phase 3.",
+                        "vers le cloud. Les limitations physiques sont chiffrées (Android Keystore).",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(16.dp),
+                )
+                HorizontalDivider()
+                ListItem(
+                    colors = transparentListItem(),
+                    headlineContent = { Text("Exporter mes données") },
+                    supportingContent = {
+                        Text(exportMessage ?: "Fichier JSON lisible : profil, séances, récupération. Vous choisissez l'emplacement.")
+                    },
+                    leadingContent = { Icon(Icons.Filled.FileDownload, contentDescription = null) },
+                    modifier = Modifier.testTag("export_data").clickable(onClick = onExport),
                 )
                 HorizontalDivider()
                 ListItem(

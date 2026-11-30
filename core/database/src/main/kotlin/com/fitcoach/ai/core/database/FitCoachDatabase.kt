@@ -1,28 +1,58 @@
 package com.fitcoach.ai.core.database
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import com.fitcoach.ai.core.database.dao.ExerciseDao
+import com.fitcoach.ai.core.database.dao.ExportDao
 import com.fitcoach.ai.core.database.dao.ProfileDao
+import com.fitcoach.ai.core.database.dao.TrainingDao
+import com.fitcoach.ai.core.database.dao.UserPreferencesDao
+import com.fitcoach.ai.core.database.entity.BodyMeasurementEntity
+import com.fitcoach.ai.core.database.entity.ExerciseEntity
+import com.fitcoach.ai.core.database.entity.ExerciseSetEntity
 import com.fitcoach.ai.core.database.entity.FitnessGoalEntity
+import com.fitcoach.ai.core.database.entity.PersonalRecordEntity
+import com.fitcoach.ai.core.database.entity.RecoveryLogEntity
+import com.fitcoach.ai.core.database.entity.UserPreferencesEntity
 import com.fitcoach.ai.core.database.entity.UserProfileEntity
+import com.fitcoach.ai.core.database.entity.WorkoutPlanEntity
+import com.fitcoach.ai.core.database.entity.WorkoutScheduleEntity
+import com.fitcoach.ai.core.database.entity.WorkoutSessionEntity
 
 /**
  * Base locale. Chaque évolution du schéma incrémente [version] et ajoute une migration
- * dans [DatabaseMigrations] — jamais de `fallbackToDestructiveMigration` : aucune perte de données.
+ * (automatique quand c'est possible, sinon dans [DatabaseMigrations]) —
+ * jamais de `fallbackToDestructiveMigration` : aucune perte de données.
+ *
+ * Historique : v1 = profil et objectifs (phase 2) ; v2 = exercices, programmes, séances,
+ * séries, records, récupération, mensurations, préférences et consentements (phase 3).
  */
 @Database(
-    entities = [UserProfileEntity::class, FitnessGoalEntity::class],
-    version = 1,
+    entities = [
+        UserProfileEntity::class, FitnessGoalEntity::class,
+        ExerciseEntity::class, WorkoutPlanEntity::class, WorkoutScheduleEntity::class,
+        WorkoutSessionEntity::class, ExerciseSetEntity::class, PersonalRecordEntity::class,
+        RecoveryLogEntity::class, BodyMeasurementEntity::class, UserPreferencesEntity::class,
+    ],
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class FitCoachDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
+    abstract fun exerciseDao(): ExerciseDao
+    abstract fun trainingDao(): TrainingDao
+    abstract fun userPreferencesDao(): UserPreferencesDao
+    abstract fun exportDao(): ExportDao
 
     companion object {
         const val NAME = "fitcoach.db"
     }
 }
 
+/** Migrations manuelles (celles que Room ne peut pas générer automatiquement). */
 object DatabaseMigrations {
-    val ALL: Array<androidx.room.migration.Migration> = emptyArray()
+    val ALL: Array<Migration> = emptyArray()
 }
