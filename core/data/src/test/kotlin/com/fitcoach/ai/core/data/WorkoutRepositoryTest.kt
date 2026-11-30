@@ -205,15 +205,18 @@ class WorkoutRepositoryTest {
         repeat(ex.sets) { repo.logSet(SetInput(reps = ex.repsMax, weightKg = 20.0, rpe = 6)) }
         repo.finish(6, "")
         // Séance 2 : exercice passé à cause d'une douleur.
-        val sameType = { plans.activePlan.first()!!.sessions.first { s -> s.status == ScheduleStatus.PLANNED && s.prescription.exercises.any { it.exerciseId == ex.exerciseId } } }
-        repo.start(sameType().id)
+        repo.start(nextWith(ex.exerciseId).id)
         val idx = w().prescription.exercises.indexOfFirst { it.exerciseId == ex.exerciseId }
         while (w().position!!.exerciseIndex < idx) repo.skipCurrentExercise()
         repo.skipCurrentExercise(painReported = true)
         repo.finish(5, "")
         // Séance 3 : aucune augmentation.
-        val d = repo.recommendation(ex, repo.start(sameType().id))!!
+        val d = repo.recommendation(ex, repo.start(nextWith(ex.exerciseId).id))!!
         assertTrue(d.action != ProgressionAction.INCREASE_LOAD && d.action != ProgressionAction.INCREASE_REPS)
+    }
+
+    private suspend fun nextWith(exerciseId: String) = plans.activePlan.first()!!.sessions.first { s ->
+        s.status == ScheduleStatus.PLANNED && s.prescription.exercises.any { it.exerciseId == exerciseId }
     }
 
     @Test
