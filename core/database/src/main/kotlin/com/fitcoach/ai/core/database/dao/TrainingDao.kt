@@ -42,6 +42,33 @@ interface TrainingDao {
     @Query("SELECT * FROM workout_session WHERE id = :id")
     suspend fun getSession(id: Long): WorkoutSessionEntity?
 
+    // --- Séance en cours ---
+
+    @Query("SELECT * FROM workout_session WHERE status = 'IN_PROGRESS' ORDER BY started_at DESC LIMIT 1")
+    fun observeActiveSession(): Flow<WorkoutSessionEntity?>
+
+    @Query("SELECT * FROM workout_session WHERE status = 'IN_PROGRESS' ORDER BY started_at DESC LIMIT 1")
+    suspend fun getActiveSession(): WorkoutSessionEntity?
+
+    @Update suspend fun updateSession(session: WorkoutSessionEntity)
+
+    @Query("SELECT * FROM exercise_set WHERE session_id = :sessionId ORDER BY exercise_order, set_number")
+    fun observeSets(sessionId: Long): Flow<List<ExerciseSetEntity>>
+
+    /** Séances terminées contenant cet exercice (hors séance [exceptSessionId]), de la plus récente à la plus ancienne. */
+    @Query(
+        """SELECT DISTINCT w.id FROM workout_session w JOIN exercise_set s ON s.session_id = w.id
+           WHERE s.exercise_id = :exerciseId AND w.status = 'COMPLETED' AND s.skipped = 0 AND w.id != :exceptSessionId
+           ORDER BY w.started_at DESC LIMIT :limit""",
+    )
+    suspend fun recentSessionsWithExercise(exerciseId: String, exceptSessionId: Long, limit: Int): List<Long>
+
+    @Query("SELECT * FROM exercise_set WHERE session_id = :sessionId AND exercise_id = :exerciseId AND skipped = 0 ORDER BY set_number")
+    suspend fun setsOf(sessionId: Long, exerciseId: String): List<ExerciseSetEntity>
+
+    @Query("SELECT * FROM personal_record WHERE exercise_id = :exerciseId AND record_type = :type")
+    suspend fun getRecord(exerciseId: String, type: String): PersonalRecordEntity?
+
     // --- Programme et calendrier ---
 
     @Query("SELECT * FROM workout_plan WHERE is_active = 1 ORDER BY id DESC LIMIT 1")

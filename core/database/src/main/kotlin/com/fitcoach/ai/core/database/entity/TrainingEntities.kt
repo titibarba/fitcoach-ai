@@ -66,6 +66,13 @@ data class WorkoutSessionEntity(
     val notes: String,
     /** IN_PROGRESS, COMPLETED, ABANDONED. */
     val status: String,
+    /** Contenu figé de la séance (JSON), y compris les exercices remplacés en cours de route. */
+    @ColumnInfo(name = "prescription_json", defaultValue = "") val prescriptionJson: String = "",
+    /** Début de la période active en cours (null = en pause). */
+    @ColumnInfo(name = "active_since") val activeSinceEpochMs: Long? = null,
+    @ColumnInfo(name = "accumulated_active_sec", defaultValue = "0") val accumulatedActiveSec: Int = 0,
+    @ColumnInfo(name = "rest_ends_at") val restEndsAtEpochMs: Long? = null,
+    @ColumnInfo(name = "paused_rest_remaining_sec") val pausedRestRemainingSec: Int? = null,
 )
 
 /** Série réalisée d'un exercice au cours d'une séance. */
@@ -93,6 +100,9 @@ data class ExerciseSetEntity(
     val completed: Boolean,
     val skipped: Boolean = false,
     @ColumnInfo(name = "completed_at") val completedAtEpochMs: Long?,
+    /** Douleur signalée sur cette série : bloque toute progression et exclut la série des records. */
+    @ColumnInfo(name = "pain_reported", defaultValue = "0") val painReported: Boolean = false,
+    @ColumnInfo(name = "technique_doubt", defaultValue = "0") val techniqueDoubt: Boolean = false,
 )
 
 /** Record personnel par exercice et par type de mesure. */

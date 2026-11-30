@@ -73,7 +73,37 @@ class MigrationTest {
         db.close()
     }
 
+    @Test
+    fun migration_2_vers_3_conserve_les_seances() {
+        helper.createDatabase(DB3, 2).apply {
+            execSQL("INSERT INTO workout_session (id, schedule_id, title, started_at, ended_at, active_duration_sec, perceived_effort, notes, status) VALUES (1, NULL, 'Ancienne', 1, 2, 1800, 7, '', 'COMPLETED')")
+            execSQL(
+                """INSERT INTO exercise (id, name_fr, name_en, description, category, pattern, primary_muscle, secondary_muscles,
+                   difficulty, equipment, instructions_json, mistakes_json, easier_variant_id, easier_variant_label, harder_variant_id,
+                   harder_variant_label, measurement, sets, reps_min, reps_max, duration_min_sec, duration_max_sec, rest_sec, per_side,
+                   stressed_areas, is_custom, catalog_version) VALUES ('squat','Squat','Squat','d.','STRENGTH','SQUAT','QUADS','',1,'','[]','[]',
+                   NULL,NULL,NULL,NULL,'REPS',3,8,12,NULL,NULL,60,0,'',0,1)""",
+            )
+            execSQL("INSERT INTO exercise_set (session_id, exercise_id, exercise_order, set_number, reps, weight_kg, duration_sec, distance_m, rpe, completed, skipped, completed_at) VALUES (1, 'squat', 0, 1, 10, 40.0, NULL, NULL, 7, 1, 0, 2)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(DB3, 3, true, *DatabaseMigrations.ALL)
+        db.query("SELECT title, accumulated_active_sec, prescription_json FROM workout_session").use {
+            it.moveToFirst()
+            assertEquals("Ancienne", it.getString(0))
+            assertEquals(0, it.getInt(1))
+            assertEquals("", it.getString(2))
+        }
+        db.query("SELECT weight_kg, pain_reported FROM exercise_set").use {
+            it.moveToFirst()
+            assertEquals(40.0, it.getDouble(0), 0.0)
+            assertEquals(0, it.getInt(1))
+        }
+        db.close()
+    }
+
     private companion object {
+        const val DB3 = "migration-test-v3"
         const val DB2 = "migration-test-v2"
         const val DB = "migration-test"
     }
