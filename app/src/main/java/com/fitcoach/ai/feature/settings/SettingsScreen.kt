@@ -1,6 +1,12 @@
 package com.fitcoach.ai.feature.settings
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Build
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import androidx.compose.material3.TimeInput
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,6 +54,17 @@ import com.fitcoach.ai.ui.FitCoachScreen
 fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val exportMessage by viewModel.exportMessage.collectAsStateWithLifecycle()
+    val prefs by viewModel.trainingPreferences.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        viewModel.setReminders(granted, prefs.reminderMinuteOfDay)
+    }
+    val onRemindersChange: (Boolean) -> Unit = { enabled ->
+        val needsPermission = enabled && Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (needsPermission) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        else viewModel.setReminders(enabled, prefs.reminderMinuteOfDay)
+    }
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json"),
     ) { uri -> if (uri != null) viewModel.exportTo(uri) }
@@ -61,6 +78,10 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
         onEraseAllData = viewModel::eraseAllData,
         exportMessage = exportMessage,
         onExport = { exportLauncher.launch(viewModel.suggestedExportFileName) },
+        remindersEnabled = prefs.remindersEnabled,
+        reminderMinuteOfDay = prefs.reminderMinuteOfDay,
+        onRemindersChange = onRemindersChange,
+        onReminderTimeChange = { viewModel.setReminders(prefs.remindersEnabled, it) },
     )
 }
 
@@ -82,7 +103,19 @@ fun SettingsContent(
     onEraseAllData: () -> Unit = {},
     exportMessage: String? = null,
     onExport: () -> Unit = {},
+    remindersEnabled: Boolean = false,
+    reminderMinuteOfDay: Int = 18 * 60,
+    onRemindersChange: (Boolean) -> Unit = {},
+    onReminderTimeChange: (Int) -> Unit = {},
 ) {
+    var pickTime by remember { mutableStateOf(false) }
+    if (pickTime) {
+        ReminderTimeDialog(
+            initialMinute = reminderMinuteOfDay,
+            onConfirm = { pickTime = false; onReminderTimeChange(it) },
+            onDismiss = { pickTime = false },
+        )
+    }
     var confirmErase by remember { mutableStateOf(false) }
     if (confirmErase) {
         EraseDataDialog(
@@ -143,6 +176,27 @@ fun SettingsContent(
                             modifier = Modifier.testTag("switch_keep_screen_on"),
                         )
                     },
+                )
+            }
+        }
+
+        item { SectionHeader("Rappels", ContentMaxWidth.fillMaxWidth()) }
+        item {
+            Card(ContentMaxWidth.fillMaxWidth()) {
+                ListItem(
+                    colors = transparentListItem(),
+                    headlineContent = { Text("Rappels de séance") },
+                    supportingContent = { Text("Une notification uniquement les jours où une séance est prévue") },
+                    trailingContent = {
+                        Switch(checked = remindersEnabled, onCheckedChange = onRemindersChange, modifier = Modifier.testTag("switch_reminders"))
+                    },
+                )
+                HorizontalDivider()
+                ListItem(
+                    colors = transparentListItem(),
+                    headlineContent = { Text("Heure du rappel") },
+                    supportingContent = { Text(formatMinuteOfDay(reminderMinuteOfDay), modifier = Modifier.testTag("reminder_time")) },
+                    modifier = Modifier.testTag("reminder_time_row").clickable { pickTime = true },
                 )
             }
         }
@@ -216,5 +270,22 @@ private fun EraseDataDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.testTag("cancel_delete")) { Text("Annuler") }
         },
+    )
+}
+
+fun formatMinuteOfDay(minute: Int): String = "%d h %02d".format(minute / 60, minute % 60)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReminderTimeDialog(initialMinute: Int, onConfirm: (Int) -> Unit, onDismiss: () -> Unit) {
+    val state = rememberTimePickerState(initialHour = initialMinute / 60, initialMinute = initialMinute % 60, is24Hour = true)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Heure du rappel") },
+        text = { TimeInput(state = state) },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(state.hour * 60 + state.minute) }, modifier = Modifier.testTag("confirm_reminder_time")) { Text("Valider") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Annuler") } },
     )
 }

@@ -6,6 +6,9 @@ import android.content.Context
 import android.net.Uri
 import com.fitcoach.ai.BuildConfig
 import com.fitcoach.ai.core.data.export.DataExporter
+import com.fitcoach.ai.core.data.repository.PreferencesRepository
+import com.fitcoach.ai.core.data.repository.TrainingPreferences
+import com.fitcoach.ai.reminder.ReminderScheduler
 import com.fitcoach.ai.core.data.repository.UserDataEraser
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -28,8 +31,19 @@ class SettingsViewModel @Inject constructor(
     private val repository: SettingsRepository,
     private val userDataEraser: UserDataEraser,
     private val dataExporter: DataExporter,
+    private val preferencesRepository: PreferencesRepository,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
+
+    val trainingPreferences: StateFlow<TrainingPreferences> = preferencesRepository.preferences
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TrainingPreferences())
+
+    fun setReminders(enabled: Boolean, minuteOfDay: Int) {
+        viewModelScope.launch {
+            preferencesRepository.setReminders(enabled, minuteOfDay)
+            ReminderScheduler.schedule(context, enabled, minuteOfDay)
+        }
+    }
 
     private val _exportMessage = MutableStateFlow<String?>(null)
     val exportMessage: StateFlow<String?> = _exportMessage.asStateFlow()

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Rappels de séance (Android 13+ : demandé uniquement quand l'utilisateur active les rappels). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+
     <application
         android:name=".FitCoachApplication"
         android:allowBackup="false"

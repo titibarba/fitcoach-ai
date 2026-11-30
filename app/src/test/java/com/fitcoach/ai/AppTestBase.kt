@@ -85,6 +85,21 @@ abstract class AppTestBase {
         }
     }
 
+    /**
+     * Attend une condition sur les données (base, WorkManager…). Sous Robolectric, le fil du test est
+     * le fil principal : il faut faire avancer sa boucle ([waitForIdle]) pour que les coroutines
+     * de l'application progressent, ce que `waitUntil` ne fait pas.
+     */
+    protected fun eventually(timeoutMs: Long = 5_000, condition: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (true) {
+            compose.waitForIdle()
+            if (condition()) return
+            check(System.currentTimeMillis() < deadline) { "Condition non satisfaite après $timeoutMs ms" }
+            Thread.sleep(50)
+        }
+    }
+
     protected fun waitForScreen(route: String, timeoutMs: Long = 5_000) = waitForTag("screen_$route", timeoutMs)
 
     /** Clic sur un élément d'une colonne défilante classique. */

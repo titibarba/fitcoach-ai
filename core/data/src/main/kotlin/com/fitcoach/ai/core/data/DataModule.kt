@@ -33,6 +33,9 @@ abstract class DataModule {
 
     @Binds
     abstract fun bindPlanRepository(impl: OfflinePlanRepository): PlanRepository
+
+    @Binds
+    abstract fun bindPreferencesRepository(impl: com.fitcoach.ai.core.data.repository.OfflinePreferencesRepository): com.fitcoach.ai.core.data.repository.PreferencesRepository
 }
 
 @Module

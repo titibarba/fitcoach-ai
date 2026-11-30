@@ -86,7 +86,7 @@ class ProgramFlowTest : AppTestBase() {
         lazyClick("session_detail", "action_fatigue")
         click("fatigue_poor")
         waitForTag("session_message")
-        compose.waitUntil(5_000) {
+        eventually {
             plan().nextSession(java.time.LocalDate.now())?.prescription?.focus == SessionFocus.MOBILITY
         }
     }
@@ -99,7 +99,7 @@ class ProgramFlowTest : AppTestBase() {
         click("fatigue_symptom")
         waitForTag("session_message")
         compose.onNodeWithText("professionnel de la santé", substring = true).assertExists()
-        compose.waitUntil(5_000) { plan().sessions.first { it.id == id }.status == ScheduleStatus.SKIPPED }
+        eventually { plan().sessions.first { it.id == id }.status == ScheduleStatus.SKIPPED }
     }
 
     @Test
@@ -111,7 +111,7 @@ class ProgramFlowTest : AppTestBase() {
         lazyClick("session_detail", "action_move")
         compose.onNodeWithTag("move_day_${free.toEpochDay()}").performScrollToAndClick()
         waitForTag("session_message")
-        compose.waitUntil(5_000) { plan().sessions.first { it.id == s.id }.date == free }
+        eventually { plan().sessions.first { it.id == s.id }.date == free }
         assertEquals(s.date, plan().sessions.first { it.id == s.id }.movedFrom)
     }
 
