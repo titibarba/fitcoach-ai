@@ -58,12 +58,13 @@ interface TrainingDao {
     /** Séances terminées contenant cet exercice (hors séance [exceptSessionId]), de la plus récente à la plus ancienne. */
     @Query(
         """SELECT DISTINCT w.id FROM workout_session w JOIN exercise_set s ON s.session_id = w.id
-           WHERE s.exercise_id = :exerciseId AND w.status = 'COMPLETED' AND s.skipped = 0 AND w.id != :exceptSessionId
+           WHERE s.exercise_id = :exerciseId AND w.status = 'COMPLETED' AND (s.skipped = 0 OR s.pain_reported = 1) AND w.id != :exceptSessionId
            ORDER BY w.started_at DESC LIMIT :limit""",
     )
     suspend fun recentSessionsWithExercise(exerciseId: String, exceptSessionId: Long, limit: Int): List<Long>
 
-    @Query("SELECT * FROM exercise_set WHERE session_id = :sessionId AND exercise_id = :exerciseId AND skipped = 0 ORDER BY set_number")
+    /** Séries d'un exercice dans une séance, y compris celles passées (pour conserver un signalement de douleur). */
+    @Query("SELECT * FROM exercise_set WHERE session_id = :sessionId AND exercise_id = :exerciseId ORDER BY set_number")
     suspend fun setsOf(sessionId: Long, exerciseId: String): List<ExerciseSetEntity>
 
     @Query("SELECT * FROM personal_record WHERE exercise_id = :exerciseId AND record_type = :type")
