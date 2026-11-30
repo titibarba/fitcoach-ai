@@ -7,7 +7,10 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import com.fitcoach.ai.navigation.Routes
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -27,8 +30,23 @@ import com.fitcoach.ai.navigation.navigateToTopLevel
 @Composable
 fun FitCoachApp(
     settings: AppSettings,
+    hasProfile: Boolean,
     navController: NavHostController = rememberNavController(),
 ) {
+    // Destination initiale figée au premier rendu ; les changements ultérieurs passent par la navigation.
+    val startDestination = remember { if (hasProfile) Routes.HOME else Routes.ONBOARDING }
+    LaunchedEffect(hasProfile) {
+        val current = navController.currentDestination?.route ?: return@LaunchedEffect
+        val target = when {
+            hasProfile && current == Routes.ONBOARDING -> Routes.HOME
+            !hasProfile && current != Routes.ONBOARDING -> Routes.ONBOARDING
+            else -> null
+        }
+        if (target != null) {
+            navController.navigate(target) { popUpTo(navController.graph.id) { inclusive = true } }
+        }
+    }
+
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
     val currentTopLevel = TopLevelDestination.entries.firstOrNull { tl ->
@@ -54,6 +72,6 @@ fun FitCoachApp(
             }
         },
     ) {
-        FitCoachNavHost(navController = navController, settings = settings)
+        FitCoachNavHost(navController = navController, settings = settings, startDestination = startDestination)
     }
 }

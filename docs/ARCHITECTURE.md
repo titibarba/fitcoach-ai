@@ -35,8 +35,8 @@ FitCoachAI/
 │   ├── model/                  Kotlin pur : modèles métier partagés            [phase 1]
 │   ├── designsystem/           Thème Volt & Graphite, composants Compose       [phase 1]
 │   ├── datastore/              Préférences applicatives (DataStore + Hilt)    [phase 1]
-│   ├── database/               Room : entités, DAO, migrations, seed exercices [phase 3]
-│   ├── data/                   Repositories (source de vérité unique)          [phase 2-3]
+│   ├── database/               Room : entités, DAO, migrations, schémas        [phase 2+]
+│   ├── data/                   Repositories, chiffrement, effacement           [phase 2+]
 │   ├── engine/                 Moteur de programmation, Kotlin pur, testé      [phase 4]
 │   ├── ai/                     Client du serveur intermédiaire, outils, consentement [phase 7]
 │   └── health/                 Intégration Health Connect                     [phase 8]
@@ -80,7 +80,7 @@ Barre inférieure (rail sur grand écran) : **Accueil · Programme · Exercices 
 | 8. Coach IA | barre | 7 |
 | 9. Récupération | Accueil, Profil | 8 |
 | 10. Nutrition | Accueil, Profil | 9 |
-| 11. Profil | barre | 2 |
+| 11. Profil | barre | **2 (fonctionnel)** |
 | 12. Paramètres | Profil, Coach | **1 (fonctionnel)** |
 
 Les écrans secondaires masquent la barre de navigation et affichent une flèche de retour.

@@ -2,6 +2,7 @@ package com.fitcoach.ai.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fitcoach.ai.core.data.repository.UserDataEraser
 import com.fitcoach.ai.core.datastore.SettingsRepository
 import com.fitcoach.ai.core.model.AppSettings
 import com.fitcoach.ai.core.model.ThemeMode
@@ -15,6 +16,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val repository: SettingsRepository,
+    private val userDataEraser: UserDataEraser,
 ) : ViewModel() {
 
     val settings: StateFlow<AppSettings> = repository.settings
@@ -30,5 +32,10 @@ class SettingsViewModel @Inject constructor(
 
     fun setKeepScreenOn(enabled: Boolean) {
         viewModelScope.launch { repository.setKeepScreenOnDuringWorkout(enabled) }
+    }
+
+    /** Efface toutes les données ; l'application revient automatiquement à la configuration initiale. */
+    fun eraseAllData() {
+        viewModelScope.launch { userDataEraser.eraseAll() }
     }
 }

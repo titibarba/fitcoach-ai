@@ -11,4 +11,7 @@ interface SettingsRepository {
     suspend fun setDynamicColor(enabled: Boolean)
     suspend fun setKeepScreenOnDuringWorkout(enabled: Boolean)
     suspend fun setOnboardingCompleted(completed: Boolean)
+
+    /** Rétablit toutes les préférences par défaut. */
+    suspend fun resetAll()
 }

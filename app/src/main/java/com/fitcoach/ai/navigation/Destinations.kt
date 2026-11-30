@@ -27,6 +27,11 @@ object Routes {
     const val NUTRITION = "nutrition"
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
+    const val ONBOARDING = "onboarding"
+    const val PROFILE_EDIT = "profile_edit/{section}"
+    const val ARG_SECTION = "section"
+
+    fun profileEdit(section: com.fitcoach.ai.core.model.ProfileSection) = "profile_edit/${section.name}"
 
     val all = listOf(
         HOME, PROGRAM, CALENDAR, WORKOUT, LIBRARY, HISTORY,

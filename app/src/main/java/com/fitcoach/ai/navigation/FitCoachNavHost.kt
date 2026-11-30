@@ -2,7 +2,10 @@ package com.fitcoach.ai.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.fitcoach.ai.feature.onboarding.OnboardingScreen
+import com.fitcoach.ai.feature.profile.ProfileEditScreen
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -24,12 +27,18 @@ import com.fitcoach.ai.feature.workout.WorkoutScreen
 fun FitCoachNavHost(
     navController: NavHostController,
     settings: AppSettings,
+    startDestination: String,
     modifier: Modifier = Modifier,
 ) {
     val navigate: (String) -> Unit = { route -> navController.navigateFromScreen(route) }
     val back: () -> Unit = { navController.popBackStack() }
 
-    NavHost(navController = navController, startDestination = Routes.HOME, modifier = modifier) {
+    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
+        composable(Routes.ONBOARDING) { OnboardingScreen() }
+        composable(
+            Routes.PROFILE_EDIT,
+            arguments = listOf(navArgument(Routes.ARG_SECTION) { type = NavType.StringType }),
+        ) { ProfileEditScreen(onBack = back) }
         composable(Routes.HOME) { HomeScreen(onNavigate = navigate) }
         composable(Routes.PROGRAM) { ProgramScreen(onNavigate = navigate) }
         composable(Routes.LIBRARY) { LibraryScreen() }
@@ -70,7 +79,8 @@ private fun NavHostController.isInBackStack(route: String): Boolean =
 
 fun NavHostController.navigateToTopLevel(destination: TopLevelDestination) {
     navigate(destination.route) {
-        popUpTo(graph.findStartDestination().id) { saveState = true }
+        // L'accueil est toujours la racine une fois le profil créé.
+        popUpTo(Routes.HOME) { saveState = true }
         launchSingleTop = true
         restoreState = true
     }

@@ -3,6 +3,8 @@ package com.fitcoach.ai.feature.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,12 +18,18 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.fitcoach.ai.core.model.UserProfile
+import com.fitcoach.ai.ui.label
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -54,9 +62,10 @@ private val quickActions = listOf(
 )
 
 @Composable
-fun HomeScreen(onNavigate: (String) -> Unit) {
+fun HomeScreen(onNavigate: (String) -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
+    val profile by viewModel.profile.collectAsStateWithLifecycle()
     FitCoachScreen(title = "FitCoach AI", screenTag = Routes.HOME) {
-        item { HeroCard(onConfigure = { onNavigate(Routes.PROFILE) }) }
+        item { HeroCard(profile = profile, onOpenProgram = { onNavigate(Routes.PROGRAM) }) }
 
         item { SectionHeader("Cette semaine", ContentMaxWidth.fillMaxWidth()) }
         item {
@@ -88,8 +97,9 @@ fun HomeScreen(onNavigate: (String) -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun HeroCard(onConfigure: () -> Unit) {
+private fun HeroCard(profile: UserProfile?, onOpenProgram: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Card(
         modifier = ContentMaxWidth.fillMaxWidth(),
@@ -107,18 +117,29 @@ private fun HeroCard(onConfigure: () -> Unit) {
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Prêt à bouger ?", style = MaterialTheme.typography.headlineMedium)
+            val name = profile?.firstName?.takeIf { it.isNotBlank() }
             Text(
-                "Votre programme personnalisé sera généré à partir de votre profil : " +
-                    "objectifs, disponibilités, matériel et niveau.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.onSurfaceVariant,
+                if (name != null) "Bonjour $name" else "Bonjour",
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.testTag("home_greeting"),
             )
+            if (profile != null) {
+                Text(
+                    "Objectif principal : ${profile.primaryGoal.label}",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.testTag("home_primary_goal"),
+                )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AssistChip(onClick = onOpenProgram, label = { Text("${profile.sessionsPerWeek} séances / sem.") })
+                    AssistChip(onClick = onOpenProgram, label = { Text(profile.sessionDuration.label) })
+                    AssistChip(onClick = onOpenProgram, label = { Text(profile.location.label) })
+                }
+            }
             BigPrimaryButton(
-                text = "Configurer mon profil",
-                onClick = onConfigure,
-                icon = Icons.Filled.Tune,
-                modifier = Modifier.testTag("home_configure_profile"),
+                text = "Voir mon programme",
+                onClick = onOpenProgram,
+                icon = Icons.Filled.FitnessCenter,
+                modifier = Modifier.testTag("home_open_program"),
             )
         }
     }

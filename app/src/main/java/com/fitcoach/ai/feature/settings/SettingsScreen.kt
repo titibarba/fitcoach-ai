@@ -1,11 +1,17 @@
 package com.fitcoach.ai.feature.settings
 
 import android.os.Build
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
@@ -19,6 +25,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -42,6 +51,7 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
         onThemeModeChange = viewModel::setThemeMode,
         onDynamicColorChange = viewModel::setDynamicColor,
         onKeepScreenOnChange = viewModel::setKeepScreenOn,
+        onEraseAllData = viewModel::eraseAllData,
     )
 }
 
@@ -60,7 +70,15 @@ fun SettingsContent(
     onThemeModeChange: (ThemeMode) -> Unit,
     onDynamicColorChange: (Boolean) -> Unit,
     onKeepScreenOnChange: (Boolean) -> Unit,
+    onEraseAllData: () -> Unit = {},
 ) {
+    var confirmErase by remember { mutableStateOf(false) }
+    if (confirmErase) {
+        EraseDataDialog(
+            onConfirm = { confirmErase = false; onEraseAllData() },
+            onDismiss = { confirmErase = false },
+        )
+    }
     FitCoachScreen(title = "Paramètres", screenTag = Routes.SETTINGS, onBack = onBack) {
         item { SectionHeader("Apparence", ContentMaxWidth.fillMaxWidth()) }
         item {
@@ -122,12 +140,22 @@ fun SettingsContent(
         item {
             Card(ContentMaxWidth.fillMaxWidth()) {
                 Text(
-                    "Vos données restent stockées sur cet appareil. Aucune sauvegarde automatique " +
-                        "vers le cloud n'est effectuée. L'exportation et la suppression complète des " +
-                        "données arriveront avec la base de données locale (phase 3).",
+                    "Vos données restent stockées sur cet appareil, sans compte ni sauvegarde automatique " +
+                        "vers le cloud. Les limitations physiques sont chiffrées (Android Keystore). " +
+                        "L'exportation des données arrive en phase 3.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(16.dp),
+                )
+                HorizontalDivider()
+                ListItem(
+                    colors = transparentListItem(),
+                    headlineContent = { Text("Supprimer toutes mes données", color = MaterialTheme.colorScheme.error) },
+                    supportingContent = { Text("Profil, préférences et clé de chiffrement. Action irréversible.") },
+                    leadingContent = {
+                        Icon(Icons.Filled.DeleteForever, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                    },
+                    modifier = Modifier.testTag("delete_all_data").clickable { confirmErase = true },
                 )
             }
         }
@@ -147,3 +175,26 @@ fun SettingsContent(
 
 @Composable
 private fun transparentListItem() = ListItemDefaults.colors(containerColor = Color.Transparent)
+
+@Composable
+private fun EraseDataDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Filled.DeleteForever, contentDescription = null) },
+        title = { Text("Supprimer toutes vos données ?") },
+        text = {
+            Text(
+                "Votre profil, vos préférences et la clé de chiffrement seront définitivement supprimés " +
+                    "de cet appareil. L'application reviendra à la configuration initiale.",
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onConfirm, modifier = Modifier.testTag("confirm_delete")) {
+                Text("Supprimer", color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("cancel_delete")) { Text("Annuler") }
+        },
+    )
+}

@@ -2,16 +2,13 @@ package com.fitcoach.ai.navigation
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.fitcoach.ai.MainActivity
-import dagger.hilt.android.testing.HiltAndroidRule
+import com.fitcoach.ai.AppTestBase
+import com.fitcoach.ai.core.model.UserProfile
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -19,42 +16,70 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Rendu réel des écrans principaux (moteur graphique natif de Robolectric),
+ * Rendu réel des écrans (moteur graphique natif de Robolectric),
  * enregistré dans app/build/screenshots/ pour la revue visuelle.
  */
-abstract class ScreenCaptureBase(private val suffix: String) {
-    @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+abstract class ScreenCaptureBase(private val suffix: String) : AppTestBase() {
 
-    @get:Rule(order = 1)
-    val compose = createAndroidComposeRule<MainActivity>()
-
-    private fun capture(name: String) {
+    protected fun capture(name: String) {
         compose.waitForIdle()
         val dir = File("build/screenshots").apply { mkdirs() }
-        File(dir, "${name}_$suffix.png").outputStream().use {
-            val view = compose.activity.window.decorView
+        onActivity { activity ->
+            val view = activity.window.decorView
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             view.draw(Canvas(bitmap))
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            File(dir, "${name}_$suffix.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
 
-    private fun open(route: String) {
-        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("nav_$route")).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("nav_$route").performClick()
-        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("screen_$route")).fetchSemanticsNodes().isNotEmpty() }
+    protected fun open(route: String) {
+        waitForTag("nav_$route")
+        click("nav_$route")
+        waitForScreen(route)
     }
+}
 
+abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix) {
     @Test
     fun capture_ecrans() {
         open(Routes.HOME); capture("01_accueil")
         open(Routes.PROGRAM); capture("02_programme")
         open(Routes.COACH); capture("03_coach")
         open(Routes.PROFILE); capture("04_profil")
-        compose.onNodeWithTag("profile_link_${Routes.SETTINGS}").performClick()
-        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("screen_${Routes.SETTINGS}")).fetchSemanticsNodes().isNotEmpty() }
+        lazyClick(Routes.PROFILE, "profile_link_${Routes.SETTINGS}")
+        waitForScreen(Routes.SETTINGS)
         capture("05_parametres")
+    }
+}
+
+/** Captures de l'assistant de configuration (premier lancement, sans profil). */
+abstract class OnboardingCaptureBase(suffix: String) : ScreenCaptureBase(suffix) {
+    override val seedProfile: UserProfile? = null
+
+    @Test
+    fun capture_assistant() {
+        waitForScreen(Routes.ONBOARDING)
+        capture("10_assistant_bienvenue")
+        click("onboarding_next")
+        click("onboarding_next")
+        capture("11_assistant_corps_erreurs")
+        compose.onNodeWithTag("field_age").performTextInput("34")
+        compose.onNodeWithTag("field_height").performTextInput("178")
+        compose.onNodeWithTag("field_weight").performTextInput("72,5")
+        click("onboarding_next")
+        click("level_INTERMEDIATE")
+        capture("12_assistant_niveau")
+        click("onboarding_next")
+        click("chip_goal_STRENGTH"); click("chip_goal_ENDURANCE")
+        capture("13_assistant_objectifs")
+        click("onboarding_next")
+        listOf("MONDAY", "WEDNESDAY", "FRIDAY", "SATURDAY").forEach { click("chip_day_$it") }
+        capture("14_assistant_disponibilites")
+        click("onboarding_next"); click("onboarding_next")
+        scrollAndClick("chip_area_KNEE")
+        capture("15_assistant_preferences")
+        click("onboarding_next")
+        capture("16_assistant_recapitulatif")
     }
 }
 
@@ -62,16 +87,22 @@ abstract class ScreenCaptureBase(private val suffix: String) {
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = HiltTestApplication::class, qualifiers = "w411dp-h891dp-notnight-xxhdpi")
-class PhoneLightCapture : ScreenCaptureBase("telephone_clair")
+class PhoneLightCapture : MainScreensCaptureBase("telephone_clair")
+
+@HiltAndroidTest
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = HiltTestApplication::class, qualifiers = "w411dp-h891dp-notnight-xxhdpi")
+class OnboardingLightCapture : OnboardingCaptureBase("telephone_clair")
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = HiltTestApplication::class, qualifiers = "w411dp-h891dp-night-xxhdpi")
-class PhoneDarkCapture : ScreenCaptureBase("telephone_sombre")
+class PhoneDarkCapture : MainScreensCaptureBase("telephone_sombre")
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = HiltTestApplication::class, qualifiers = "w1280dp-h800dp-land-night-mdpi")
-class TabletDarkCapture : ScreenCaptureBase("tablette_sombre")
+class TabletDarkCapture : MainScreensCaptureBase("tablette_sombre")

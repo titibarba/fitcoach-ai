@@ -16,8 +16,8 @@ android {
         applicationId = "com.fitcoach.ai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-phase1"
+        versionCode = 2
+        versionName = "0.2.0-phase2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -42,13 +42,6 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
-            all { test ->
-                test.maxHeapSize = "2g"
-                // Facultatif : dépôt Maven alternatif pour les images Android de Robolectric.
-                providers.gradleProperty("robolectricRepoUrl").orNull?.let {
-                    test.systemProperty("robolectric.dependency.repo.url", it)
-                }
-            }
         }
     }
 
@@ -65,6 +58,7 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:datastore"))
+    implementation(project(":core:data"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

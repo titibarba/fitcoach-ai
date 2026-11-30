@@ -73,4 +73,12 @@ class DataStoreSettingsRepositoryTest {
         assertEquals(ThemeMode.LIGHT, reopened.settings.first().themeMode)
         newScope.cancel()
     }
+
+    @Test
+    fun `reinitialisation retablit les valeurs par defaut`() = runBlocking {
+        repository.setThemeMode(ThemeMode.DARK)
+        repository.setOnboardingCompleted(true)
+        repository.resetAll()
+        assertEquals(AppSettings(), repository.settings.first())
+    }
 }

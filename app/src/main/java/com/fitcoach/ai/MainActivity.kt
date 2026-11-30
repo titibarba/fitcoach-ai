@@ -47,8 +47,9 @@ class MainActivity : ComponentActivity() {
 
             FitCoachTheme(darkTheme = darkTheme, dynamicColor = settings.dynamicColor) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                    if (uiState is MainUiState.Ready) {
-                        FitCoachApp(settings = settings)
+                    val ready = uiState as? MainUiState.Ready
+                    if (ready != null) {
+                        FitCoachApp(settings = settings, hasProfile = ready.hasProfile)
                     }
                 }
             }

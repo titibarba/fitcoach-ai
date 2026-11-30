@@ -48,6 +48,10 @@ class DataStoreSettingsRepository @Inject constructor(
         dataStore.edit { it[Keys.ONBOARDING_DONE] = completed }
     }
 
+    override suspend fun resetAll() {
+        dataStore.edit { it.clear() }
+    }
+
     private object Keys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
