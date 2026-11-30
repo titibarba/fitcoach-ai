@@ -204,12 +204,14 @@ class WorkoutRepositoryTest {
         val ex = w().current!!
         repeat(ex.sets) { repo.logSet(SetInput(reps = ex.repsMax, weightKg = 20.0, rpe = 6)) }
         repo.finish(6, "")
+        clock.advance(2 * 86_400)
         // Séance 2 : exercice passé à cause d'une douleur.
         repo.start(nextWith(ex.exerciseId).id)
         val idx = w().prescription.exercises.indexOfFirst { it.exerciseId == ex.exerciseId }
         while (w().position!!.exerciseIndex < idx) repo.skipCurrentExercise()
         repo.skipCurrentExercise(painReported = true)
         repo.finish(5, "")
+        clock.advance(2 * 86_400)
         // Séance 3 : aucune augmentation.
         val d = repo.recommendation(ex, repo.start(nextWith(ex.exerciseId).id))!!
         assertTrue(d.action != ProgressionAction.INCREASE_LOAD && d.action != ProgressionAction.INCREASE_REPS)

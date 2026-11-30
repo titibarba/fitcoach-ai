@@ -59,7 +59,7 @@ interface TrainingDao {
     @Query(
         """SELECT DISTINCT w.id FROM workout_session w JOIN exercise_set s ON s.session_id = w.id
            WHERE s.exercise_id = :exerciseId AND w.status = 'COMPLETED' AND (s.skipped = 0 OR s.pain_reported = 1) AND w.id != :exceptSessionId
-           ORDER BY w.started_at DESC LIMIT :limit""",
+           ORDER BY w.started_at DESC, w.id DESC LIMIT :limit""",
     )
     suspend fun recentSessionsWithExercise(exerciseId: String, exceptSessionId: Long, limit: Int): List<Long>
 
