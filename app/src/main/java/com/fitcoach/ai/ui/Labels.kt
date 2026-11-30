@@ -216,3 +216,52 @@ fun com.fitcoach.ai.core.model.Exercise.doseLabel(): String {
 
 fun com.fitcoach.ai.core.model.Exercise.equipmentLabel(): String =
     if (equipment.isEmpty()) "Sans matériel" else equipment.sorted().joinToString(", ") { it.label }
+
+val com.fitcoach.ai.core.engine.SessionFocus.label get() = when (this) {
+    com.fitcoach.ai.core.engine.SessionFocus.FULL_BODY -> "Corps entier"
+    com.fitcoach.ai.core.engine.SessionFocus.UPPER_BODY -> "Haut du corps"
+    com.fitcoach.ai.core.engine.SessionFocus.LOWER_BODY -> "Bas du corps"
+    com.fitcoach.ai.core.engine.SessionFocus.CARDIO_ENDURANCE -> "Endurance"
+    com.fitcoach.ai.core.engine.SessionFocus.CARDIO_INTERVALS -> "Intervalles"
+    com.fitcoach.ai.core.engine.SessionFocus.MOBILITY -> "Mobilité"
+}
+
+val com.fitcoach.ai.core.engine.Intensity.label get() = when (this) {
+    com.fitcoach.ai.core.engine.Intensity.LOW -> "Intensité légère"
+    com.fitcoach.ai.core.engine.Intensity.MODERATE -> "Intensité modérée"
+    com.fitcoach.ai.core.engine.Intensity.HIGH -> "Intensité élevée"
+}
+
+val com.fitcoach.ai.core.engine.SessionBlock.label get() = when (this) {
+    com.fitcoach.ai.core.engine.SessionBlock.WARM_UP -> "Échauffement"
+    com.fitcoach.ai.core.engine.SessionBlock.MAIN -> "Corps de séance"
+    com.fitcoach.ai.core.engine.SessionBlock.CONDITIONING -> "Endurance complémentaire"
+    com.fitcoach.ai.core.engine.SessionBlock.COOL_DOWN -> "Retour au calme"
+}
+
+val com.fitcoach.ai.core.data.repository.ScheduleStatus.label get() = when (this) {
+    com.fitcoach.ai.core.data.repository.ScheduleStatus.PLANNED -> "Prévue"
+    com.fitcoach.ai.core.data.repository.ScheduleStatus.DONE -> "Réalisée"
+    com.fitcoach.ai.core.data.repository.ScheduleStatus.SKIPPED -> "Sautée"
+    com.fitcoach.ai.core.data.repository.ScheduleStatus.MOVED -> "Déplacée"
+}
+
+/** Ex. « 3 × 8–12 · repos 1 min 30 · effort 8/10 ». */
+fun com.fitcoach.ai.core.engine.PrescribedExercise.doseLabel(): String = buildList {
+    val side = if (perSide) " /côté" else ""
+    val work = when {
+        durationSec != null -> formatSeconds(durationSec)
+        repsMin != null && repsMin == repsMax -> "$repsMin"
+        repsMin != null -> "$repsMin–$repsMax"
+        else -> ""
+    }
+    add(if (sets > 1) "$sets × $work$side" else "$work$side")
+    if (restSec > 0 && sets > 1) add("repos ${formatSeconds(restSec)}")
+    targetRpe?.let { add("effort $it/10") }
+}.joinToString(" · ")
+
+private val dayFormatter = java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", java.util.Locale.CANADA_FRENCH)
+private val shortFormatter = java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.CANADA_FRENCH)
+
+fun java.time.LocalDate.longLabel(): String = format(dayFormatter).replaceFirstChar { it.uppercase() }
+fun java.time.LocalDate.shortLabel(): String = format(shortFormatter)
