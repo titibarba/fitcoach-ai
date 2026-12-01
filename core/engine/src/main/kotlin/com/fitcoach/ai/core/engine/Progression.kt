@@ -45,7 +45,12 @@ object ProgressionEngine {
     ): ProgressionDecision {
         val weight = lastSession.mapNotNull { it.weightKg }.maxOrNull()?.takeIf { it > 0 }
         if (lastSession.isEmpty()) {
-            return ProgressionDecision(ProgressionAction.HOLD, weight, repsMin, "Première séance : choisissez une charge confortable pour $repsMin à $repsMax répétitions.")
+            val advice = if (exercise.equipment.isEmpty()) {
+                "Première séance : visez $repsMin à $repsMax répétitions avec une technique propre, sans aller à l'échec."
+            } else {
+                "Première séance : choisissez une charge confortable pour $repsMin à $repsMax répétitions."
+            }
+            return ProgressionDecision(ProgressionAction.HOLD, weight, repsMin, advice)
         }
         if (flags.painReported) {
             return ProgressionDecision(

@@ -109,6 +109,9 @@ class ProgressionTest {
     @Test
     fun `premiere seance sans historique`() {
         assertEquals(HOLD, ProgressionEngine.decide(dbPress, 8, 10, emptyList()).action)
+        assertTrue(ProgressionEngine.decide(dbPress, 8, 10, emptyList()).reason.contains("charge"))
+        // Au poids du corps, on ne parle pas de charge.
+        assertTrue(!ProgressionEngine.decide(pushUp, 8, 15, emptyList()).reason.contains("charge"))
     }
 
     @Test

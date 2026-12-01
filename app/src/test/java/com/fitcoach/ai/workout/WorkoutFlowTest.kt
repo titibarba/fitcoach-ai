@@ -6,6 +6,8 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollToIndex
+import com.fitcoach.ai.ui.label
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -162,6 +164,31 @@ class WorkoutFlowTest : AppTestBase() {
         click("workout_start")
         eventually { active() != null }
         waitForTag("workout_exercise_name", 10_000)
+    }
+
+    @Inject
+    lateinit var exerciseRepository: com.fitcoach.ai.core.data.repository.ExerciseRepository
+
+    @Test
+    fun l_illustration_correspond_toujours_a_l_exercice_affiche() {
+        startFromProgram()
+        var checked = 0
+        while (active()?.position != null && checked < 12) {
+            val current = active()!!.current!!
+            val primary = runBlocking { exerciseRepository.exercise(current.exerciseId).first() }!!.primaryMuscle
+            compose.onNodeWithTag("list_${Routes.WORKOUT}").performScrollToIndex(0)
+            eventually {
+                runCatching {
+                    compose.onNodeWithTag("workout_exercise_name").assertTextEquals(current.nameFr)
+                    val desc = compose.onNodeWithTag("muscle_map").fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single()
+                    check(desc.contains("${primary.label} (principal)")) { desc }
+                }.isSuccess
+            }
+            lazyClick(Routes.WORKOUT, "workout_skip")
+            eventually { active()?.position != null && active()!!.current != current || active()?.position == null }
+            checked++
+        }
+        assertTrue(checked >= 3)
     }
 
     @Test

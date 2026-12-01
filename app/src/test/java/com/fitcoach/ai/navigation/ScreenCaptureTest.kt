@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fitcoach.ai.AppTestBase
@@ -17,6 +18,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import kotlinx.coroutines.flow.first
 
 /**
  * Rendu réel des écrans (moteur graphique natif de Robolectric),
@@ -43,6 +45,9 @@ abstract class ScreenCaptureBase(private val suffix: String) : AppTestBase() {
 }
 
 abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix) {
+    @javax.inject.Inject
+    lateinit var workoutRepository: com.fitcoach.ai.core.data.repository.WorkoutRepository
+
     @Test
     fun capture_ecrans() {
         open(Routes.HOME); capture("01_accueil")
@@ -75,6 +80,34 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         }
         capture("06_bibliotheque")
         openExercise("bulgarian_split_squat"); capture("07_fiche_musculation")
+    }
+
+    @Test
+    fun capture_entrainement() {
+        // Séance de musculation, quel que soit le jour où le test s'exécute.
+        val strength = kotlinx.coroutines.runBlocking { planRepository.activePlan.first() }!!.sessions
+            .first { it.status == com.fitcoach.ai.core.data.repository.ScheduleStatus.PLANNED && it.prescription.exercises.any { e -> e.sets > 1 } }
+        kotlinx.coroutines.runBlocking { workoutRepository.start(strength.id) }
+        waitForScreen(Routes.HOME)
+        waitForTag("home_resume_workout", 15_000)
+        lazyClick(Routes.HOME, "home_resume_workout")
+        waitForTag("workout_exercise_name", 15_000)
+        // Avancer jusqu'au premier exercice à plusieurs séries, puis valider une série : repos affiché.
+        while (kotlinx.coroutines.runBlocking { workoutRepository.activeWorkout.first() }!!.current!!.sets < 2) {
+            lazyClick(Routes.WORKOUT, "workout_validate")
+            compose.waitForIdle()
+        }
+        lazyClick(Routes.WORKOUT, "workout_validate")
+        eventually(15_000) { kotlinx.coroutines.runBlocking { workoutRepository.activeWorkout.first() }!!.restEndsAtEpochMs != null }
+        compose.onNodeWithTag("list_${Routes.WORKOUT}").performScrollToIndex(0)
+        waitForTag("rest_card", 15_000)
+        compose.waitForIdle(); compose.waitForIdle()
+        capture("11_entrainement_repos")
+        lazyClick(Routes.WORKOUT, "rest_skip")
+        compose.onNodeWithTag("list_${Routes.WORKOUT}").performScrollToIndex(0)
+        eventually(15_000) { compose.onAllNodes(hasTestTag("rest_card")).fetchSemanticsNodes().isEmpty() }
+        compose.waitForIdle(); compose.waitForIdle()
+        capture("12_entrainement_serie")
     }
 
     @Test
