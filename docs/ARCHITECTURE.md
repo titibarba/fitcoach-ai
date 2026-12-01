@@ -73,7 +73,7 @@ Barre inférieure (rail sur grand écran) : **Accueil · Programme · Exercices 
 | 1. Accueil / tableau de bord | barre | 1 (structure), 6 (vraies statistiques) |
 | 2. Mon programme | barre | **4 (fonctionnel)** |
 | 3. Calendrier | Accueil, Programme | **4 (fonctionnel)** |
-| 4. Entraînement en cours | Accueil (mode focus, barre masquée) | 5 |
+| 4. Entraînement en cours | Accueil, détail de séance (mode focus) | **5 (fonctionnel)** |
 | 5. Bibliothèque d'exercices | barre | **3 (fonctionnel)** |
 | 6. Historique | Accueil, Profil | 6 |
 | 7. Statistiques | Accueil, Profil, Historique | 6 |

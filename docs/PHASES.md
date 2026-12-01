@@ -6,7 +6,7 @@
 | 2 | Profil utilisateur et configuration initiale | ✅ Terminée |
 | 3 | Base de données Room et bibliothèque d'exercices (150+) | ✅ Terminée |
 | 4 | Moteur de programmation, planification, calendrier | ✅ Terminée |
-| 5 | Séance en cours, chronomètre, minuteur, reprise après fermeture | À faire |
+| 5 | Séance en cours, chronomètre, minuteur, reprise après fermeture | ✅ Terminée |
 | 6 | Historique et statistiques (graphiques) | À faire |
 | 7 | Assistant IA (texte + voix) et serveur intermédiaire | À faire |
 | 8 | Récupération et Health Connect | À faire |
@@ -26,6 +26,31 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 5 — livré et vérifié
+
+- **Écran d'entraînement** (mode focus, grands boutons, écran maintenu allumé) : exercice, illustration des
+  muscles, instructions, série en cours, objectif, charge conseillée et explication, exercice suivant.
+- Valider une série (répétitions ou durée, charge, effort ressenti, technique incertaine), passer un exercice,
+  le remplacer (variantes et exercices du même schéma compatibles avec le matériel et les limitations),
+  signaler une douleur (arrêter, variante plus facile ou continuer prudemment), mettre en pause, terminer, abandonner.
+- **Chronomètre** de séance (pauses exclues) et **minuteur de récupération** (+30 s, passer le repos).
+- **Reprise après fermeture accidentelle** : tout l'état est enregistré en base à chaque action ; la position
+  est déduite des séries enregistrées et les chronomètres des horodatages. Carte « Reprendre la séance » sur l'accueil.
+- **Moteur de progression branché** sur l'historique réel : charge et répétitions préremplies d'après la
+  dernière séance ; aucune augmentation après une douleur, même si l'exercice a été passé.
+- Fin de séance : effort global (1–10), commentaire, résumé (durée, séries, volume, records battus),
+  séance marquée « réalisée » dans le calendrier, records personnels (charge max, 1RM estimé, répétitions, durée).
+- Base v3 (migration automatique testée) : état de la séance en cours, signalements par série.
+- Corrigés grâce aux tests : fenêtre de fin de séance bloquante (remplacée par un panneau intégré),
+  ordre ambigu de l'historique pour des séances simultanées, conseil « charge » affiché pour le poids du corps.
+- Tests rendus indépendants du jour d'exécution. Total : 188 tests.
+
+## Limites connues de la phase 5
+
+- Pas de saisie de distance pour le cardio (la durée est enregistrée).
+- Pas de son ni de vibration à la fin du repos (prévu avec les réglages de notifications).
+- Pas de séance libre hors programme : on démarre une séance planifiée.
 
 ## Phase 4 — livré et vérifié
 

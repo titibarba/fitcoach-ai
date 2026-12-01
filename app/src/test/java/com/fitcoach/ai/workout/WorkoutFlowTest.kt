@@ -56,21 +56,48 @@ class WorkoutFlowTest : AppTestBase() {
         compose.waitForIdle()
     }
 
+    /** Valide une série et attend qu'elle soit enregistrée (évite de relire un état périmé). */
+    private fun validateAndWait() {
+        val n = active()!!.sets.size
+        validate()
+        eventually { active()!!.sets.size > n }
+    }
+
+    /** Passe l'exercice courant et attend que la position change. */
+    private fun skipAndWait() {
+        val pos = active()!!.position
+        lazyClick(Routes.WORKOUT, "workout_skip")
+        eventually { active()!!.position != pos }
+    }
+
     private fun skipToFirstLoadedOrMain() {
         // L'échauffement est un exercice en durée : on le valide.
         validate()
         eventually { active()!!.position!!.exerciseIndex >= 1 }
     }
 
+    /** Démarre une séance de musculation (plusieurs séries), quel que soit le jour d'exécution. */
+    private fun startStrengthSession() {
+        val strength = plan().sessions.first { s -> s.status == ScheduleStatus.PLANNED && s.prescription.exercises.any { it.sets > 1 } }
+        runBlocking { workoutRepository.start(strength.id) }
+        waitForScreen(Routes.HOME)
+        waitForTag("home_resume_workout", 10_000)
+        lazyClick(Routes.HOME, "home_resume_workout")
+        waitForScreen(Routes.WORKOUT)
+        waitForTag("workout_exercise_name", 10_000)
+    }
+
     @Test
     fun demarrer_valider_et_repos() {
-        startFromProgram()
+        startStrengthSession()
         compose.onNodeWithTag("workout_timer").assertExists()
         assertEquals(1, active()!!.position!!.setNumber)
-        skipToFirstLoadedOrMain()
+        while (active()!!.current!!.sets < 2) validateAndWait()
         val idx = active()!!.position!!.exerciseIndex
+        val before = active()!!.sets.size
         validate()
-        eventually { active()!!.sets.size == 2 }
+        eventually { active()!!.sets.size == before + 1 }
+        compose.onNodeWithTag("list_${Routes.WORKOUT}").performScrollToIndex(0)
         waitForTag("rest_card")
         lazyClick(Routes.WORKOUT, "rest_extend")
         lazyClick(Routes.WORKOUT, "rest_skip")
@@ -113,10 +140,7 @@ class WorkoutFlowTest : AppTestBase() {
         // Passer rapidement tous les exercices sauf un, valider celui-ci.
         validate()
         eventually { active()!!.position!!.exerciseIndex >= 1 }
-        while (active()?.position != null) {
-            lazyClick(Routes.WORKOUT, "workout_skip")
-            compose.waitForIdle()
-        }
+        while (active()?.position != null) skipAndWait()
         waitForTag("workout_complete")
         lazyClick(Routes.WORKOUT, "workout_finish_complete")
         waitForTag("finish_panel")

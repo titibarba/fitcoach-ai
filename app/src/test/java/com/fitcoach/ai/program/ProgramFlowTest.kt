@@ -50,7 +50,10 @@ class ProgramFlowTest : AppTestBase() {
     @Test
     fun programme_genere_coherent_avec_le_profil() {
         val p = plan()
-        assertEquals(4 * seedProfile.sessionsPerWeek, p.sessions.size)
+        val n = seedProfile.sessionsPerWeek
+        // Selon le jour d'exécution, des séances de la 1re semaine peuvent déjà être passées : elles ne sont pas planifiées.
+        assertTrue(p.sessions.size in (3 * n)..(4 * n))
+        assertTrue(p.sessions.none { it.date.isBefore(java.time.LocalDate.now()) })
         p.sessions.forEach { s ->
             assertTrue(s.date.dayOfWeek in seedProfile.availableDays)
             assertTrue(s.prescription.estimatedMinutes <= seedProfile.sessionDuration.minutes + 1)

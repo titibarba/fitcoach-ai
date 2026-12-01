@@ -93,9 +93,11 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         lazyClick(Routes.HOME, "home_resume_workout")
         waitForTag("workout_exercise_name", 15_000)
         // Avancer jusqu'au premier exercice à plusieurs séries, puis valider une série : repos affiché.
-        while (kotlinx.coroutines.runBlocking { workoutRepository.activeWorkout.first() }!!.current!!.sets < 2) {
+        val active = { kotlinx.coroutines.runBlocking { workoutRepository.activeWorkout.first() }!! }
+        while (active().current!!.sets < 2) {
+            val n = active().sets.size
             lazyClick(Routes.WORKOUT, "workout_validate")
-            compose.waitForIdle()
+            eventually(15_000) { active().sets.size > n }
         }
         lazyClick(Routes.WORKOUT, "workout_validate")
         eventually(15_000) { kotlinx.coroutines.runBlocking { workoutRepository.activeWorkout.first() }!!.restEndsAtEpochMs != null }

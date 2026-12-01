@@ -92,7 +92,9 @@ class OnboardingFlowTest : AppTestBase() {
 
         // Le programme est généré automatiquement, sans aucun exercice sollicitant le genou signalé.
         val plan = runBlocking { planRepository.activePlan.first() }!!
-        assertEquals(4 * 3, plan.sessions.size)
+        // 3 séances par semaine sur 4 semaines, moins celles de la 1re semaine déjà passées (jamais dans le passé).
+        assertTrue(plan.sessions.size in (3 * 3)..(4 * 3))
+        assertTrue(plan.sessions.all { !it.date.isBefore(java.time.LocalDate.now()) })
         assertTrue(plan.sessions.all { it.date.dayOfWeek in p.availableDays })
     }
 

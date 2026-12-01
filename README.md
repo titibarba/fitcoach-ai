@@ -2,7 +2,7 @@
 
 Application Android native de coaching sportif personnalisé (Kotlin, Jetpack Compose, Material 3).
 
-**État : phase 4 terminée** — profil, bibliothèque de 153 exercices, moteur de programmation, calendrier et rappels. Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+**État : phase 5 terminée** — profil, bibliothèque de 153 exercices, moteur de programmation, calendrier, rappels et suivi de séance en direct. Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 pour l'architecture et la feuille de route, et [`docs/PHASES.md`](docs/PHASES.md) pour le suivi des phases.
 
 ## Prérequis
