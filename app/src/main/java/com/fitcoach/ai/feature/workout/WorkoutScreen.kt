@@ -72,7 +72,7 @@ fun formatClock(totalSec: Int): String {
 
 private fun formatKg(v: Double) = if (v % 1.0 == 0.0) v.toInt().toString() else "%.1f".format(v).replace('.', ',')
 
-private enum class WorkoutDialog { REPLACE, PAIN, FINISH }
+private enum class WorkoutDialog { REPLACE, PAIN }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -90,6 +90,7 @@ fun WorkoutScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     var dialog by remember { mutableStateOf<WorkoutDialog?>(null) }
     var showInstructions by remember { mutableStateOf(false) }
+    var finishing by remember { mutableStateOf(false) }
 
     when (dialog) {
         WorkoutDialog.REPLACE -> ReplaceDialog(state.alternatives, onPick = { dialog = null; viewModel.replace(it) }, onDismiss = { dialog = null })
@@ -102,12 +103,6 @@ fun WorkoutScreen(
                 viewModel.painContinue()
             },
             onContinue = { dialog = null; viewModel.painContinue() },
-            onDismiss = { dialog = null },
-        )
-        WorkoutDialog.FINISH -> FinishDialog(
-            complete = state.workout?.position == null,
-            onFinish = { rpe, notes -> dialog = null; viewModel.finish(rpe, notes) },
-            onAbandon = { dialog = null; viewModel.abandon() },
             onDismiss = { dialog = null },
         )
         null -> Unit
@@ -131,6 +126,14 @@ fun WorkoutScreen(
             summary != null -> item { SummaryPanel(summary, onHome = { viewModel.dismissSummary(); onNavigate(Routes.HOME) }, onProgram = { viewModel.dismissSummary(); onNavigate(Routes.PROGRAM) }) }
             state.loading -> item { CircularProgressIndicator() }
             w == null -> item { StartPanel(state, onStart = viewModel::start, onNavigate = onNavigate) }
+            finishing -> item {
+                FinishPanel(
+                    complete = w.position == null,
+                    onFinish = { rpe, notes -> finishing = false; viewModel.finish(rpe, notes) },
+                    onAbandon = { finishing = false; viewModel.abandon() },
+                    onCancel = { finishing = false },
+                )
+            }
             else -> {
                 val now = state.nowMs
                 item {
@@ -175,7 +178,7 @@ fun WorkoutScreen(
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Text("Séance complète !", style = MaterialTheme.typography.headlineSmall)
                                 Text("Indiquez votre ressenti pour adapter les prochaines séances.")
-                                BigPrimaryButton("Terminer et enregistrer", onClick = { dialog = WorkoutDialog.FINISH }, icon = Icons.Filled.Check,
+                                BigPrimaryButton("Terminer et enregistrer", onClick = { finishing = true }, icon = Icons.Filled.Check,
                                     modifier = Modifier.testTag("workout_finish_complete"))
                             }
                         }
@@ -244,7 +247,7 @@ fun WorkoutScreen(
                         }
                     }
                     item {
-                        TextButton(onClick = { dialog = WorkoutDialog.FINISH }, modifier = ContentMaxWidth.testTag("workout_finish")) {
+                        TextButton(onClick = { finishing = true }, modifier = ContentMaxWidth.testTag("workout_finish")) {
                             Text("Terminer la séance maintenant")
                         }
                     }
@@ -416,35 +419,31 @@ private fun PainDialog(hasEasier: Boolean, onSkip: () -> Unit, onEasier: () -> U
     )
 }
 
+/** Fin de séance intégrée à l'écran (pas de fenêtre) : grands boutons, commentaire facultatif. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FinishDialog(complete: Boolean, onFinish: (Int?, String) -> Unit, onAbandon: () -> Unit, onDismiss: () -> Unit) {
+private fun FinishPanel(complete: Boolean, onFinish: (Int?, String) -> Unit, onAbandon: () -> Unit, onCancel: () -> Unit) {
     var rpe by remember { mutableStateOf<Int?>(null) }
     var notes by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (complete) "Bravo ! Comment était la séance ?" else "Terminer la séance ?") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Effort global (1 = très facile, 10 = maximal)")
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    (1..10).forEach { r ->
-                        FilterChip(selected = rpe == r, onClick = { rpe = r }, label = { Text("$r") }, modifier = Modifier.testTag("finish_rpe_$r"))
-                    }
+    Card(ContentMaxWidth.fillMaxWidth().testTag("finish_panel"),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(if (complete) "Bravo ! Comment était la séance ?" else "Terminer la séance ?", style = MaterialTheme.typography.headlineSmall)
+            Text("Effort global (1 = très facile, 10 = maximal)", style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                (1..10).forEach { r ->
+                    FilterChip(selected = rpe == r, onClick = { rpe = r }, label = { Text("$r") }, modifier = Modifier.testTag("finish_rpe_$r"))
                 }
-                OutlinedTextField(value = notes, onValueChange = { notes = it.take(1000) }, label = { Text("Commentaire (facultatif)") },
-                    modifier = Modifier.fillMaxWidth().testTag("finish_notes"), minLines = 2)
-                if (!complete) Text("Les séries non réalisées ne seront pas comptées.", style = MaterialTheme.typography.bodySmall)
             }
-        },
-        confirmButton = {
-            TextButton(onClick = { onFinish(rpe, notes) }, modifier = Modifier.testTag("finish_confirm")) { Text("Enregistrer") }
-        },
-        dismissButton = {
-            Row {
-                TextButton(onClick = onAbandon, modifier = Modifier.testTag("finish_abandon")) { Text("Abandonner") }
-                TextButton(onClick = onDismiss) { Text("Continuer") }
+            OutlinedTextField(value = notes, onValueChange = { notes = it.take(1000) }, label = { Text("Commentaire (facultatif)") },
+                modifier = Modifier.fillMaxWidth().testTag("finish_notes"), minLines = 2)
+            if (!complete) Text("Les séries non réalisées ne seront pas comptées.", style = MaterialTheme.typography.bodySmall)
+            BigPrimaryButton("Enregistrer la séance", onClick = { onFinish(rpe, notes) }, icon = Icons.Filled.Check,
+                modifier = Modifier.testTag("finish_confirm"))
+            BigSecondaryButton("Continuer la séance", onClick = onCancel, modifier = Modifier.testTag("finish_cancel"))
+            TextButton(onClick = onAbandon, modifier = Modifier.fillMaxWidth().testTag("finish_abandon")) {
+                Text("Abandonner sans enregistrer la séance comme réalisée", color = MaterialTheme.colorScheme.error)
             }
-        },
-    )
+        }
+    }
 }

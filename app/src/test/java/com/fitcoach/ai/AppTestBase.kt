@@ -74,6 +74,12 @@ abstract class AppTestBase {
         scenario?.close()
     }
 
+    /** Simule une fermeture complète de l'écran puis une réouverture de l'application. */
+    protected fun relaunchApp() {
+        scenario?.close()
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+    }
+
     protected fun onActivity(block: (MainActivity) -> Unit) = scenario!!.onActivity(block)
 
     protected fun storedProfile(): UserProfile? = runBlocking { profileRepository.profile.first() }
