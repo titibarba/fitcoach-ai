@@ -7,7 +7,7 @@
 | 3 | Base de données Room et bibliothèque d'exercices (150+) | ✅ Terminée |
 | 4 | Moteur de programmation, planification, calendrier | ✅ Terminée |
 | 5 | Séance en cours, chronomètre, minuteur, reprise après fermeture | ✅ Terminée |
-| 6 | Historique et statistiques (graphiques) | À faire |
+| 6 | Historique et statistiques (graphiques) | ✅ Terminée |
 | 7 | Assistant IA (texte + voix) et serveur intermédiaire | À faire |
 | 8 | Récupération et Health Connect | À faire |
 | 9 | Nutrition | À faire |
@@ -26,6 +26,29 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 6 — livré et vérifié
+
+- **Historique** : journal des séances regroupé par mois (date, durée, séries, volume, effort, commentaire,
+  séances abandonnées signalées) et détail de chaque séance (séries, charges, durées, effort, douleur signalée).
+- **Statistiques** sur 7 jours, 30 jours, 90 jours et 1 an : séances, minutes actives, volume soulevé,
+  taux de séances prévues réalisées, effort moyen.
+- **Graphiques interactifs** (toucher une barre ou un point affiche sa valeur ; description lisible par TalkBack) :
+  durée d'entraînement, nombre de séances, volume, minutes de cardio, progression de la force (1RM estimé),
+  évolution des charges par exercice, régularité mensuelle sur 12 mois, semaines actives consécutives.
+- Records personnels listés ; compteurs réels sur l'accueil (séances et minutes de la semaine, semaines actives).
+- Statistiques calculées uniquement à partir des données enregistrées ; séances abandonnées et séries douloureuses
+  exclues des progressions.
+- **GitHub** : dépôt `titibarba/fitcoach-ai`, intégration continue (tests, lint, APK, release R8, AAB) à chaque envoi,
+  APK téléchargeable dans l'onglet Actions.
+- Corrigés : interblocage possible lors de la vérification du catalogue (verrou désormais en arrière-plan),
+  accessibilité des cartes de statistiques (lues comme un tout), accords au pluriel ; tests rendus robustes
+  aux machines lentes (CI) et au mode paysage.
+
+## Limites connues de la phase 6
+
+- Pas de suppression ni de modification d'une séance passée depuis l'historique.
+- Graphiques volontairement simples (pas de zoom).
 
 ## Phase 5 — livré et vérifié
 

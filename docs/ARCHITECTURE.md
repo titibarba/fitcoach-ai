@@ -75,8 +75,8 @@ Barre inférieure (rail sur grand écran) : **Accueil · Programme · Exercices 
 | 3. Calendrier | Accueil, Programme | **4 (fonctionnel)** |
 | 4. Entraînement en cours | Accueil, détail de séance (mode focus) | **5 (fonctionnel)** |
 | 5. Bibliothèque d'exercices | barre | **3 (fonctionnel)** |
-| 6. Historique | Accueil, Profil | 6 |
-| 7. Statistiques | Accueil, Profil, Historique | 6 |
+| 6. Historique | Accueil, Profil | **6 (fonctionnel)** |
+| 7. Statistiques | Accueil, Profil, Historique | **6 (fonctionnel)** |
 | 8. Coach IA | barre | 7 |
 | 9. Récupération | Accueil, Profil | 8 |
 | 10. Nutrition | Accueil, Profil | 9 |
