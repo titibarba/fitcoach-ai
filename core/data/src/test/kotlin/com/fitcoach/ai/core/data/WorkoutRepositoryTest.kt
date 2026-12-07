@@ -54,6 +54,7 @@ class WorkoutRepositoryTest {
     private lateinit var db: FitCoachDatabase
     private lateinit var plans: OfflinePlanRepository
     private lateinit var repo: OfflineWorkoutRepository
+    private lateinit var history: com.fitcoach.ai.core.data.repository.OfflineHistoryRepository
 
     @Before
     fun setUp() = runTest {
@@ -64,6 +65,7 @@ class WorkoutRepositoryTest {
         val exercises = OfflineExerciseRepository(db.exerciseDao(), AssetExerciseCatalogSource(ApplicationProvider.getApplicationContext()))
         plans = OfflinePlanRepository(db.trainingDao(), profiles, exercises, clock)
         repo = OfflineWorkoutRepository(db.trainingDao(), plans, exercises, clock)
+        history = com.fitcoach.ai.core.data.repository.OfflineHistoryRepository(db.trainingDao(), exercises, ZoneOffset.UTC)
         profiles.saveProfile(
             ProfileDraft(
                 ageText = "34", heightText = "178", weightText = "75", fitnessLevel = FitnessLevel.INTERMEDIATE,
@@ -219,6 +221,39 @@ class WorkoutRepositoryTest {
 
     private suspend fun nextWith(exerciseId: String) = plans.activePlan.first()!!.sessions.first { s ->
         s.status == ScheduleStatus.PLANNED && s.prescription.exercises.any { it.exerciseId == exerciseId }
+    }
+
+    @Test
+    fun historique_statistiques_et_records() = runTest {
+        val scheduleId = todayScheduleId()
+        repo.start(scheduleId)
+        repo.skipCurrentExercise()
+        val ex = w().current!!
+        repeat(ex.sets) { repo.logSet(SetInput(reps = 10, weightKg = 20.0, rpe = 7)) }
+        clock.advance(1800)
+        repo.finish(7, "Bien")
+        // Une séance abandonnée apparaît dans le journal mais pas dans les statistiques.
+        val other = plans.activePlan.first()!!.sessions.first { it.status == ScheduleStatus.PLANNED }
+        repo.start(other.id)
+        repo.abandon()
+
+        val entries = history.history.first()
+        assertEquals(2, entries.size)
+        val done = entries.first { !it.abandoned }
+        assertEquals(LocalDate.now(clock), done.date)
+        assertEquals(ex.sets, done.completedSets)
+        assertEquals(ex.sets * 200.0, done.volumeKg, 0.0)
+        assertEquals("Bien", done.notes)
+        assertTrue(entries.any { it.abandoned })
+
+        val summary = history.stats.first().summary(com.fitcoach.ai.core.engine.StatsPeriod.WEEK, LocalDate.now(clock))
+        assertEquals(1, summary.sessions)
+        assertEquals(30, summary.activeMinutes)
+        assertEquals(100, summary.adherencePercent)
+
+        val records = history.records.first()
+        assertTrue(records.any { it.exerciseId == ex.exerciseId && it.type == RecordType.MAX_WEIGHT && it.value == 20.0 })
+        assertEquals(done.sessionId, history.entry(done.sessionId).first()!!.sessionId)
     }
 
     @Test

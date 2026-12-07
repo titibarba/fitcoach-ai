@@ -70,6 +70,26 @@ interface TrainingDao {
     @Query("SELECT * FROM personal_record WHERE exercise_id = :exerciseId AND record_type = :type")
     suspend fun getRecord(exerciseId: String, type: String): PersonalRecordEntity?
 
+    // --- Historique et statistiques ---
+
+    @Query("SELECT * FROM workout_session WHERE status IN ('COMPLETED', 'ABANDONED') ORDER BY started_at DESC")
+    fun observeFinishedSessions(): Flow<List<WorkoutSessionEntity>>
+
+    @Query(
+        """SELECT s.* FROM exercise_set s JOIN workout_session w ON w.id = s.session_id
+           WHERE w.status = 'COMPLETED' ORDER BY s.session_id, s.exercise_order, s.set_number""",
+    )
+    fun observeCompletedSets(): Flow<List<ExerciseSetEntity>>
+
+    @Query("SELECT * FROM workout_session WHERE id = :id")
+    fun observeSession(id: Long): Flow<WorkoutSessionEntity?>
+
+    @Query("SELECT * FROM workout_schedule")
+    fun observeAllSchedules(): Flow<List<WorkoutScheduleEntity>>
+
+    @Query("SELECT * FROM personal_record ORDER BY achieved_at DESC")
+    fun observeRecords(): Flow<List<PersonalRecordEntity>>
+
     // --- Programme et calendrier ---
 
     @Query("SELECT * FROM workout_plan WHERE is_active = 1 ORDER BY id DESC LIMIT 1")

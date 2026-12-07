@@ -38,6 +38,9 @@ abstract class DataModule {
     abstract fun bindWorkoutRepository(impl: com.fitcoach.ai.core.data.repository.OfflineWorkoutRepository): com.fitcoach.ai.core.data.repository.WorkoutRepository
 
     @Binds
+    abstract fun bindHistoryRepository(impl: com.fitcoach.ai.core.data.repository.OfflineHistoryRepository): com.fitcoach.ai.core.data.repository.HistoryRepository
+
+    @Binds
     abstract fun bindPreferencesRepository(impl: com.fitcoach.ai.core.data.repository.OfflinePreferencesRepository): com.fitcoach.ai.core.data.repository.PreferencesRepository
 }
 
@@ -46,6 +49,9 @@ abstract class DataModule {
 object ClockModule {
     @Provides
     fun provideClock(): Clock = Clock.systemDefaultZone()
+
+    @Provides
+    fun provideZone(clock: Clock): java.time.ZoneId = clock.zone
 }
 
 @Module
