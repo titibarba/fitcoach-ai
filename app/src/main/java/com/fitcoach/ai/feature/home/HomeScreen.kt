@@ -95,11 +95,10 @@ fun HomeScreen(onNavigate: (String) -> Unit, viewModel: HomeViewModel = hiltView
 
         item { SectionHeader("Cette semaine", ContentMaxWidth.fillMaxWidth()) }
         item {
-            // Aucune séance n'est encore enregistrée : les compteurs reflètent la réalité (0).
             Row(ContentMaxWidth.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("Séances", "0", Icons.Filled.LocalFireDepartment, TrainingColors.Cardio, Modifier.weight(1f))
-                StatCard("Minutes", "0", Icons.Filled.Timer, TrainingColors.Strength, Modifier.weight(1f))
-                StatCard("Série", "0", Icons.AutoMirrored.Filled.TrendingUp, TrainingColors.Mobility, Modifier.weight(1f), unit = "j")
+                StatCard("Séances", "${state.weekSessions}", Icons.Filled.LocalFireDepartment, TrainingColors.Cardio, Modifier.weight(1f).testTag("home_week_sessions"))
+                StatCard("Minutes", "${state.weekMinutes}", Icons.Filled.Timer, TrainingColors.Strength, Modifier.weight(1f).testTag("home_week_minutes"))
+                StatCard("Semaines actives", "${state.activeWeeks}", Icons.AutoMirrored.Filled.TrendingUp, TrainingColors.Mobility, Modifier.weight(1f).testTag("home_streak"))
             }
         }
 

@@ -34,6 +34,10 @@ object Routes {
     const val ARG_EXERCISE_ID = "exerciseId"
     const val SESSION_DETAIL = "session/{scheduleId}"
     const val ARG_SCHEDULE_ID = "scheduleId"
+    const val HISTORY_DETAIL = "history/{sessionId}"
+    const val ARG_SESSION_ID = "sessionId"
+
+    fun historyDetail(id: Long) = "history/$id"
 
     fun sessionDetail(id: Long) = "session/$id"
 

@@ -266,3 +266,25 @@ private val shortFormatter = java.time.format.DateTimeFormatter.ofPattern("d MMM
 
 fun java.time.LocalDate.longLabel(): String = format(dayFormatter).replaceFirstChar { it.uppercase() }
 fun java.time.LocalDate.shortLabel(): String = format(shortFormatter)
+
+val com.fitcoach.ai.core.engine.StatsPeriod.label get() = when (this) {
+    com.fitcoach.ai.core.engine.StatsPeriod.WEEK -> "7 jours"
+    com.fitcoach.ai.core.engine.StatsPeriod.MONTH -> "30 jours"
+    com.fitcoach.ai.core.engine.StatsPeriod.QUARTER -> "90 jours"
+    com.fitcoach.ai.core.engine.StatsPeriod.YEAR -> "1 an"
+}
+
+private val dayAxis = java.time.format.DateTimeFormatter.ofPattern("EEE d", java.util.Locale.CANADA_FRENCH)
+private val monthAxis = java.time.format.DateTimeFormatter.ofPattern("MMM", java.util.Locale.CANADA_FRENCH)
+private val monthYear = java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy", java.util.Locale.CANADA_FRENCH)
+
+/** Libellé court (axe) et détaillé (sélection) d'une période de graphique. */
+fun bucketLabels(start: java.time.LocalDate, bucket: com.fitcoach.ai.core.engine.Bucket): Pair<String, String> = when (bucket) {
+    com.fitcoach.ai.core.engine.Bucket.DAY -> start.format(dayAxis) to start.longLabel()
+    com.fitcoach.ai.core.engine.Bucket.WEEK -> start.shortLabel() to "Semaine du ${start.shortLabel()}"
+    com.fitcoach.ai.core.engine.Bucket.MONTH -> start.format(monthAxis) to start.format(monthYear).replaceFirstChar { it.uppercase() }
+}
+
+fun monthTitle(date: java.time.LocalDate): String = date.format(monthYear).replaceFirstChar { it.uppercase() }
+
+fun formatKgValue(v: Double): String = if (v % 1.0 == 0.0) "${v.toInt()} kg" else "${"%.1f".format(v).replace('.', ',')} kg"

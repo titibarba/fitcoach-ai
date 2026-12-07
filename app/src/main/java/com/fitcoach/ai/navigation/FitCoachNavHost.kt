@@ -12,6 +12,7 @@ import androidx.navigation.compose.composable
 import com.fitcoach.ai.core.model.AppSettings
 import com.fitcoach.ai.feature.calendar.CalendarScreen
 import com.fitcoach.ai.feature.coach.CoachScreen
+import com.fitcoach.ai.feature.history.HistoryDetailScreen
 import com.fitcoach.ai.feature.history.HistoryScreen
 import com.fitcoach.ai.feature.home.HomeScreen
 import com.fitcoach.ai.feature.library.ExerciseDetailScreen
@@ -41,6 +42,12 @@ fun FitCoachNavHost(
             Routes.PROFILE_EDIT,
             arguments = listOf(navArgument(Routes.ARG_SECTION) { type = NavType.StringType }),
         ) { ProfileEditScreen(onBack = back) }
+        composable(
+            Routes.HISTORY_DETAIL,
+            arguments = listOf(navArgument(Routes.ARG_SESSION_ID) { type = NavType.StringType }),
+        ) {
+            HistoryDetailScreen(onBack = back, onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) })
+        }
         composable(
             Routes.SESSION_DETAIL,
             arguments = listOf(navArgument(Routes.ARG_SCHEDULE_ID) { type = NavType.StringType }),

@@ -20,6 +20,9 @@ data class HomeUiState(
     val nextSession: ScheduledSession? = null,
     val today: LocalDate = LocalDate.now(),
     val workoutInProgress: String? = null,
+    val weekSessions: Int = 0,
+    val weekMinutes: Int = 0,
+    val activeWeeks: Int = 0,
 )
 
 @HiltViewModel
@@ -27,12 +30,20 @@ class HomeViewModel @Inject constructor(
     profileRepository: ProfileRepository,
     planRepository: PlanRepository,
     workoutRepository: com.fitcoach.ai.core.data.repository.WorkoutRepository,
+    historyRepository: com.fitcoach.ai.core.data.repository.HistoryRepository,
     clock: Clock,
 ) : ViewModel() {
     val state: StateFlow<HomeUiState> = combine(
-        profileRepository.profile, planRepository.activePlan, workoutRepository.activeWorkout,
-    ) { profile, plan, active ->
+        profileRepository.profile, planRepository.activePlan, workoutRepository.activeWorkout, historyRepository.stats,
+    ) { profile, plan, active, stats ->
         val today = LocalDate.now(clock)
-        HomeUiState(profile, plan?.nextSession(today), today, active?.title)
+        // « Cette semaine » = depuis lundi.
+        val monday = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))
+        val week = stats.sessionCount(com.fitcoach.ai.core.engine.StatsPeriod.WEEK, today).filter { !it.start.isBefore(monday) }
+        val minutes = stats.activeMinutes(com.fitcoach.ai.core.engine.StatsPeriod.WEEK, today).filter { !it.start.isBefore(monday) }
+        HomeUiState(profile, plan?.nextSession(today), today, active?.title,
+            weekSessions = week.sumOf { it.value }.toInt(),
+            weekMinutes = minutes.sumOf { it.value }.toInt(),
+            activeWeeks = stats.activeWeekStreak(today))
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 }
