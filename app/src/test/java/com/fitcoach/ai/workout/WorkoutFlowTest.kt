@@ -203,7 +203,7 @@ class WorkoutFlowTest : AppTestBase() {
         var checked = 0
         while (active()?.position != null && checked < 12) {
             val current = active()!!.current!!
-            val primary = runBlocking { exerciseRepository.exercise(current.exerciseId).first() }!!.primaryMuscle
+            val primary = runBlocking(kotlinx.coroutines.Dispatchers.IO) { exerciseRepository.exercise(current.exerciseId).first() }!!.primaryMuscle
             compose.onNodeWithTag("list_${Routes.WORKOUT}").performScrollToIndex(0)
             eventually {
                 runCatching {

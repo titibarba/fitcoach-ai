@@ -106,7 +106,14 @@ abstract class AppTestBase {
         }
     }
 
-    protected fun waitForScreen(route: String, timeoutMs: Long = 5_000) = waitForTag("screen_$route", timeoutMs)
+    protected fun waitForScreen(route: String, timeoutMs: Long = 5_000) {
+        waitForTag("screen_$route", timeoutMs)
+        // L'accueil se remplit en plusieurs temps (profil, programme, statistiques) : attendre qu'il soit
+        // complet avant d'interagir, sinon les éléments se décalent sous le doigt (machines lentes, CI).
+        if (route == com.fitcoach.ai.navigation.Routes.HOME && seedProfile != null && seedPlan) {
+            waitForTag("home_next_session", maxOf(timeoutMs, 15_000))
+        }
+    }
 
     /** Clic sur un élément d'une colonne défilante classique. */
     protected fun scrollAndClick(tag: String) {

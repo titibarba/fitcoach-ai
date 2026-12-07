@@ -56,8 +56,10 @@ class OfflineExerciseRepository @Inject constructor(
     }
 
     /** Vérification peu coûteuse ; la mise à jour n'a lieu qu'à l'installation, après une mise à jour ou un effacement. */
-    override suspend fun ensureCatalogUpToDate() = mutex.withLock {
-        withContext(Dispatchers.IO) {
+    override suspend fun ensureCatalogUpToDate() = withContext(Dispatchers.IO) {
+        // Le verrou est pris et rendu entièrement en arrière-plan : sa libération ne dépend jamais
+        // du fil principal (évite tout interblocage si celui-ci est occupé).
+        mutex.withLock {
             val catalog = catalogSource.load()
             if (dao.countCatalogAtVersion(catalog.version) != catalog.exercises.size) {
                 dao.replaceCatalog(catalog.exercises)
