@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.core.app.ActivityScenario
 import com.fitcoach.ai.core.data.repository.PlanRepository
 import com.fitcoach.ai.core.data.repository.ProfileRepository
@@ -111,7 +112,12 @@ abstract class AppTestBase {
         // L'accueil se remplit en plusieurs temps (profil, programme, statistiques) : attendre qu'il soit
         // complet avant d'interagir, sinon les éléments se décalent sous le doigt (machines lentes, CI).
         if (route == com.fitcoach.ai.navigation.Routes.HOME && seedProfile != null && seedPlan) {
-            waitForTag("home_next_session", maxOf(timeoutMs, 15_000))
+            // La carte peut être sous la ligne de flottaison (paysage, petit écran) : y défiler, puis remonter.
+            val list = "list_${com.fitcoach.ai.navigation.Routes.HOME}"
+            eventually(maxOf(timeoutMs, 15_000)) {
+                runCatching { compose.onNodeWithTag(list).performScrollToNode(hasTestTag("home_next_session")) }.isSuccess
+            }
+            compose.onNodeWithTag(list).performScrollToIndex(0)
         }
     }
 
