@@ -1,5 +1,7 @@
 # FitCoach AI
 
+[![Android CI](https://github.com/titibarba/fitcoach-ai/actions/workflows/android.yml/badge.svg)](https://github.com/titibarba/fitcoach-ai/actions/workflows/android.yml)
+
 Application Android native de coaching sportif personnalisé (Kotlin, Jetpack Compose, Material 3).
 
 **État : phase 5 terminée** — profil, bibliothèque de 153 exercices, moteur de programmation, calendrier, rappels et suivi de séance en direct. Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
@@ -32,6 +34,11 @@ Le contenu est décrit dans `tools/exercise_catalog/*.py` (format compact commen
 python3 tools/exercise_catalog/generate.py   # valide et régénère core/data/src/main/assets/exercise_catalog.json
 ```
 Incrémentez `CATALOG_VERSION` dans `generate.py` pour que l'application mette à jour sa base.
+
+## Intégration continue
+
+Chaque envoi sur GitHub déclenche `.github/workflows/android.yml` : tests, lint, APK de debug, build release
+et AAB. L'APK de debug est téléchargeable dans l'onglet **Actions** (artefact `fitcoach-ai-debug-apk`).
 
 ## Installer sur un téléphone
 

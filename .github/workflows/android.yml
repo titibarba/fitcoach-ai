@@ -1,0 +1,58 @@
+name: Android CI
+
+# Compile, teste et produit l'APK à chaque envoi et à chaque demande de fusion.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: SDK Android (plateforme 35)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+
+      - name: Tests unitaires et d'interface (Robolectric)
+        run: ./gradlew test --stacktrace
+
+      - name: Analyse statique (lint)
+        run: ./gradlew lint
+
+      - name: APK de debug et build release (R8)
+        run: ./gradlew assembleDebug assembleRelease bundleRelease
+
+      - name: APK de debug
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitcoach-ai-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+      - name: Rapports de tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests
+          path: |
+            **/build/reports/tests/
+            **/build/reports/lint-results-*.html
+          retention-days: 14
