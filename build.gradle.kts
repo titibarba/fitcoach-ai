@@ -13,6 +13,12 @@ plugins {
 subprojects {
     tasks.withType<Test>().configureEach {
         maxHeapSize = "2g"
+        // Détail complet des échecs dans la sortie (utile pour diagnostiquer l'intégration continue).
+        testLogging {
+            events("failed")
+            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+            showStandardStreams = false
+        }
         // Facultatif : dépôt Maven alternatif pour les images Android de Robolectric
         // (ex. -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2).
         providers.gradleProperty("robolectricRepoUrl").orNull?.let {

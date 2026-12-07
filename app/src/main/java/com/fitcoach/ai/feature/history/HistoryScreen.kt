@@ -35,6 +35,7 @@ import com.fitcoach.ai.ui.formatKgValue
 import com.fitcoach.ai.ui.formatSeconds
 import com.fitcoach.ai.ui.longLabel
 import com.fitcoach.ai.ui.monthTitle
+import com.fitcoach.ai.ui.plural
 
 @Composable
 fun HistoryScreen(onBack: () -> Unit, onNavigate: (String) -> Unit, viewModel: HistoryViewModel = hiltViewModel()) {
@@ -55,7 +56,7 @@ fun HistoryScreen(onBack: () -> Unit, onNavigate: (String) -> Unit, viewModel: H
                         icon = Icons.AutoMirrored.Filled.ShowChart, modifier = ContentMaxWidth.fillMaxWidth().testTag("history_open_stats"))
                 }
                 state.entries.groupBy { it.date.withDayOfMonth(1) }.forEach { (month, entries) ->
-                    item(key = "m$month") { SectionHeader("${monthTitle(month)} · ${entries.count { !it.abandoned }} séance(s)", ContentMaxWidth.fillMaxWidth()) }
+                    item(key = "m$month") { SectionHeader("${monthTitle(month)} · ${plural(entries.count { !it.abandoned }, "séance")}", ContentMaxWidth.fillMaxWidth()) }
                     entries.forEach { e ->
                         item(key = e.sessionId) { HistoryCard(e, onClick = { onNavigate(Routes.historyDetail(e.sessionId)) }) }
                     }
@@ -79,7 +80,7 @@ private fun HistoryCard(e: HistoryEntry, onClick: () -> Unit) {
                 Text(
                     buildList {
                         add(formatSeconds(e.activeSec))
-                        add("${e.completedSets} séries")
+                        add(plural(e.completedSets, "série"))
                         if (e.volumeKg > 0) add(formatKgValue(e.volumeKg))
                         e.perceivedEffort?.let { add("effort $it/10") }
                     }.joinToString(" · "),
@@ -109,7 +110,7 @@ fun HistoryDetailScreen(onBack: () -> Unit, onOpenExercise: (String) -> Unit, vi
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(e.date.longLabel(), style = MaterialTheme.typography.titleMedium)
                             Text("Durée active : ${formatSeconds(e.activeSec)}", modifier = Modifier.testTag("detail_duration"))
-                            Text("Séries réalisées : ${e.completedSets} · exercices : ${e.exerciseCount}")
+                            Text("${plural(e.completedSets, "série réalisée", "séries réalisées")} · ${plural(e.exerciseCount, "exercice")}")
                             if (e.volumeKg > 0) Text("Volume : ${formatKgValue(e.volumeKg)}")
                             e.perceivedEffort?.let { Text("Effort global : $it/10") }
                             if (e.abandoned) Text("Séance abandonnée", color = MaterialTheme.colorScheme.error)

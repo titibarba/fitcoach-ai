@@ -63,11 +63,15 @@ class WorkoutFlowTest : AppTestBase() {
         eventually { active()!!.sets.size > n }
     }
 
-    /** Passe l'exercice courant et attend que la position change. */
+    /**
+     * Passe l'exercice courant et attend que la position change. Le clic peut être traité alors que
+     * l'appel de test signale une erreur (bouton retiré pendant la recomposition) : on vérifie la base
+     * avant toute nouvelle tentative pour ne jamais passer deux exercices.
+     */
     private fun skipAndWait() {
-        val pos = active()!!.position
-        lazyClick(Routes.WORKOUT, "workout_skip")
-        eventually { active()!!.position != pos }
+        val pos = active()?.position ?: return
+        eventually { active()?.position != pos || runCatching { lazyClick(Routes.WORKOUT, "workout_skip") }.isSuccess }
+        eventually { active()?.position != pos }
     }
 
     private fun skipToFirstLoadedOrMain() {

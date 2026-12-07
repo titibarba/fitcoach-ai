@@ -288,3 +288,6 @@ fun bucketLabels(start: java.time.LocalDate, bucket: com.fitcoach.ai.core.engine
 fun monthTitle(date: java.time.LocalDate): String = date.format(monthYear).replaceFirstChar { it.uppercase() }
 
 fun formatKgValue(v: Double): String = if (v % 1.0 == 0.0) "${v.toInt()} kg" else "${"%.1f".format(v).replace('.', ',')} kg"
+
+/** Accord en nombre : « 1 série », « 3 séries ». */
+fun plural(n: Int, singular: String, pluralForm: String = singular + "s") = "$n ${if (n > 1) pluralForm else singular}"

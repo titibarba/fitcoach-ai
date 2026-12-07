@@ -112,6 +112,52 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         capture("12_entrainement_serie")
     }
 
+    @javax.inject.Inject
+    lateinit var trainingDao: com.fitcoach.ai.core.database.dao.TrainingDao
+
+    @Test
+    fun capture_historique_et_statistiques() {
+        // Six semaines de séances réelles simulées (charges croissantes), pour illustrer les graphiques.
+        kotlinx.coroutines.runBlocking {
+            val today = java.time.LocalDate.now()
+            (0 until 14).forEach { i ->
+                val d = today.minusDays(i * 3L)
+                val ms = d.atTime(18, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+                val id = trainingDao.insertSession(com.fitcoach.ai.core.database.entity.WorkoutSessionEntity(
+                    scheduleId = null, title = if (i % 2 == 0) "Corps entier" else "Endurance fondamentale", startedAtEpochMs = ms,
+                    endedAtEpochMs = ms + 2_000_000, activeDurationSec = 1800 + (i % 3) * 600, perceivedEffort = 6 + i % 3,
+                    notes = "", status = "COMPLETED"))
+                if (i % 2 == 0) (1..3).forEach { n ->
+                    trainingDao.insertSet(com.fitcoach.ai.core.database.entity.ExerciseSetEntity(sessionId = id, exerciseId = "goblet_squat",
+                        exerciseOrder = 0, setNumber = n, reps = 10, weightKg = 24.0 - i, durationSec = null, distanceM = null, rpe = 7,
+                        completed = true, completedAtEpochMs = ms))
+                } else trainingDao.insertSet(com.fitcoach.ai.core.database.entity.ExerciseSetEntity(sessionId = id, exerciseId = "easy_run",
+                    exerciseOrder = 0, setNumber = 1, reps = null, weightKg = null, durationSec = 1500 + i * 30, distanceM = null, rpe = 5,
+                    completed = true, completedAtEpochMs = ms))
+            }
+        }
+        waitForScreen(Routes.HOME)
+        waitForTag("home_next_session", 15_000)
+        eventually(15_000) {
+            runCatching { compose.onNodeWithTag("home_week_sessions").assertTextContains("0").let { false } }.getOrDefault(true)
+        }
+        compose.waitForIdle()
+        capture("13_accueil_avec_donnees")
+        lazyClick(Routes.HOME, "quick_${Routes.HISTORY}")
+        waitForTag("history_open_stats", 15_000)
+        compose.waitForIdle()
+        capture("14_historique")
+        click("nav_back")
+        eventually(15_000) { compose.onAllNodes(hasTestTag("screen_history")).fetchSemanticsNodes().isEmpty() }
+        lazyClick(Routes.HOME, "quick_${Routes.STATS}")
+        waitForTag("chart_minutes", 15_000)
+        compose.waitForIdle()
+        capture("15_statistiques")
+        compose.onNodeWithTag("list_${Routes.STATS}").performScrollToNode(hasTestTag("chart_load"))
+        compose.waitForIdle()
+        capture("16_statistiques_force")
+    }
+
     @Test
     fun capture_fiche_cardio() {
         open(Routes.LIBRARY)
