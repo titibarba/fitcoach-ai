@@ -11,6 +11,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Tests du serveur intermédiaire
+        run: npm test
+      - name: Vérification des types
+        run: npm run typecheck
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
