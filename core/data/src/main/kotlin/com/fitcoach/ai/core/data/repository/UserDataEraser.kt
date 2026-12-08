@@ -12,10 +12,12 @@ class UserDataEraser @Inject constructor(
     private val database: FitCoachDatabase,
     private val settingsRepository: SettingsRepository,
     private val cipher: SensitiveDataCipher,
+    private val assistantSession: com.fitcoach.ai.core.data.assistant.AssistantSession,
 ) {
     suspend fun eraseAll() {
         withContext(Dispatchers.IO) { database.clearAllTables() }
-        settingsRepository.resetAll()
+        settingsRepository.resetAll() // efface aussi la configuration de l'assistant (même DataStore)
+        assistantSession.clear()
         runCatching { cipher.destroyKey() }
     }
 }

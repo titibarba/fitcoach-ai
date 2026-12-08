@@ -27,7 +27,16 @@ data class AssistantConfig(
     val shareLimitations: Boolean = false,
     val speakReplies: Boolean = false,
 ) {
-    val isConfigured: Boolean get() = serverUrl.startsWith("https://") && accessToken.length >= 16 && enabled
+    val isConfigured: Boolean get() = isValidServerUrl(serverUrl) && accessToken.length >= 16 && enabled
+
+    companion object {
+        /** HTTPS obligatoire, sauf adresses locales (développement, émulateur, tests). */
+        fun isValidServerUrl(url: String): Boolean {
+            val u = url.trim()
+            if (u.startsWith("https://") && u.length > "https://".length) return true
+            return listOf("http://localhost", "http://127.0.0.1", "http://10.0.2.2").any { u.startsWith(it) }
+        }
+    }
 }
 
 @Singleton
