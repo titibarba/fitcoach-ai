@@ -11,6 +11,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.fitcoach.ai.core.model.AppSettings
 import com.fitcoach.ai.feature.calendar.CalendarScreen
+import com.fitcoach.ai.feature.coach.AssistantSettingsScreen
 import com.fitcoach.ai.feature.coach.CoachScreen
 import com.fitcoach.ai.feature.history.HistoryDetailScreen
 import com.fitcoach.ai.feature.history.HistoryScreen
@@ -84,7 +85,8 @@ fun FitCoachNavHost(
         composable(Routes.STATS) { StatsScreen(onBack = back) }
         composable(Routes.RECOVERY) { RecoveryScreen(onBack = back) }
         composable(Routes.NUTRITION) { NutritionScreen(onBack = back) }
-        composable(Routes.SETTINGS) { SettingsScreen(onBack = back) }
+        composable(Routes.SETTINGS) { SettingsScreen(onBack = back, onNavigate = navigate) }
+        composable(Routes.ASSISTANT_SETTINGS) { AssistantSettingsScreen(onBack = back) }
     }
 }
 

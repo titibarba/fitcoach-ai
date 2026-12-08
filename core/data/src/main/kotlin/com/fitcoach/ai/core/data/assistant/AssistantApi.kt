@@ -22,6 +22,10 @@ interface AssistantApi {
 
     @GET
     suspend fun health(@Url url: String): JsonObject
+
+    /** Vérifie le jeton de l'application sans appeler le service d'IA. */
+    @GET
+    suspend fun ping(@Url url: String, @Header("Authorization") authorization: String): JsonObject
 }
 
 @Singleton

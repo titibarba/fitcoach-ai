@@ -82,8 +82,8 @@ class NavigationTest : AppTestBase() {
 
         click("nav_${Routes.COACH}")
         waitForScreen(Routes.COACH)
-        lazyClick(Routes.COACH, "coach_open_settings")
-        waitForScreen(Routes.SETTINGS)
+        click("coach_open_settings")
+        waitForScreen(Routes.ASSISTANT_SETTINGS)
     }
 
     @Test

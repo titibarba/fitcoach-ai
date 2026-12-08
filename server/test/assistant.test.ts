@@ -144,6 +144,11 @@ describe("point d'entrée du Worker", () => {
     expect((await worker.fetch(new Request("https://p/health"), env)).status).toBe(200);
     expect((await worker.fetch(new Request("https://p/autre"), env)).status).toBe(404);
   });
+  it("ping : vérifie le jeton sans appeler Claude", async () => {
+    expect((await worker.fetch(new Request("https://p/v1/ping"), env)).status).toBe(401);
+    const ok = await worker.fetch(new Request("https://p/v1/ping", { headers: { Authorization: "Bearer " + TOKEN } }), env);
+    expect(ok.status).toBe(200);
+  });
   it("401 sans jeton, sans appel réseau", async () => {
     const r = await worker.fetch(new Request("https://p/v1/assistant", { method: "POST", body: "{}" }), env);
     expect(r.status).toBe(401);

@@ -1,6 +1,12 @@
 package com.fitcoach.ai.core.data.assistant
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -61,6 +67,17 @@ class AssistantSession @Inject constructor(
     private val ids = AtomicLong(1)
     private val mutex = Mutex()
 
+    /** Les échanges survivent à la navigation entre les écrans (portée de l'application). */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var job: Job? = null
+
+    /** Envoie un message en arrière-plan ; ignoré si une réponse est déjà en cours. */
+    fun submit(text: String): Boolean {
+        if (_state.value.busy || job?.isActive == true || text.isBlank()) return false
+        job = scope.launch { send(text) }
+        return true
+    }
+
     private fun add(entry: ChatEntry) = _state.update { it.copy(entries = it.entries + entry) }
     private fun replace(id: Long, transform: (ChatEntry) -> ChatEntry) =
         _state.update { s -> s.copy(entries = s.entries.map { if (it.id == id) transform(it) else it }) }
@@ -71,6 +88,8 @@ class AssistantSession @Inject constructor(
     }
 
     fun clear() {
+        job?.cancel()
+        job = null
         decisions.values.forEach { it.complete(false) }
         decisions.clear()
         history.clear()
@@ -94,6 +113,9 @@ class AssistantSession @Inject constructor(
         _state.update { it.copy(busy = true) }
         try {
             runLoop(config)
+        } catch (e: CancellationException) {
+            while (history.size > checkpoint) history.removeAt(history.lastIndex)
+            throw e
         } catch (e: Exception) {
             // Conversation remise dans un état cohérent : le message pourra être renvoyé.
             while (history.size > checkpoint) history.removeAt(history.lastIndex)
@@ -176,6 +198,21 @@ class AssistantSession @Inject constructor(
         val message = runCatching { (kotlinx.serialization.json.Json.parseToJsonElement(outcome.json).jsonObject["message"] as JsonPrimitive).content }.getOrNull()
         replace(entryId) { (it as ChatEntry.ProposalCard).copy(status = if (applied) ProposalStatus.APPLIED else ProposalStatus.FAILED, result = message) }
         return outcome
+    }
+
+    /** Teste l'adresse et le jeton enregistrés. Retourne null si tout va bien, sinon un message. */
+    suspend fun testConnection(): String? {
+        val config = configRepository.config.first()
+        if (!AssistantConfig.isValidServerUrl(config.serverUrl)) return "Adresse invalide : elle doit commencer par https://"
+        if (config.accessToken.length < 16) return "Jeton d'accès manquant ou trop court (16 caractères minimum)."
+        return try {
+            apiFactory.api.ping(config.serverUrl + "/v1/ping", "Bearer ${config.accessToken}")
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            errorMessage(e)
+        }
     }
 
     private fun errorMessage(e: Exception): String = when (e) {

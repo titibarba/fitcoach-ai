@@ -82,6 +82,38 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         openExercise("bulgarian_split_squat"); capture("07_fiche_musculation")
     }
 
+    @javax.inject.Inject
+    lateinit var assistantConfig: com.fitcoach.ai.core.data.assistant.AssistantConfigRepository
+
+    @Test
+    fun capture_coach() {
+        val server = okhttp3.mockwebserver.MockWebServer().apply { start() }
+        try {
+            kotlinx.coroutines.runBlocking {
+                assistantConfig.setServer(server.url("/").toString(), "jeton-de-capture-assez-long")
+                assistantConfig.update({ com.fitcoach.ai.core.data.assistant.AssistantConfig(enabled = true, shareProfile = true, shareProgram = true, shareHistory = true) }, assistantConfig.config.first())
+            }
+            val target = kotlinx.coroutines.runBlocking { planRepository.activePlan.first() }!!.sessions
+                .first { it.status == com.fitcoach.ai.core.data.repository.ScheduleStatus.PLANNED }
+            fun json(b: String) = okhttp3.mockwebserver.MockResponse().setHeader("Content-Type", "application/json").setBody(b)
+            server.enqueue(json("""{"content":[{"type":"text","text":"Pas de souci : je vous propose une version courte de votre prochaine séance, en gardant les exercices principaux."},{"type":"tool_use","id":"t1","name":"get_program","input":{}}],"stop_reason":"tool_use"}"""))
+            server.enqueue(json("""{"content":[{"type":"tool_use","id":"t2","name":"propose_session_duration","input":{"schedule_id":${target.id},"minutes":20,"reason":"Vous n'avez que 20 minutes : échauffement réduit, exercices principaux conservés."}}],"stop_reason":"tool_use"}"""))
+            open(Routes.COACH)
+            waitForTag("coach_suggestion_0")
+            capture("20_coach_accueil")
+            compose.onNodeWithTag("coach_input").performTextInput("Je n'ai que 20 minutes aujourd'hui")
+            click("coach_send")
+            eventually(15_000) { compose.onAllNodes(hasTestTag("proposal_accept")).fetchSemanticsNodes().isNotEmpty() }
+            compose.waitForIdle(); compose.waitForIdle()
+            capture("21_coach_proposition")
+            click("coach_open_settings")
+            waitForScreen(Routes.ASSISTANT_SETTINGS)
+            capture("22_assistant_reglages")
+        } finally {
+            server.shutdown()
+        }
+    }
+
     @Test
     fun capture_entrainement() {
         // Séance de musculation, quel que soit le jour où le test s'exécute.

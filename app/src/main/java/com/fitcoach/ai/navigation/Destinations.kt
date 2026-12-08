@@ -28,6 +28,7 @@ object Routes {
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
     const val ONBOARDING = "onboarding"
+    const val ASSISTANT_SETTINGS = "assistant_settings"
     const val PROFILE_EDIT = "profile_edit/{section}"
     const val ARG_SECTION = "section"
     const val EXERCISE_DETAIL = "exercise/{exerciseId}"

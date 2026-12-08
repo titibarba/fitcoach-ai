@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -51,7 +52,7 @@ import com.fitcoach.ai.ui.ContentMaxWidth
 import com.fitcoach.ai.ui.FitCoachScreen
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(onBack: () -> Unit, onNavigate: (String) -> Unit = {}, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val exportMessage by viewModel.exportMessage.collectAsStateWithLifecycle()
     val prefs by viewModel.trainingPreferences.collectAsStateWithLifecycle()
@@ -82,6 +83,7 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
         reminderMinuteOfDay = prefs.reminderMinuteOfDay,
         onRemindersChange = onRemindersChange,
         onReminderTimeChange = { viewModel.setReminders(prefs.remindersEnabled, it) },
+        onOpenAssistant = { onNavigate(Routes.ASSISTANT_SETTINGS) },
     )
 }
 
@@ -107,6 +109,7 @@ fun SettingsContent(
     reminderMinuteOfDay: Int = 18 * 60,
     onRemindersChange: (Boolean) -> Unit = {},
     onReminderTimeChange: (Int) -> Unit = {},
+    onOpenAssistant: () -> Unit = {},
 ) {
     var pickTime by remember { mutableStateOf(false) }
     if (pickTime) {
@@ -210,6 +213,14 @@ fun SettingsContent(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(16.dp),
+                )
+                HorizontalDivider()
+                ListItem(
+                    colors = transparentListItem(),
+                    headlineContent = { Text("Assistant IA") },
+                    supportingContent = { Text("Serveur, jeton d'accès et données partagées avec le coach (désactivé par défaut)") },
+                    leadingContent = { Icon(Icons.Filled.AutoAwesome, contentDescription = null) },
+                    modifier = Modifier.testTag("open_assistant_settings").clickable(onClick = onOpenAssistant),
                 )
                 HorizontalDivider()
                 ListItem(

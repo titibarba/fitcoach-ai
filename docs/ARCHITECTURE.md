@@ -110,4 +110,18 @@ pour éviter toute perte de données lors des mises à jour.
 - Données de santé facultatives, chiffrées au repos (SQLCipher ou chiffrement par champ via Android Keystore — phase 3).
 - Consentement explicite, granulaire et révocable pour l'IA et Health Connect.
 - Exportation (JSON) et suppression complète des données depuis Paramètres.
-- Envoi à l'IA : uniquement les champs consentis, minimisés, sans identifiant direct.
+- Envoi à l'IA : uniquement les champs consentis, minimisés, sans identifiant direct (le prénom n'est jamais envoyé).
+
+## 8. Assistant IA (phase 7)
+
+```
+Téléphone (AssistantSession)            Serveur intermédiaire (server/)          Anthropic
+ messages + résultats d'outils  ──────▶  jeton vérifié, consigne fixe,  ──────▶  Claude (Messages API)
+ (selon consentements)          ◀──────  outils stricts, limite de débit ◀──────
+ outils exécutés localement :
+  get_profile / get_program / get_training_history / get_progress / search_exercises (lecture)
+  propose_* → carte « Appliquer / Refuser » → PlanRepository (revérifie matériel et limitations)
+```
+- La boucle d'outils tourne sur le téléphone : le serveur ne conserve rien et ne voit que ce qui est autorisé.
+- Le contenu brut des réponses (blocs de réflexion compris) est renvoyé tel quel au tour suivant.
+- Jeton d'accès chiffré (Android Keystore) dans DataStore ; HTTPS imposé par `network_security_config`.

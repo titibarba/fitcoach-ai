@@ -63,6 +63,9 @@ class AssistantToolExecutor @Inject constructor(
         else -> "Préparation d'une proposition"
     }
 
+    private fun frenchDate(d: LocalDate): String =
+        d.format(java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", java.util.Locale.CANADA_FRENCH))
+
     fun isProposal(name: String) = name.startsWith("propose_")
 
     /** Décrit la proposition pour la carte de confirmation ; null si l'outil n'est pas une proposition valide. */
@@ -70,7 +73,7 @@ class AssistantToolExecutor @Inject constructor(
         if (!config.shareProgram) return null
         val reason = input.str("reason")
         val session = input.long("schedule_id")?.let { planRepository.session(it).first() }
-        val sessionLabel = session?.let { "« ${it.prescription.title} » du ${it.date}" } ?: "séance"
+        val sessionLabel = session?.let { "« ${it.prescription.title} » du ${frenchDate(it.date)}" } ?: "séance"
         return when (name) {
             "propose_session_duration" -> Proposal("Adapter la séance à ${input.int("minutes")} min", "$sessionLabel. $reason")
             "propose_fatigue_adaptation" -> Proposal(
@@ -82,7 +85,7 @@ class AssistantToolExecutor @Inject constructor(
                 val to = exerciseRepository.exercise(input.str("replacement_exercise_id")).first()?.nameFr ?: input.str("replacement_exercise_id")
                 Proposal("Remplacer $from par $to", "$sessionLabel. $reason")
             }
-            "propose_move_session" -> Proposal("Déplacer la séance au ${input.str("date")}", "$sessionLabel. $reason")
+            "propose_move_session" -> Proposal("Déplacer la séance au ${runCatching { frenchDate(LocalDate.parse(input.str("date"))) }.getOrElse { input.str("date") }}", "$sessionLabel. $reason")
             "propose_next_week_program" -> Proposal("Générer le programme à partir de lundi prochain", reason)
             else -> null
         }

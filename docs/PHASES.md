@@ -8,7 +8,7 @@
 | 4 | Moteur de programmation, planification, calendrier | ✅ Terminée |
 | 5 | Séance en cours, chronomètre, minuteur, reprise après fermeture | ✅ Terminée |
 | 6 | Historique et statistiques (graphiques) | ✅ Terminée |
-| 7 | Assistant IA (texte + voix) et serveur intermédiaire | À faire |
+| 7 | Assistant IA (texte + voix) et serveur intermédiaire | ✅ Terminée (testée avec un faux serveur) |
 | 8 | Récupération et Health Connect | À faire |
 | 9 | Nutrition | À faire |
 | 10 | Tests complets, signature, APK/AAB de publication | À faire |
@@ -26,6 +26,43 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 7 — livré et vérifié
+
+- **Serveur intermédiaire** (`server/`, Cloudflare Workers, TypeScript) : seul détenteur de la clé d'API Anthropic
+  (secret), appelle Claude (`claude-opus-5-5`, Messages API) avec une consigne système fixe et des outils stricts ;
+  l'application ne peut ni changer la consigne, ni le modèle, ni ajouter d'outils. Jetons d'accès de l'application
+  (comparaison à temps constant), limite de débit, taille de requête bornée, erreurs sans détail interne,
+  `/v1/ping` pour tester le jeton sans appeler Claude. 18 tests (Vitest), vérification de types.
+- **Aucune clé secrète dans l'application** : elle ne connaît que l'adresse du serveur et un jeton d'accès,
+  chiffré par Android Keystore. HTTPS obligatoire (HTTP seulement vers un serveur local en version de développement).
+- **Consentements** distincts, désactivés par défaut et révocables : utilisation de l'assistant, profil,
+  limitations physiques (santé, consentement séparé exigeant le profil), programme, historique et progression.
+  Retirer un consentement efface la conversation en cours.
+- **Accès aux données honnête** : les outils sont exécutés sur le téléphone ; une donnée non autorisée renvoie
+  « not_shared » et la consigne interdit à l'assistant de prétendre l'avoir analysée.
+- **Modifications confirmées** : l'assistant propose (séance raccourcie à 15–60 min, adaptation à la fatigue,
+  remplacement d'exercice, déplacement, programme de la semaine prochaine) ; une carte « Appliquer / Refuser »
+  s'affiche et rien n'est modifié sans accord. L'application revérifie chaque modification (matériel, limitations,
+  séance déjà faite) et peut la refuser même si l'utilisateur a confirmé.
+- **Écran Coach IA** : conversation, suggestions des demandes du cahier des charges, activité des outils
+  (« Consultation de votre programme »), erreurs claires (jeton refusé, réseau, trop de demandes), effacement.
+- **Voix** : dictée en français (fr-CA) par la reconnaissance vocale de l'appareil — le texte dicté est placé dans
+  le champ pour relecture avant envoi ; lecture vocale des réponses (synthèse de l'appareil), activable.
+- La conversation reste en mémoire uniquement ; elle est effacée avec « Supprimer toutes mes données ».
+- Tests : session de conversation contre un faux serveur (10 tests : jeton, blocs de réflexion renvoyés tels quels,
+  consentements, limitations jamais envoyées sans accord, proposition confirmée / refusée / refusée par
+  l'application, erreurs, refus, non-configuration), parcours dans l'application (3 tests), captures d'écran.
+
+## Limites connues de la phase 7
+
+- **Non testé avec le vrai service Claude** : tous les tests utilisent un faux serveur. Le premier essai réel
+  se fera après le déploiement de votre serveur (voir `server/README.md`) ; la qualité des réponses n'est
+  donc pas encore vérifiée.
+- Pas de réponses en flux continu (la réponse s'affiche d'un bloc).
+- La dictée dépend de la reconnaissance vocale installée sur l'appareil (Google, Samsung…), qui peut
+  envoyer l'audio à son propre service.
+- La conversation n'est pas conservée après la fermeture de l'application (choix de confidentialité).
 
 ## Phase 6 — livré et vérifié
 
