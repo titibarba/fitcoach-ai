@@ -49,7 +49,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
 
       - name: Tests unitaires et d'interface (Robolectric)
-        run: ./gradlew test --stacktrace
+        run: ./gradlew test --stacktrace -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
 
       - name: Analyse statique (lint)
         run: ./gradlew lint
