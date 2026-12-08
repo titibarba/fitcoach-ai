@@ -73,6 +73,8 @@ interface PlanRepository {
     suspend fun adaptDuration(id: Long, minutes: Int)
     /** Retourne false si l'état signalé impose de ne pas s'entraîner (la séance est alors marquée sautée). */
     suspend fun adaptForReadiness(id: Long, readiness: Readiness): Boolean
+    /** Remplace un exercice d'une séance planifiée (même dose). Retourne false si impossible. */
+    suspend fun replaceExercise(id: Long, exerciseId: String, replacementId: String): Boolean
 }
 
 @Singleton
@@ -197,6 +199,32 @@ class OfflinePlanRepository @Inject constructor(
 
     override suspend fun adaptForReadiness(id: Long, readiness: Readiness): Boolean =
         adapt(id) { adapter, s -> adapter.adaptForReadiness(s, readiness) }
+
+    override suspend fun replaceExercise(id: Long, exerciseId: String, replacementId: String): Boolean {
+        val row = dao.getSchedule(id) ?: return false
+        if (row.status == ScheduleStatus.DONE.name) return false
+        val current = row.toModel()?.prescription ?: return false
+        val replacement = exerciseRepository.exercise(replacementId).first() ?: return false
+        val index = current.exercises.indexOfFirst { it.exerciseId == exerciseId }
+        if (index < 0 || current.exercises.any { it.exerciseId == replacementId }) return false
+        // Sécurité : le remplaçant doit être compatible avec le matériel et les limitations de l'utilisateur.
+        val profile = profileRepository.profile.first() ?: return false
+        if (!replacement.isDoableWith(profile.equipment) || replacement.conflictsWith(profile.limitations).isNotEmpty()) return false
+        val old = current.exercises[index]
+        val timed = replacement.durationMinSec != null
+        val updated = old.copy(
+            exerciseId = replacement.id,
+            nameFr = replacement.nameFr,
+            perSide = replacement.perSide,
+            repsMin = if (timed) null else old.repsMin ?: replacement.repsMin,
+            repsMax = if (timed) null else old.repsMax ?: replacement.repsMax,
+            durationSec = if (timed) old.durationSec ?: replacement.durationMinSec else null,
+            note = "Remplace : ${old.nameFr}",
+        )
+        val prescription = current.copy(exercises = current.exercises.toMutableList().also { it[index] = updated })
+        dao.updateSchedule(row.copy(contentJson = json.encodeToString(SessionPrescription.serializer(), prescription)))
+        return true
+    }
 }
 
 /** Le profil a-t-il changé depuis la génération du programme (programme à régénérer) ? */

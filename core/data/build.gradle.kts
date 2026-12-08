@@ -29,6 +29,9 @@ dependencies {
     api(project(":core:datastore"))
     api(project(":core:engine"))
     implementation(libs.kotlinx.coroutines.android)
+    api(libs.retrofit)
+    implementation(libs.retrofit.kotlinx.serialization)
+    api(libs.okhttp)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
@@ -36,4 +39,5 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.okhttp.mockwebserver)
 }
