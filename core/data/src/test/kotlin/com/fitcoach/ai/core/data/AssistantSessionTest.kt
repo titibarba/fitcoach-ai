@@ -66,6 +66,7 @@ class AssistantSessionTest {
     private lateinit var config: AssistantConfigRepository
     private lateinit var plans: OfflinePlanRepository
     private lateinit var session: AssistantSession
+    private lateinit var recovery: com.fitcoach.ai.core.data.repository.OfflineRecoveryRepository
 
     @Before
     fun setUp() = runBlocking {
@@ -81,7 +82,8 @@ class AssistantSessionTest {
         val exercises = OfflineExerciseRepository(db.exerciseDao(), AssetExerciseCatalogSource(ApplicationProvider.getApplicationContext()))
         plans = OfflinePlanRepository(db.trainingDao(), profiles, exercises, clock)
         val history = OfflineHistoryRepository(db.trainingDao(), exercises, ZoneOffset.UTC)
-        session = AssistantSession(config, AssistantToolExecutor(profiles, plans, history, exercises, clock), AssistantApiFactory())
+        recovery = com.fitcoach.ai.core.data.repository.OfflineRecoveryRepository(db.trainingDao(), cipher, clock)
+        session = AssistantSession(config, AssistantToolExecutor(profiles, plans, history, exercises, clock, recovery), AssistantApiFactory())
         profiles.saveProfile(
             ProfileDraft(ageText = "40", heightText = "175", weightText = "80",
                 goals = listOf(FitnessGoalType.STRENGTH),
@@ -157,6 +159,25 @@ class AssistantSessionTest {
         assertFalse(profile.contains("Ménisque"))
         assertFalse(profile.contains("KNEE"))
         assertTrue(results[1].jsonObject["content"]!!.jsonPrimitive.content.contains("not_shared"))
+    }
+
+    @Test
+    fun recuperation_partagee_seulement_avec_son_consentement_sans_les_remarques() = runBlocking {
+        recovery.saveCheckIn(com.fitcoach.ai.core.engine.DailyCheckIn(sleepQuality = 2, fatigue = 4), "Note privée")
+        server.enqueue(reply("tool_use", toolUse("t1", "get_recovery", """{"days":7}""")))
+        server.enqueue(reply("end_turn", text("OK")))
+        session.send("Je suis fatigué")
+        requestMessages()
+        assertTrue(requestMessages()[2].toString().contains("not_shared"))
+
+        configure(AssistantConfig(enabled = true, shareRecovery = true))
+        server.enqueue(reply("tool_use", toolUse("t2", "get_recovery", """{"days":7}""")))
+        server.enqueue(reply("end_turn", text("OK")))
+        session.send("Et maintenant ?")
+        requestMessages()
+        val result = requestMessages().last().jsonObject["content"]!!.jsonArray[0].jsonObject["content"]!!.jsonPrimitive.content
+        assertTrue(result.contains("\"fatigue\":4") && result.contains("today_readiness"))
+        assertFalse(result.contains("Note privée"))
     }
 
     @Test

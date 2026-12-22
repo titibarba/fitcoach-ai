@@ -6,6 +6,10 @@
     <!-- Assistant IA : uniquement vers le serveur intermédiaire configuré par l'utilisateur. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Health Connect : lecture seule, demandée uniquement si l'utilisateur connecte Health Connect. -->
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+
     <!-- Android 11+ : détecter la dictée vocale et la synthèse vocale de l'appareil
          (aucune permission micro : la reconnaissance est faite par l'application de l'appareil). -->
     <queries>
@@ -15,6 +19,7 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <package android:name="com.google.android.apps.healthdata" />
     </queries>
 
     <application
@@ -38,5 +43,27 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Politique d'utilisation des données de santé, affichée par Health Connect. -->
+        <activity
+            android:name=".HealthPrivacyActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android 14+ : même écran depuis les réglages de Health Connect. -->
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".HealthPrivacyActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

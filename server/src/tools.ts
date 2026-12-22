@@ -40,6 +40,20 @@ export const TOOLS: Anthropic.Beta.BetaTool[] = [
     },
   },
   {
+    name: "get_recovery",
+    description:
+      "Journal de récupération des derniers jours : ressenti (sommeil, fatigue, courbatures, énergie, motivation, " +
+      "échelles 1 à 5), symptômes d'alerte signalés, FC au repos et durée de sommeil importées de Health Connect, " +
+      "et forme du jour évaluée par l'application avec ses recommandations. Indicateurs, pas un diagnostic.",
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: { days: { type: "integer", enum: [7, 14, 30] } },
+      required: ["days"],
+      additionalProperties: false,
+    },
+  },
+  {
     name: "get_progress",
     description:
       "Statistiques calculées sur une période : séances, minutes, volume, régularité, minutes de cardio, " +

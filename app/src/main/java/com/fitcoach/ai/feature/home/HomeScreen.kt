@@ -91,6 +91,9 @@ fun HomeScreen(onNavigate: (String) -> Unit, viewModel: HomeViewModel = hiltView
                 SessionCard(next, onClick = { onNavigate(Routes.sessionDetail(next.id)) },
                     modifier = ContentMaxWidth.testTag("home_next_session"), highlight = next.date == state.today)
             }
+            if (next.date == state.today && state.workoutInProgress == null) {
+                item { ReadinessPrompt(state.readiness, onOpen = { onNavigate(Routes.RECOVERY) }) }
+            }
         }
 
         item { SectionHeader("Cette semaine", ContentMaxWidth.fillMaxWidth()) }
@@ -165,6 +168,38 @@ private fun HeroCard(profile: UserProfile?, onOpenProgram: () -> Unit) {
                 onClick = onOpenProgram,
                 icon = Icons.Filled.FitnessCenter,
                 modifier = Modifier.testTag("home_open_program"),
+            )
+        }
+    }
+}
+
+/** Avant la séance du jour : inviter à indiquer sa forme, ou rappeler la recommandation. */
+@Composable
+private fun ReadinessPrompt(readiness: com.fitcoach.ai.core.engine.Readiness?, onOpen: () -> Unit) {
+    val alert = readiness != null && readiness != com.fitcoach.ai.core.engine.Readiness.GOOD
+    Card(
+        onClick = onOpen,
+        modifier = ContentMaxWidth.fillMaxWidth().testTag("home_readiness"),
+        colors = CardDefaults.cardColors(
+            containerColor = if (alert) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+        ),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                when {
+                    readiness == null -> "Comment vous sentez-vous aujourd'hui ?"
+                    else -> "Forme du jour : " + com.fitcoach.ai.feature.recovery.readinessLabel(readiness).lowercase()
+                },
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                when (readiness) {
+                    null -> "Indiquez votre sommeil, votre fatigue et votre énergie : la séance pourra être adaptée."
+                    com.fitcoach.ai.core.engine.Readiness.GOOD -> "Rien à signaler : bonne séance !"
+                    com.fitcoach.ai.core.engine.Readiness.STOP -> "Pas d'effort aujourd'hui. Touchez pour voir les recommandations."
+                    else -> "Touchez pour adapter la séance du jour à votre forme."
+                },
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
     }

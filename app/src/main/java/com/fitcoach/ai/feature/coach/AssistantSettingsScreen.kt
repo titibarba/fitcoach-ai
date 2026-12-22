@@ -172,6 +172,14 @@ private fun ConsentCard(config: AssistantConfig, onUpdate: ((AssistantConfig) ->
         ) { v -> onUpdate { it.copy(shareProgram = v) } }
         HorizontalDivider()
         SwitchRow(
+            title = "Récupération (santé)",
+            subtitle = "Ressenti du jour, symptômes signalés, FC au repos et sommeil. Consentement distinct ; vos remarques ne sont jamais envoyées.",
+            checked = config.shareRecovery,
+            enabled = config.enabled,
+            tag = "switch_share_recovery",
+        ) { v -> onUpdate { it.copy(shareRecovery = v) } }
+        HorizontalDivider()
+        SwitchRow(
             title = "Historique et progression",
             subtitle = "Séances réalisées, charges, répétitions, effort ressenti, records.",
             checked = config.shareHistory,

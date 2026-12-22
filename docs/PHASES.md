@@ -9,7 +9,7 @@
 | 5 | Séance en cours, chronomètre, minuteur, reprise après fermeture | ✅ Terminée |
 | 6 | Historique et statistiques (graphiques) | ✅ Terminée |
 | 7 | Assistant IA (texte + voix) et serveur intermédiaire | ✅ Terminée (testée avec un faux serveur) |
-| 8 | Récupération et Health Connect | À faire |
+| 8 | Récupération et Health Connect | ✅ Terminée (Health Connect testé avec une source simulée) |
 | 9 | Nutrition | À faire |
 | 10 | Tests complets, signature, APK/AAB de publication | À faire |
 
@@ -26,6 +26,37 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 8 — livré et vérifié
+
+- **Ressenti du jour** : sommeil, fatigue, courbatures, énergie, motivation (1 à 5), symptômes d'alerte
+  (douleur thoracique, malaise, essoufflement inhabituel, palpitations, douleur aiguë, fièvre) et remarques.
+  Remarques et symptômes chiffrés (Android Keystore). Base de données v4, migration automatique testée.
+- **Health Connect (facultatif)** : consentement explicite, puis autorisations en **lecture seule** de la FC au repos
+  et du sommeil (30 derniers jours). Aucune écriture, aucun envoi hors de l'appareil. Écran de politique exigé par
+  Health Connect. « Déconnecter » retire les autorisations et supprime les mesures importées (le ressenti est conservé).
+  Proposition d'installation si Health Connect est absent ; message clair si l'appareil ne le prend pas en charge.
+- **Analyse prudente** (jamais un diagnostic) : FC au repos comparée à votre moyenne personnelle (médiane sur
+  28 jours, au moins 5 mesures), nuit courte, fatigue persistante (3 jours de fatigue importante ou 5 jours sur 7
+  en baisse → réduire l'entraînement et consulter). Une mesure ne peut que rendre la recommandation plus prudente ;
+  seul un symptôme d'alerte mène à l'arrêt (avec rappel du 911).
+- **Effet sur l'entraînement** : bouton pour alléger, remplacer par une récupération active ou annuler la séance du
+  jour ; la **recommandation de charge** tient compte de la forme du jour (jamais d'augmentation si elle est douteuse).
+- Accueil : invitation à indiquer sa forme avant la séance du jour, puis rappel de la recommandation.
+- Tendances sur 30 jours : forme, sommeil, FC au repos, fatigue ressentie.
+- Assistant IA : nouvel outil de lecture de la récupération, avec **consentement distinct** (désactivé par défaut) ;
+  les remarques libres ne sont jamais envoyées.
+- Tests : moteur (8), dépôt et synchronisation (3), migration v4, progression selon la forme, assistant,
+  parcours dans l'application (7), captures.
+
+## Limites connues de la phase 8
+
+- **Health Connect n'a pas été testé sur un vrai téléphone** : les tests utilisent une source simulée (Health Connect
+  n'existe pas dans l'environnement de test). Le calcul par jour à partir des mesures brutes est, lui, testé.
+- Bibliothèque Health Connect en version 1.1.0-beta01 : la version stable exige compileSdk 36 (mise à niveau prévue
+  en phase 10).
+- Lecture à l'ouverture de l'écran Récupération seulement (pas de lecture en arrière-plan, qui demanderait une
+  autorisation supplémentaire).
 
 ## Phase 7 — livré et vérifié
 

@@ -114,6 +114,33 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         }
     }
 
+    @javax.inject.Inject
+    lateinit var recoveryRepository: com.fitcoach.ai.core.data.repository.RecoveryRepository
+
+    @Test
+    fun capture_recuperation() {
+        val today = java.time.LocalDate.now()
+        kotlinx.coroutines.runBlocking {
+            recoveryRepository.importObjective((1L..20L).map {
+                com.fitcoach.ai.core.engine.ObjectiveDay(today.minusDays(it), 54 + (it % 4).toInt(), 400 + ((it * 37) % 90).toInt())
+            } + com.fitcoach.ai.core.engine.ObjectiveDay(today, 63, 335))
+            recoveryRepository.saveCheckIn(com.fitcoach.ai.core.engine.DailyCheckIn(sleepQuality = 2, fatigue = 4, soreness = 3, energy = 3, motivation = 4), null)
+            val plan = planRepository.activePlan.first()!!
+            if (plan.sessions.none { it.date == today && it.status == com.fitcoach.ai.core.data.repository.ScheduleStatus.PLANNED }) {
+                planRepository.moveSession(plan.sessions.first { it.status == com.fitcoach.ai.core.data.repository.ScheduleStatus.PLANNED }.id, today)
+            }
+        }
+        waitForScreen(Routes.HOME)
+        lazyClick(Routes.HOME, "quick_${Routes.RECOVERY}")
+        waitForScreen(Routes.RECOVERY)
+        eventually(15_000) { compose.onAllNodes(hasTestTag("recovery_adapt_today")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        capture("23_recuperation")
+        compose.onNodeWithTag("list_${Routes.RECOVERY}").performScrollToNode(hasTestTag("chart_readiness"))
+        compose.waitForIdle()
+        capture("24_recuperation_tendances")
+    }
+
     @Test
     fun capture_entrainement() {
         // Séance de musculation, quel que soit le jour où le test s'exécute.

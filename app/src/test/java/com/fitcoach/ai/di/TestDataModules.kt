@@ -56,3 +56,35 @@ object TestCipherModule {
         return AesGcmCipher({ key })
     }
 }
+
+/** Health Connect n'existe pas sous Robolectric : source simulée, pilotée par les tests. */
+class FakeHealthDataSource : com.fitcoach.ai.core.data.health.HealthDataSource {
+    var available = com.fitcoach.ai.core.data.health.HealthAvailability.AVAILABLE
+    var granted: Set<String> = emptySet()
+    /** Autorisations accordées quand l'écran les demande. */
+    var grantOnRequest: Set<String> = permissions
+    var data: List<com.fitcoach.ai.core.engine.ObjectiveDay> = emptyList()
+    var revoked = false
+    override val permissions: Set<String> get() = setOf("fc_repos", "sommeil")
+    override fun availability() = available
+    override suspend fun grantedPermissions() = granted
+    override fun permissionContract() = object : androidx.activity.result.contract.ActivityResultContract<Set<String>, Set<String>>() {
+        override fun createIntent(context: android.content.Context, input: Set<String>) = android.content.Intent("fitcoach.test.HEALTH")
+        override fun parseResult(resultCode: Int, intent: android.content.Intent?) = granted
+        override fun getSynchronousResult(context: android.content.Context, input: Set<String>) =
+            SynchronousResult(grantOnRequest.also { granted = it })
+    }
+    override suspend fun read(from: java.time.Instant, to: java.time.Instant, zone: java.time.ZoneId) = data
+    override suspend fun revokeAll() { revoked = true; granted = emptySet() }
+}
+
+@Module
+@TestInstallIn(components = [SingletonComponent::class], replaces = [com.fitcoach.ai.core.data.HealthModule::class])
+object TestHealthModule {
+    @Provides
+    @Singleton
+    fun provideFake(): FakeHealthDataSource = FakeHealthDataSource()
+
+    @Provides
+    fun provideSource(fake: FakeHealthDataSource): com.fitcoach.ai.core.data.health.HealthDataSource = fake
+}

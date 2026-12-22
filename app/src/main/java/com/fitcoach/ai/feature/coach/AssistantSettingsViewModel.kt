@@ -70,7 +70,7 @@ class AssistantSettingsViewModel @Inject constructor(
             // Retrait d'un consentement : la conversation en cours (qui peut contenir ces données) est effacée.
             val revoked = (current.enabled && !next.enabled) || (current.shareProfile && !next.shareProfile) ||
                 (current.shareLimitations && !next.shareLimitations) || (current.shareProgram && !next.shareProgram) ||
-                (current.shareHistory && !next.shareHistory)
+                (current.shareHistory && !next.shareHistory) || (current.shareRecovery && !next.shareRecovery)
             if (revoked) session.clear()
         }
     }

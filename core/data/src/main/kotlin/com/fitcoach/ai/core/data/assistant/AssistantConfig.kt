@@ -25,6 +25,8 @@ data class AssistantConfig(
     val shareHistory: Boolean = false,
     /** Données de santé : consentement distinct. */
     val shareLimitations: Boolean = false,
+    /** Récupération (ressenti, symptômes, FC au repos, sommeil) : données de santé, consentement distinct. */
+    val shareRecovery: Boolean = false,
     val speakReplies: Boolean = false,
 ) {
     val isConfigured: Boolean get() = isValidServerUrl(serverUrl) && accessToken.length >= 16 && enabled
@@ -53,6 +55,7 @@ class AssistantConfigRepository @Inject constructor(
             shareProgram = p[PROGRAM] ?: false,
             shareHistory = p[HISTORY] ?: false,
             shareLimitations = p[LIMITATIONS] ?: false,
+            shareRecovery = p[RECOVERY] ?: false,
             speakReplies = p[SPEAK] ?: false,
         )
     }
@@ -73,6 +76,7 @@ class AssistantConfigRepository @Inject constructor(
             it[HISTORY] = n.shareHistory
             // Les limitations ne peuvent être partagées qu'avec le profil.
             it[LIMITATIONS] = n.shareLimitations && n.shareProfile
+            it[RECOVERY] = n.shareRecovery
             it[SPEAK] = n.speakReplies
         }
     }
@@ -86,5 +90,6 @@ class AssistantConfigRepository @Inject constructor(
         val HISTORY = booleanPreferencesKey("assistant_share_history")
         val LIMITATIONS = booleanPreferencesKey("assistant_share_limitations")
         val SPEAK = booleanPreferencesKey("assistant_speak_replies")
+        val RECOVERY = booleanPreferencesKey("assistant_share_recovery")
     }
 }

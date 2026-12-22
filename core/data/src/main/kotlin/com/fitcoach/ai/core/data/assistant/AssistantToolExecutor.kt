@@ -42,6 +42,7 @@ class AssistantToolExecutor @Inject constructor(
     private val historyRepository: HistoryRepository,
     private val exerciseRepository: ExerciseRepository,
     private val clock: Clock,
+    private val recoveryRepository: com.fitcoach.ai.core.data.repository.RecoveryRepository,
 ) {
     private fun today() = LocalDate.now(clock)
 
@@ -59,6 +60,7 @@ class AssistantToolExecutor @Inject constructor(
         "get_program" -> "Consultation de votre programme"
         "get_training_history" -> "Consultation de votre historique"
         "get_progress" -> "Calcul de vos statistiques"
+        "get_recovery" -> "Consultation de votre récupération"
         "search_exercises" -> "Recherche dans la bibliothèque"
         else -> "Préparation d'une proposition"
     }
@@ -97,6 +99,7 @@ class AssistantToolExecutor @Inject constructor(
         "get_program" -> if (!config.shareProgram) notShared("program") else program()
         "get_training_history" -> if (!config.shareHistory) notShared("history") else history((input.int("weeks") ?: 4).coerceIn(1, 52))
         "get_progress" -> if (!config.shareHistory) notShared("history") else progress(input.int("period_days") ?: 30)
+        "get_recovery" -> if (!config.shareRecovery) notShared("recovery") else recovery(input.int("days") ?: 7)
         "search_exercises" -> searchExercises(input, config)
         else -> error("Outil inconnu : $name")
     }
@@ -167,6 +170,40 @@ class AssistantToolExecutor @Inject constructor(
             } else {
                 put("limitations", "not_shared")
             }
+        }.toString())
+    }
+
+    /** Récupération : ressenti, symptômes et mesures. Les remarques libres ne sont jamais envoyées. */
+    private suspend fun recovery(days: Int): ToolOutcome {
+        val o = recoveryRepository.overview.first()
+        val from = o.today.minusDays(days.coerceIn(1, 30).toLong() - 1)
+        val entries = o.days.filter { !it.date.isBefore(from) }
+        if (entries.isEmpty()) return ToolOutcome(buildJsonObject {
+            put("status", "empty"); put("message", "Aucun ressenti ni aucune mesure sur cette période.")
+        }.toString())
+        return ToolOutcome(buildJsonObject {
+            put("today", o.today.toString())
+            put("scales", "1 = faible, 5 = élevé (fatigue et courbatures : 5 = très fatigué / très courbaturé)")
+            put("today_readiness", o.report.readiness?.name ?: "unknown")
+            put("today_recommendations", kotlinx.serialization.json.JsonArray(o.report.messages.map { kotlinx.serialization.json.JsonPrimitive(it) }))
+            o.report.restingHrBaseline?.let { put("resting_hr_baseline_bpm", it) }
+            put("days", kotlinx.serialization.json.buildJsonArray {
+                entries.forEach { d ->
+                    add(buildJsonObject {
+                        put("date", d.date.toString())
+                        d.checkIn?.let { c ->
+                            c.sleepQuality?.let { put("sleep_quality", it) }
+                            c.fatigue?.let { put("fatigue", it) }
+                            c.soreness?.let { put("soreness", it) }
+                            c.energy?.let { put("energy", it) }
+                            c.motivation?.let { put("motivation", it) }
+                            if (c.symptoms.isNotEmpty()) put("warning_symptoms", c.symptoms.joinToString(",") { it.name })
+                        }
+                        d.restingHeartRate?.let { put("resting_hr_bpm", it) }
+                        d.sleepMinutes?.let { put("sleep_minutes", it) }
+                    })
+                }
+            })
         }.toString())
     }
 

@@ -257,6 +257,7 @@ private fun IntroCard(config: AssistantConfig) {
         if (config.shareLimitations) add("limitations physiques")
         if (config.shareProgram) add("programme")
         if (config.shareHistory) add("historique et progression")
+        if (config.shareRecovery) add("récupération")
     }
     Card(ContentMaxWidth.fillMaxWidth().testTag("coach_intro")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
