@@ -25,6 +25,18 @@ interface TrainingDao {
     @Insert suspend fun insertSet(set: ExerciseSetEntity): Long
     @Upsert suspend fun upsertRecord(record: PersonalRecordEntity)
     @Upsert suspend fun upsertRecoveryLog(log: RecoveryLogEntity)
+
+    @Query("SELECT * FROM recovery_log WHERE epoch_day = :epochDay")
+    suspend fun recoveryLog(epochDay: Long): RecoveryLogEntity?
+
+    @Query("SELECT * FROM recovery_log WHERE epoch_day BETWEEN :fromDay AND :toDay ORDER BY epoch_day")
+    fun observeRecoveryLogs(fromDay: Long, toDay: Long): kotlinx.coroutines.flow.Flow<List<RecoveryLogEntity>>
+
+    @Query("SELECT * FROM recovery_log WHERE epoch_day BETWEEN :fromDay AND :toDay ORDER BY epoch_day")
+    suspend fun recoveryLogs(fromDay: Long, toDay: Long): List<RecoveryLogEntity>
+
+    @Query("DELETE FROM recovery_log WHERE id = :id")
+    suspend fun deleteRecoveryLog(id: Long)
     @Insert suspend fun insertMeasurement(measurement: BodyMeasurementEntity): Long
 
     @Query("SELECT * FROM exercise_set WHERE session_id = :sessionId ORDER BY exercise_order, set_number")

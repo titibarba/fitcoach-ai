@@ -5,6 +5,7 @@ import androidx.room.testing.MigrationTestHelper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -102,7 +103,24 @@ class MigrationTest {
         db.close()
     }
 
+    @Test
+    fun migration_3_vers_4_conserve_le_journal_de_recuperation() {
+        helper.createDatabase(DB4, 3).apply {
+            execSQL("INSERT INTO recovery_log (id, epoch_day, sleep_quality, fatigue, soreness, energy, motivation, resting_hr, sleep_minutes, notes_cipher, source) VALUES (1, 20000, 4, 2, 2, 4, 5, 58, 450, NULL, 'MANUAL')")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(DB4, 4, true, *DatabaseMigrations.ALL)
+        db.query("SELECT fatigue, resting_hr, symptoms_cipher FROM recovery_log").use {
+            it.moveToFirst()
+            assertEquals(2, it.getInt(0))
+            assertEquals(58, it.getInt(1))
+            assertTrue(it.isNull(2))
+        }
+        db.close()
+    }
+
     private companion object {
+        const val DB4 = "migration-test-v4"
         const val DB3 = "migration-test-v3"
         const val DB2 = "migration-test-v2"
         const val DB = "migration-test"

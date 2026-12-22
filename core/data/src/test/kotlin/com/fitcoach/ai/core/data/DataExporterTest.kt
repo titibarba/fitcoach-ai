@@ -76,7 +76,8 @@ class DataExporterTest {
         OfflineProfileRepository(db.profileDao(), cipher).saveProfile(profile)
         db.trainingDao().upsertRecoveryLog(
             RecoveryLogEntity(epochDay = 5, sleepQuality = 4, fatigue = 2, soreness = 1, energy = 4, motivation = 5,
-                restingHeartRate = 58, sleepMinutes = 450, notesCipherText = cipher.encrypt("Bien dormi"), source = "MANUAL"),
+                restingHeartRate = 58, sleepMinutes = 450, notesCipherText = cipher.encrypt("Bien dormi"), source = "MANUAL",
+                symptomsCipherText = cipher.encrypt("PALPITATIONS")),
         )
 
         val text = exporter().exportJson(0L, appVersion = "0.3.0")
@@ -90,6 +91,7 @@ class DataExporterTest {
         val log = root["recoveryLogs"]!!.jsonArray.single().jsonObject
         assertEquals("Bien dormi", log["notes"]!!.jsonPrimitive.content)
         assertEquals(58, log["restingHeartRate"]!!.jsonPrimitive.int)
+        assertEquals("PALPITATIONS", log["symptoms"]!!.jsonPrimitive.content)
         assertEquals("DARK", root["appSettings"]!!.jsonObject["themeMode"]!!.jsonPrimitive.content)
         assertEquals(0, root["customExercises"]!!.jsonArray.size)
         // Aucune donnée chiffrée ne doit sortir telle quelle.

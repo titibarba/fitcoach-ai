@@ -41,6 +41,9 @@ abstract class DataModule {
     abstract fun bindHistoryRepository(impl: com.fitcoach.ai.core.data.repository.OfflineHistoryRepository): com.fitcoach.ai.core.data.repository.HistoryRepository
 
     @Binds
+    abstract fun bindRecoveryRepository(impl: com.fitcoach.ai.core.data.repository.OfflineRecoveryRepository): com.fitcoach.ai.core.data.repository.RecoveryRepository
+
+    @Binds
     abstract fun bindPreferencesRepository(impl: com.fitcoach.ai.core.data.repository.OfflinePreferencesRepository): com.fitcoach.ai.core.data.repository.PreferencesRepository
 }
 
@@ -59,4 +62,11 @@ object ClockModule {
 abstract class CipherModule {
     @Binds
     abstract fun bindCipher(impl: KeystoreSensitiveDataCipher): SensitiveDataCipher
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class HealthModule {
+    @Binds
+    abstract fun bindHealthDataSource(impl: com.fitcoach.ai.core.data.health.HealthConnectDataSource): com.fitcoach.ai.core.data.health.HealthDataSource
 }

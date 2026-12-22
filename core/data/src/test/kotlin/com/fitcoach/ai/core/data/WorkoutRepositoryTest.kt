@@ -55,6 +55,7 @@ class WorkoutRepositoryTest {
     private lateinit var plans: OfflinePlanRepository
     private lateinit var repo: OfflineWorkoutRepository
     private lateinit var history: com.fitcoach.ai.core.data.repository.OfflineHistoryRepository
+    private lateinit var recovery: com.fitcoach.ai.core.data.repository.OfflineRecoveryRepository
 
     @Before
     fun setUp() = runTest {
@@ -64,7 +65,8 @@ class WorkoutRepositoryTest {
         val profiles = OfflineProfileRepository(db.profileDao(), AesGcmCipher({ key }))
         val exercises = OfflineExerciseRepository(db.exerciseDao(), AssetExerciseCatalogSource(ApplicationProvider.getApplicationContext()))
         plans = OfflinePlanRepository(db.trainingDao(), profiles, exercises, clock)
-        repo = OfflineWorkoutRepository(db.trainingDao(), plans, exercises, clock)
+        recovery = com.fitcoach.ai.core.data.repository.OfflineRecoveryRepository(db.trainingDao(), AesGcmCipher({ key }), clock)
+        repo = OfflineWorkoutRepository(db.trainingDao(), plans, exercises, clock, recovery)
         history = com.fitcoach.ai.core.data.repository.OfflineHistoryRepository(db.trainingDao(), exercises, ZoneOffset.UTC)
         profiles.saveProfile(
             ProfileDraft(
@@ -183,6 +185,22 @@ class WorkoutRepositoryTest {
         repeat(ex.sets) { repo.logSet(SetInput(reps = ex.repsMin, weightKg = decision.nextWeightKg, rpe = 8)) }
         val summary = repo.finish(8, "")!!
         assertTrue(summary.newRecords.any { it.type == RecordType.MAX_WEIGHT && it.value == decision.nextWeightKg })
+    }
+
+    @Test
+    fun fatigue_du_jour_signalee_charge_reduite_au_lieu_d_augmenter() = runTest {
+        val first = todayScheduleId()
+        repo.start(first)
+        repo.skipCurrentExercise()
+        val ex = w().current!!
+        repeat(ex.sets) { repo.logSet(SetInput(reps = ex.repsMax!!, weightKg = 20.0, rpe = 7)) }
+        repo.finish(7, "")
+        val next = nextWith(ex.exerciseId)
+        clock.instant = next.date.atTime(8, 0).toInstant(ZoneOffset.UTC)
+        recovery.saveCheckIn(com.fitcoach.ai.core.engine.DailyCheckIn(sleepQuality = 1, fatigue = 5, soreness = 4, energy = 1), null)
+        val d = repo.recommendation(ex, repo.start(next.id))!!
+        assertEquals(ProgressionAction.REDUCE_LOAD, d.action)
+        assertTrue(d.nextWeightKg!! < 20.0)
     }
 
     @Test

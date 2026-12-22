@@ -32,6 +32,7 @@ dependencies {
     api(libs.retrofit)
     implementation(libs.retrofit.kotlinx.serialization)
     api(libs.okhttp)
+    api(libs.health.connect)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 

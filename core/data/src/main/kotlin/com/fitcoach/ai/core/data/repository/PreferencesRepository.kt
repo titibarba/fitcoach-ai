@@ -19,6 +19,7 @@ data class TrainingPreferences(
 interface PreferencesRepository {
     val preferences: Flow<TrainingPreferences>
     suspend fun setReminders(enabled: Boolean, minuteOfDay: Int)
+    suspend fun setHealthConnectConsent(enabled: Boolean)
 }
 
 class OfflinePreferencesRepository @Inject constructor(
@@ -33,5 +34,11 @@ class OfflinePreferencesRepository @Inject constructor(
     override suspend fun setReminders(enabled: Boolean, minuteOfDay: Int) {
         val current = dao.observe().first() ?: UserPreferencesEntity()
         dao.upsert(current.copy(remindersEnabled = enabled, reminderMinuteOfDay = minuteOfDay.coerceIn(0, 24 * 60 - 1)))
+    }
+
+    override suspend fun setHealthConnectConsent(enabled: Boolean) {
+        val current = dao.observe().first() ?: UserPreferencesEntity()
+        // Date du consentement conservée (Loi 25 : preuve du consentement et de son retrait).
+        dao.upsert(current.copy(healthConnectConsent = enabled, consentUpdatedAtEpochMs = clock.millis()))
     }
 }

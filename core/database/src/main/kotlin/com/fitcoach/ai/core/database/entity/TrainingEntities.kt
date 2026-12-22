@@ -141,8 +141,10 @@ data class RecoveryLogEntity(
     @ColumnInfo(name = "sleep_minutes") val sleepMinutes: Int?,
     /** Remarques libres (peuvent contenir des informations de santé) : chiffrées. */
     @ColumnInfo(name = "notes_cipher") val notesCipherText: String?,
-    /** MANUAL ou HEALTH_CONNECT. */
+    /** MANUAL, HEALTH_CONNECT ou MANUAL+HEALTH_CONNECT. */
     val source: String,
+    /** Symptômes d'alerte signalés (données de santé) : chiffrés. Ajouté en v4. */
+    @ColumnInfo(name = "symptoms_cipher") val symptomsCipherText: String? = null,
 )
 
 @Serializable

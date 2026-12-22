@@ -72,7 +72,9 @@ class DataExporter @Inject constructor(
                         exportDao.recoveryLogs().map { log ->
                             val o = json.encodeToJsonElement(log).jsonObject
                             val notes = log.notesCipherText?.let { cipher.decrypt(it) }
-                            JsonObject(o - "notesCipherText" + ("notes" to JsonPrimitive(notes)))
+                            val symptoms = log.symptomsCipherText?.let { cipher.decrypt(it) }
+                            JsonObject(o - "notesCipherText" - "symptomsCipherText" +
+                                ("notes" to JsonPrimitive(notes)) + ("symptoms" to JsonPrimitive(symptoms)))
                         },
                     ),
                 )

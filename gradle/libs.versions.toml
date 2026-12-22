@@ -19,6 +19,8 @@ room = "2.6.1"
 kotlinxSerialization = "1.7.3"
 work = "2.10.0"
 retrofit = "2.11.0"
+# 1.1.0 stable exige compileSdk 36 et AGP 8.9.1 : beta01 reste compatible avec compileSdk 35.
+healthConnect = "1.1.0-beta01"
 okhttp = "4.12.0"
 androidxTestExtJunit = "1.2.1"
 
@@ -60,6 +62,7 @@ kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 androidx-work-runtime = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
 androidx-work-testing = { group = "androidx.work", name = "work-testing", version.ref = "work" }
 
+health-connect = { group = "androidx.health.connect", name = "connect-client", version.ref = "healthConnect" }
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }

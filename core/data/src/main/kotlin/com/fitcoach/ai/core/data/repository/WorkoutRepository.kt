@@ -92,6 +92,7 @@ class OfflineWorkoutRepository @Inject constructor(
     private val planRepository: PlanRepository,
     private val exerciseRepository: ExerciseRepository,
     private val clock: Clock,
+    private val recoveryRepository: RecoveryRepository,
 ) : WorkoutRepository {
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
@@ -306,6 +307,8 @@ class OfflineWorkoutRepository @Inject constructor(
             lastSession = last.map { SetResult(it.reps ?: 0, it.weightKg, it.rpe, it.completed) },
             flags = SessionFlags(painReported = last.any { it.painReported }, techniqueDoubt = last.any { it.techniqueDoubt }),
             consecutiveMisses = if (missedBefore) 1 else 0,
+            // Forme du jour (ressenti et mesures) : jamais d'augmentation si la récupération est douteuse.
+            readiness = recoveryRepository.todayReadiness() ?: com.fitcoach.ai.core.engine.Readiness.GOOD,
         )
     }
 }
