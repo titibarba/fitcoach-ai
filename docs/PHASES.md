@@ -10,7 +10,7 @@
 | 6 | Historique et statistiques (graphiques) | ✅ Terminée |
 | 7 | Assistant IA (texte + voix) et serveur intermédiaire | ✅ Terminée (testée avec un faux serveur) |
 | 8 | Récupération et Health Connect | ✅ Terminée (Health Connect testé avec une source simulée) |
-| 9 | Nutrition | À faire |
+| 9 | Nutrition | ✅ Terminée |
 | 10 | Tests complets, signature, APK/AAB de publication | À faire |
 
 ## Phase 1 — livré et vérifié
@@ -26,6 +26,32 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 9 — livré et vérifié
+
+- **Module facultatif, désactivé par défaut**, avec avertissement permanent : repères généraux, ni plan
+  alimentaire ni avis médical.
+- **Questionnaire de sécurité** avant tout chiffre (grossesse ou allaitement, trouble alimentaire présent ou passé,
+  condition médicale touchant l'alimentation) : une réponse positive → **aucun chiffre**, orientation vers une ou un
+  nutritionniste (Ordre des diététistes-nutritionnistes du Québec) ou un médecin. Réponses chiffrées ; effacées à la
+  désactivation. Aucun chiffre non plus avant 18 ans.
+- **Repères quotidiens** (fourchettes, calcul expliqué dans l'application) : dépense au repos (Mifflin-St Jeor),
+  activité selon le volume d'entraînement prévu, énergie selon les objectifs (maintien, déficit modéré de 10 à 20 %
+  plafonné — jamais sous la dépense au repos ni sous 1200/1500 kcal —, léger surplus, recomposition), protéines
+  1,0 à 2,0 g/kg (poids de référence plafonné si IMC > 30, au moins 1,2 g/kg après 65 ans), eau 30 à 35 ml/kg
+  + 500 ml par heure d'entraînement. IMC bas : aucune restriction. Mises en garde (IMC élevé, 70 ans et plus).
+- **Hydratation** : ajout rapide (+250 / +500 / −250 ml), progression vers le repère, graphique sur 14 jours.
+- **Poids** : pesée du jour (virgule acceptée), mise à jour du profil, courbe sur 6 mois, alerte si la variation
+  dépasse 1 % par semaine.
+- Repères du Guide alimentaire canadien. Suppression des données de nutrition ; export JSON (hydratation incluse).
+- Base de données v5 (journal d'hydratation), migration automatique testée.
+- Tests : moteur (6), dépôt (3), migration, parcours dans l'application (3), captures.
+
+## Limites connues de la phase 9
+
+- Pas de journal des repas ni de comptage des calories (choix volontaire : limiter les risques liés au suivi
+  alimentaire détaillé ; possible plus tard avec précautions).
+- L'assistant IA n'a pas accès aux données de nutrition (il donne seulement des repères généraux).
 
 ## Phase 8 — livré et vérifié
 

@@ -141,6 +141,40 @@ abstract class MainScreensCaptureBase(suffix: String) : ScreenCaptureBase(suffix
         capture("24_recuperation_tendances")
     }
 
+    @javax.inject.Inject
+    lateinit var nutritionRepository: com.fitcoach.ai.core.data.repository.NutritionRepository
+
+    @javax.inject.Inject
+    lateinit var captureTrainingDao: com.fitcoach.ai.core.database.dao.TrainingDao
+
+    @Test
+    fun capture_nutrition() {
+        val today = java.time.LocalDate.now()
+        kotlinx.coroutines.runBlocking {
+            nutritionRepository.enable(com.fitcoach.ai.core.engine.NutritionScreening())
+            (1L..13L).forEach { d ->
+                captureTrainingDao.upsertHydration(com.fitcoach.ai.core.database.entity.HydrationLogEntity(
+                    epochDay = today.minusDays(d).toEpochDay(), waterMl = 1500 + ((d * 173) % 1000).toInt()))
+            }
+            listOf(42L to 74.1, 28L to 73.6, 14L to 73.4).forEach { (d, kg) ->
+                captureTrainingDao.insertMeasurement(com.fitcoach.ai.core.database.entity.BodyMeasurementEntity(
+                    epochDay = today.minusDays(d).toEpochDay(), weightKg = kg, bodyFatPercent = null, waistCm = null, source = "MANUAL"))
+            }
+            nutritionRepository.logWeight(72.9)
+            nutritionRepository.addWater(1250)
+        }
+        waitForScreen(Routes.HOME)
+        click("nav_${Routes.PROFILE}")
+        lazyClick(Routes.PROFILE, "profile_link_${Routes.NUTRITION}")
+        waitForScreen(Routes.NUTRITION)
+        waitForTag("nutrition_energy", 15_000)
+        compose.waitForIdle()
+        capture("25_nutrition")
+        compose.onNodeWithTag("list_${Routes.NUTRITION}").performScrollToNode(hasTestTag("chart_weight"))
+        compose.waitForIdle()
+        capture("26_nutrition_suivi")
+    }
+
     @Test
     fun capture_entrainement() {
         // Séance de musculation, quel que soit le jour où le test s'exécute.
