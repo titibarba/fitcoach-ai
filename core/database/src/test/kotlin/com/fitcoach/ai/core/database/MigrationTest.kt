@@ -119,7 +119,21 @@ class MigrationTest {
         db.close()
     }
 
+    @Test
+    fun migration_4_vers_5_ajoute_l_hydratation_sans_perte() {
+        helper.createDatabase(DB5, 4).apply {
+            execSQL("INSERT INTO body_measurement (id, epoch_day, weight_kg, body_fat_pct, waist_cm, source) VALUES (1, 20000, 72.5, NULL, NULL, 'MANUAL')")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(DB5, 5, true, *DatabaseMigrations.ALL)
+        db.query("SELECT weight_kg FROM body_measurement").use { it.moveToFirst(); assertEquals(72.5, it.getDouble(0), 0.0) }
+        db.execSQL("INSERT INTO hydration_log (epoch_day, water_ml) VALUES (20000, 750)")
+        db.query("SELECT water_ml FROM hydration_log").use { it.moveToFirst(); assertEquals(750, it.getInt(0)) }
+        db.close()
+    }
+
     private companion object {
+        const val DB5 = "migration-test-v5"
         const val DB4 = "migration-test-v4"
         const val DB3 = "migration-test-v3"
         const val DB2 = "migration-test-v2"

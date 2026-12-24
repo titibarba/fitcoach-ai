@@ -79,6 +79,7 @@ class DataExporter @Inject constructor(
                     ),
                 )
                 put("bodyMeasurements", json.encodeToJsonElement(exportDao.measurements()))
+                put("hydrationLogs", json.encodeToJsonElement(exportDao.hydrationLogs()))
             }
             json.encodeToString(JsonElement.serializer(), root)
         }

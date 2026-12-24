@@ -158,6 +158,15 @@ data class BodyMeasurementEntity(
     val source: String,
 )
 
+/** Hydratation quotidienne (module nutrition, phase 9). */
+@Serializable
+@Entity(tableName = "hydration_log", indices = [Index(value = ["epoch_day"], unique = true)])
+data class HydrationLogEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @ColumnInfo(name = "epoch_day") val epochDay: Long,
+    @ColumnInfo(name = "water_ml") val waterMl: Int,
+)
+
 /** Préférences d'entraînement et consentements (une seule ligne). */
 @Serializable
 @Entity(tableName = "user_preferences")

@@ -29,7 +29,8 @@ import com.fitcoach.ai.core.database.entity.WorkoutSessionEntity
  * Historique : v1 = profil et objectifs (phase 2) ; v2 = exercices, programmes, séances,
  * séries, records, récupération, mensurations, préférences et consentements (phase 3) ;
  * v3 = état de la séance en cours (reprise après fermeture) et signalements par série (phase 5) ;
- * v4 = symptômes d'alerte chiffrés dans le journal de récupération (phase 8).
+ * v4 = symptômes d'alerte chiffrés dans le journal de récupération (phase 8) ;
+ * v5 = journal d'hydratation (phase 9).
  */
 @Database(
     entities = [
@@ -37,10 +38,11 @@ import com.fitcoach.ai.core.database.entity.WorkoutSessionEntity
         ExerciseEntity::class, WorkoutPlanEntity::class, WorkoutScheduleEntity::class,
         WorkoutSessionEntity::class, ExerciseSetEntity::class, PersonalRecordEntity::class,
         RecoveryLogEntity::class, BodyMeasurementEntity::class, UserPreferencesEntity::class,
+        com.fitcoach.ai.core.database.entity.HydrationLogEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4), AutoMigration(from = 4, to = 5)],
 )
 abstract class FitCoachDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao

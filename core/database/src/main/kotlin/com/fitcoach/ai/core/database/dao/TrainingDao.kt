@@ -39,6 +39,24 @@ interface TrainingDao {
     suspend fun deleteRecoveryLog(id: Long)
     @Insert suspend fun insertMeasurement(measurement: BodyMeasurementEntity): Long
 
+    @Query("SELECT * FROM body_measurement WHERE epoch_day >= :fromDay AND weight_kg IS NOT NULL ORDER BY epoch_day, id")
+    fun observeWeights(fromDay: Long): kotlinx.coroutines.flow.Flow<List<BodyMeasurementEntity>>
+
+    @Query("DELETE FROM body_measurement WHERE epoch_day = :epochDay AND source = :source")
+    suspend fun deleteMeasurementsOn(epochDay: Long, source: String)
+
+    @Query("DELETE FROM body_measurement") suspend fun deleteAllMeasurements()
+
+    @Upsert suspend fun upsertHydration(log: com.fitcoach.ai.core.database.entity.HydrationLogEntity)
+
+    @Query("SELECT * FROM hydration_log WHERE epoch_day = :epochDay")
+    suspend fun hydration(epochDay: Long): com.fitcoach.ai.core.database.entity.HydrationLogEntity?
+
+    @Query("SELECT * FROM hydration_log WHERE epoch_day >= :fromDay ORDER BY epoch_day")
+    fun observeHydration(fromDay: Long): kotlinx.coroutines.flow.Flow<List<com.fitcoach.ai.core.database.entity.HydrationLogEntity>>
+
+    @Query("DELETE FROM hydration_log") suspend fun deleteAllHydration()
+
     @Query("SELECT * FROM exercise_set WHERE session_id = :sessionId ORDER BY exercise_order, set_number")
     suspend fun setsForSession(sessionId: Long): List<ExerciseSetEntity>
 
@@ -163,4 +181,5 @@ interface ExportDao {
     @Query("SELECT * FROM personal_record") suspend fun records(): List<PersonalRecordEntity>
     @Query("SELECT * FROM recovery_log") suspend fun recoveryLogs(): List<RecoveryLogEntity>
     @Query("SELECT * FROM body_measurement") suspend fun measurements(): List<BodyMeasurementEntity>
+    @Query("SELECT * FROM hydration_log") suspend fun hydrationLogs(): List<com.fitcoach.ai.core.database.entity.HydrationLogEntity>
 }
