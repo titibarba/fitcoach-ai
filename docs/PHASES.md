@@ -11,7 +11,7 @@
 | 7 | Assistant IA (texte + voix) et serveur intermédiaire | ✅ Terminée (testée avec un faux serveur) |
 | 8 | Récupération et Health Connect | ✅ Terminée (Health Connect testé avec une source simulée) |
 | 9 | Nutrition | ✅ Terminée |
-| 10 | Tests complets, signature, APK/AAB de publication | À faire |
+| 10 | Tests complets, signature, APK/AAB de publication | ✅ Terminée (APK signé non lancé sur un vrai téléphone) |
 
 ## Phase 1 — livré et vérifié
 
@@ -26,6 +26,30 @@
 - Tests : 16 tests (DataStore, navigation de bout en bout, formulaire Paramètres, 4 tailles d'écran)
   + génération de captures d'écran réelles.
 - Lint sans erreur ; build release R8 et AAB générés.
+
+## Phase 10 — livré et vérifié
+
+- Outils de compilation à jour : compileSdk et targetSdk 36, AGP 8.9.1, Robolectric 4.15.1,
+  **Health Connect 1.1.0 stable** (remplace la bêta).
+- **Signature de publication** hors dépôt : `scripts/create-keystore.sh`, `keystore.properties` ou variables
+  d'environnement ; APK et AAB signés (signature vérifiée avec `apksigner` et `jarsigner`). Version 1.0.0.
+- **Correction** : « Supprimer toutes mes données » pouvait être interrompu en quittant l'écran Réglages (l'effacement
+  de la base ramène à la configuration initiale) ; l'effacement est maintenant non interruptible, retire aussi les
+  autorisations Health Connect et couvre les données de nutrition. Test ajouté.
+- Documentation : `docs/PUBLICATION.md` (signature, passage à la version signée, liste avant Google Play) et
+  `docs/CONFIDENTIALITE.md` (politique de confidentialité, Loi 25 — coordonnées du responsable à compléter).
+- Vérification complète : tous les tests (Android et serveur), lint sans erreur, APK de développement, APK et AAB de
+  publication.
+
+## Vérifications manuelles restantes (impossibles dans l'environnement de développement)
+
+Aucun émulateur ni téléphone n'est disponible ici : l'application est testée par Robolectric (JVM) et la version de
+publication est seulement compilée (R8) et signée. À faire sur un vrai téléphone :
+- [ ] lancer l'APK **signé** (version minifiée par R8) et parcourir les écrans principaux ;
+- [ ] Health Connect : autoriser, importer, révoquer ;
+- [ ] coach IA avec votre serveur déployé et une vraie clé d'API ;
+- [ ] dictée et lecture vocale en français ;
+- [ ] rappels (notifications) et reprise d'une séance après fermeture de l'application.
 
 ## Phase 9 — livré et vérifié
 

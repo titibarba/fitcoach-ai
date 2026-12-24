@@ -14,6 +14,7 @@ import dagger.hilt.android.testing.HiltTestApplication
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import kotlinx.coroutines.flow.first
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
@@ -22,6 +23,9 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(application = HiltTestApplication::class, qualifiers = "w411dp-h891dp-xxhdpi")
 class ProfileManagementTest : AppTestBase() {
+    @javax.inject.Inject lateinit var health: com.fitcoach.ai.core.data.health.HealthDataSource
+    @javax.inject.Inject lateinit var nutrition: com.fitcoach.ai.core.data.repository.NutritionRepository
+
 
     private fun openProfile() {
         waitForScreen(Routes.HOME)
@@ -91,6 +95,12 @@ class ProfileManagementTest : AppTestBase() {
 
     @Test
     fun supprimer_toutes_les_donnees_ramene_a_l_assistant() {
+        val fake = health as com.fitcoach.ai.di.FakeHealthDataSource
+        fake.granted = fake.permissions
+        kotlinx.coroutines.runBlocking {
+            nutrition.enable(com.fitcoach.ai.core.engine.NutritionScreening(eatingDisorder = true))
+            nutrition.addWater(500)
+        }
         openProfile()
         lazyClick(Routes.PROFILE, "profile_link_${Routes.SETTINGS}")
         waitForScreen(Routes.SETTINGS)
@@ -99,5 +109,11 @@ class ProfileManagementTest : AppTestBase() {
         waitForScreen(Routes.ONBOARDING)
         compose.onNodeWithTag("nav_${Routes.HOME}").assertDoesNotExist()
         assertNull(storedProfile())
+        eventually { fake.revoked }
+        kotlinx.coroutines.runBlocking {
+            val settings = nutrition.settings.first()
+            org.junit.Assert.assertFalse(settings.enabled || settings.screening.eatingDisorder)
+            assertEquals(0, nutrition.water.first().last().ml)
+        }
     }
 }

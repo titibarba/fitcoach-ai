@@ -23,7 +23,8 @@
 | Base locale | Room (phase 3), migrations versionnées et testées |
 | Réseau | Retrofit + OkHttp (phase 7) |
 | Tâches de fond | WorkManager (rappels, synchronisation) |
-| Santé | Health Connect (phase 8, avec consentement) |
+| Santé | Health Connect 1.1.0 (lecture seule, avec consentement) |
+| Compilation | AGP 8.9.1, compileSdk/targetSdk 36, minSdk 26, R8 pour la publication |
 | Tests | JUnit 4, Robolectric (UI Compose sur JVM), Room testing |
 
 ## 3. Modules Gradle
@@ -88,8 +89,9 @@ Depuis un écran secondaire, un lien vers un écran principal déjà présent da
 
 ## 6. Données
 
-Entités Room (schéma v2) : `UserProfile`, `FitnessGoal`, `Exercise`, `WorkoutPlan`, `WorkoutSession`,
-`ExerciseSet`, `WorkoutSchedule`, `RecoveryLog`, `BodyMeasurement`, `PersonalRecord`, `UserPreferences`.
+Entités Room (schéma v5) : `UserProfile`, `FitnessGoal`, `Exercise`, `WorkoutPlan`, `WorkoutSession`,
+`ExerciseSet`, `WorkoutSchedule`, `RecoveryLog`, `BodyMeasurement`, `PersonalRecord`, `UserPreferences`,
+`HydrationLog`.
 
 ```
 user_profile 1──n fitness_goal                (CASCADE)
@@ -98,7 +100,9 @@ workout_schedule 1──n workout_session         (SET NULL : l'historique survi
 workout_session 1──n exercise_set             (CASCADE)
 exercise 1──n exercise_set                    (RESTRICT : un exercice utilisé n'est jamais supprimé)
 exercise 1──n personal_record                 (CASCADE, unique par exercice et type)
-recovery_log                                  (unique par jour, notes chiffrées)
+recovery_log                                  (unique par jour, notes et symptômes chiffrés)
+hydration_log                                 (unique par jour)
+body_measurement                              (pesées ; met à jour le poids du profil)
 ```
 Schémas exportés en JSON (`room.schemaLocation`) et migrations testées avec `MigrationTestHelper`
 pour éviter toute perte de données lors des mises à jour.
@@ -107,9 +111,11 @@ pour éviter toute perte de données lors des mises à jour.
 
 - Données stockées localement ; sauvegarde Android automatique **désactivée** (`allowBackup=false`,
   `data_extraction_rules.xml`).
-- Données de santé facultatives, chiffrées au repos (SQLCipher ou chiffrement par champ via Android Keystore — phase 3).
+- Données de santé sensibles chiffrées par champ (AES-GCM, clé dans l'Android Keystore) : limitations, notes et
+  symptômes de récupération, questionnaire nutrition, jeton du coach IA.
 - Consentement explicite, granulaire et révocable pour l'IA et Health Connect.
-- Exportation (JSON) et suppression complète des données depuis Paramètres.
+- Exportation (JSON) et suppression complète des données depuis Paramètres (base, réglages, clé de chiffrement,
+  autorisations Health Connect). Politique : [`CONFIDENTIALITE.md`](CONFIDENTIALITE.md).
 - Envoi à l'IA : uniquement les champs consentis, minimisés, sans identifiant direct (le prénom n'est jamais envoyé).
 
 ## 8. Assistant IA (phase 7)

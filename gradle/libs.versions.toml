@@ -1,5 +1,5 @@
 [versions]
-agp = "8.7.3"
+agp = "8.9.1"
 kotlin = "2.1.0"
 ksp = "2.1.0-1.0.29"
 hilt = "2.54"
@@ -13,14 +13,13 @@ hiltNavigationCompose = "1.2.0"
 datastore = "1.1.1"
 coroutines = "1.9.0"
 junit = "4.13.2"
-robolectric = "4.14.1"
+robolectric = "4.15.1"
 androidxTestCore = "1.6.1"
 room = "2.6.1"
 kotlinxSerialization = "1.7.3"
 work = "2.10.0"
 retrofit = "2.11.0"
-# 1.1.0 stable exige compileSdk 36 et AGP 8.9.1 : beta01 reste compatible avec compileSdk 35.
-healthConnect = "1.1.0-beta01"
+healthConnect = "1.1.0"
 okhttp = "4.12.0"
 androidxTestExtJunit = "1.2.1"
 

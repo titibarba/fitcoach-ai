@@ -4,13 +4,15 @@
 
 Application Android native de coaching sportif personnalisé (Kotlin, Jetpack Compose, Material 3).
 
-**État : phase 9 terminée** — profil, bibliothèque de 153 exercices, moteur de programmation, calendrier, rappels, suivi de séance en direct, historique, statistiques coach IA (texte et voix) via un serveur intermédiaire, récupération et Health Connect, nutrition (facultatif). Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-pour l'architecture et la feuille de route, et [`docs/PHASES.md`](docs/PHASES.md) pour le suivi des phases.
+**Version 1.0.0 — les 10 phases sont terminées** : profil, bibliothèque de 153 exercices, moteur de programmation, calendrier, rappels, suivi de séance en direct, historique, statistiques, coach IA (texte et voix) via un serveur intermédiaire, récupération et Health Connect, nutrition (facultatif). Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+pour l'architecture, [`docs/PHASES.md`](docs/PHASES.md) pour le suivi des phases et les limites connues,
+[`docs/PUBLICATION.md`](docs/PUBLICATION.md) pour la signature et la publication, et
+[`docs/CONFIDENTIALITE.md`](docs/CONFIDENTIALITE.md) pour la politique de confidentialité.
 
 ## Prérequis
 
 - JDK 17 ou plus récent (testé avec JDK 21)
-- Android SDK : plateforme 35, build-tools 35 (Android Studio Ladybug ou plus récent)
+- Android SDK : plateforme 36, build-tools 36 (Android Studio Meerkat ou plus récent ; AGP 8.9)
 - Appareil Android 8.0 (API 26) ou plus récent
 
 ## Compiler
@@ -19,7 +21,7 @@ pour l'architecture et la feuille de route, et [`docs/PHASES.md`](docs/PHASES.md
 ./gradlew assembleDebug          # APK installable : app/build/outputs/apk/debug/app-debug.apk
 ./gradlew test                   # tests unitaires et tests d'interface (Robolectric, sans émulateur)
 ./gradlew lint                   # analyse statique
-./gradlew bundleRelease          # AAB : app/build/outputs/bundle/release/app-release.aab (non signé)
+./gradlew assembleRelease bundleRelease  # APK et AAB de publication, signés si une clé est configurée (docs/PUBLICATION.md)
 ```
 
 Si Maven Central est inaccessible pour Robolectric dans votre environnement :
@@ -62,4 +64,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 ou copiez l'APK sur le téléphone et autorisez « Installer des applications inconnues ».
 
-La signature de la version release (keystore, `keystore.properties`) sera configurée en phase 10.
+Pour la version signée, voir [`docs/PUBLICATION.md`](docs/PUBLICATION.md) (désinstallez d'abord la version de développement).
